@@ -31,6 +31,12 @@ public sealed partial class PhotoBookEditViewModel :
     public partial int SelectedOrientationIndex { get; set; }
 
     [ObservableProperty]
+    public partial ObservableCollection<string> SupportedPageColors { get; set; } = [];
+
+    [ObservableProperty]
+    public partial int SelectedPageColorIndex { get; set; }
+
+    [ObservableProperty]
     public partial string ValidationMessage { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -67,7 +73,7 @@ public sealed partial class PhotoBookEditViewModel :
         this.SelectedPageIndex = 1;
         this.SelectedPageIndex = 0;
 
-        list = new List<string>();
+        list = [];
         foreach (string item in SupportedOrientationsText)
         {
             list.Add(this.Localize(item));
@@ -78,6 +84,18 @@ public sealed partial class PhotoBookEditViewModel :
         // Enforce property changed
         this.SelectedOrientationIndex = 1;
         this.SelectedOrientationIndex = 0;
+
+        list = [];
+        foreach (string item in SupportedPageColorsText)
+        {
+            list.Add(this.Localize(item));
+        }
+
+        this.SupportedPageColors = new(list);
+
+        // Enforce property changed
+        this.SelectedPageColorIndex = 1;
+        this.SelectedPageColorIndex = 0;
     }
 
     partial void OnFriendlyNameChanged(string value) => this.ValidateAndMessage();
@@ -169,12 +187,12 @@ public sealed partial class PhotoBookEditViewModel :
 
         string description = this.Description.Trim();
         BookPage page = SupportedPagesValues[this.SelectedPageIndex];
-        BookFormat bookFormat = SupportedOrientationsValues[this.SelectedOrientationIndex]; 
+        BookFormat bookFormat = SupportedOrientationsValues[this.SelectedOrientationIndex];
+        PageBackground pageBackground = SupportedPageColorsValues[this.SelectedPageColorIndex]; 
 
         if (this.model.BookManager.CreateBook(
             friendlyName, description, 
-            page, bookFormat,
-            PageBackground.Black,
+            page, bookFormat, pageBackground,
             withFrontCover: true,
             withBackCover: false,
             out string message) is null)

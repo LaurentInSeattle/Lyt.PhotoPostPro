@@ -293,6 +293,23 @@ public sealed partial class PhotoPostProModel : ModelBase
         return needModelSave;
     }
 
+    internal void AdjustDefaultTypography(PageBackground pageBackground)
+    {
+        foreach ( var textStyle in this.TextStyles.AvailableSlotTextStyles)
+        {
+            if ( pageBackground == PageBackground.Black)
+            {
+                // White text on Black background 
+                textStyle.Colorize(255, 255, 255);
+            }
+            else
+            {
+                // Black text on white background 
+                textStyle.Colorize(0, 0, 0);
+            }
+        }
+    }
+
     public bool AddSlotTextStyle(SlotTextStyle newSlotTextStyle, bool withSave, out string message)
     {
         message = string.Empty;

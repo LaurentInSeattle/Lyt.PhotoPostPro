@@ -107,23 +107,12 @@ public sealed partial class BookManager
     public void Clear()
         => this.CurrentBookThumbnails.Clear();
 
-    public Book? CreateBook(string friendlyName, string description, out string message)
-        => this.CreateBook(
-                friendlyName,
-                description,
-                BookPage.UsLetter,
-                BookFormat.Landscape,
-                PageBackground.Black,
-                withFrontCover: true,
-                withBackCover: false,
-                out message);
-
     public Book? CreateBook(
         string friendlyName,
         string description,
         BookPage bookPage,
         BookFormat format,
-        PageBackground defaultPageBackground,
+        PageBackground pageBackground,
         bool withFrontCover,
         bool withBackCover,
         out string message)
@@ -161,12 +150,13 @@ public sealed partial class BookManager
             Description = description,
             BookPage = bookPage,
             Format = format,
-            DefaultPageBackground = defaultPageBackground,
+            DefaultPageBackground = pageBackground,
             WithFrontCover = withFrontCover,
             WithBackCover = withBackCover,
         };
 
-        book.Initialize();
+        book.InitializePages();
+        this.model.AdjustDefaultTypography(pageBackground); 
 
         if (this.SaveBook(book))
         {

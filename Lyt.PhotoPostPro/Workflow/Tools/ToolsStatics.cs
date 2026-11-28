@@ -156,4 +156,16 @@ internal static class ToolsStatics
         "Tools.Editor.BookFormat.Landscape",
         "Tools.Editor.BookFormat.Portrait",
     ];
+
+    internal static readonly List<PageBackground> SupportedPageColorsValues =
+    [
+        PageBackground.Black,
+        PageBackground.White,
+    ];
+
+    internal static readonly List<string> SupportedPageColorsText =
+    [
+        "Tools.Editor.PageColor.Black",
+        "Tools.Editor.PageColor.White",
+    ];
 }

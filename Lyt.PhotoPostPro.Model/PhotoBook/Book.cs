@@ -211,7 +211,7 @@ public sealed partial class Book : IEditable
 
     public float PageHeight => this.PageSize.Height;
 
-    public void Initialize()
+    public void InitializePages()
     {
         if (this.WithFrontCover)
         {
