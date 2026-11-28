@@ -13,6 +13,32 @@ public sealed partial class BookManager
         QuestPDF.Settings.UseSystemFonts = true;
     }
 
+    /*
+    About:  QuestPDF.Settings.UseSystemFonts = true;
+
+    When you set QuestPDF.Settings.UseSystemFonts = true, QuestPDF scans the host operating system's font directories 
+        (like C:\Windows\Fonts) so you can reference those fonts by name in your code. 
+        Once a font is used in your document, QuestPDF (via its underlying SkiaSharp PDF rendering engine) embeds a 
+        subset of that font's glyphs directly into the output PDF. Because the font data is inside the PDF, it will print 
+        accurately even on machines or commercial print shops that do not have those Windows fonts installed.
+
+    Important Caveats for Print & Deployment
+
+    • Host-dependent generation: UseSystemFonts only affects where QuestPDF finds fonts when generating the PDF. 
+        If you deploy your application to a Linux server or Docker container that lacks Windows fonts, 
+        generation will fail or fall back to default fonts unless you deploy the .ttf/.otf files directly with 
+        your app using FontManager.RegisterFont.
+
+    • Font licensing restrictions: Some commercial Windows fonts contain embedding restriction flags (such as Preview & Print 
+        or No Embedding). While QuestPDF's engine handles standard TrueType/OpenType embedding, commercial print preflight 
+        tools may flag fonts whose internal metadata restricts editing or embedding.
+
+    • PDF/A compliance: If your print vendor specifically requires PDF/A-1b or PDF/A-2b standards (which enforce strict 
+        font embedding rules and color profiles), ensure you test the output or run it through a PDF/A validator, as 
+        standard PDF generation does not automatically attach PDF/A conformance metadata.
+
+    */
+
     public const string PhotoBooksFolderName = "PhotoBooks";
     public const string PhotoBooksFolderImagesName = "Images";
     public const string PhotoBookJSonFileName = "Photobook.json";
