@@ -23,13 +23,17 @@ public partial class StylingPanelViewModel :
 
     public StylingPanelViewModel(PhotoPostProModel model)
     {
-        this.Subscribe<BookTextSlotSelectedMessage>(); 
-            
+        this.Subscribe<BookTextSlotSelectedMessage>();
+
+        // ! We have a book 
+        var book = model.BookManager.CurrentBook!;
+        var pageColor =
+            book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White ;
         var styles = model.TextStyles.AvailableSlotTextStyles;
         List<TextStyleViewModel> list = [with(Styles.Count)];
         foreach (var style in styles)
         {
-            TextStyleViewModel textStyleViewModel = new(style);
+            TextStyleViewModel textStyleViewModel = new(pageColor, style);
             list.Add(textStyleViewModel);
         }
 
@@ -82,7 +86,7 @@ public partial class StylingPanelViewModel :
 
         if (this.selectedTextSlot.Slot is not Slots.TextSlot)
         {
-            // not text , should never happen 
+            // not a text slot, should never happen 
             return;
         }
 

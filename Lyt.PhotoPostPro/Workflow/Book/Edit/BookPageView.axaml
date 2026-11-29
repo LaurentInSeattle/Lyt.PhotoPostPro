@@ -16,7 +16,7 @@
 	>
 	<Grid
 		x:Name="MainGrid"
-		Background="Black"
+		Background="{Binding PageBackgroundBrush}"
 		Width="{Binding PageWidth}" Height="{Binding PageHeight}" 
 		>
 		<Canvas 
@@ -41,7 +41,7 @@
 					<VisualBrush.Visual>
 						<Path 
 							Data="M 50 0 L 0 0 0 50"
-							Stroke="DarkGray"
+							Stroke="Black"
 							StrokeThickness="1.5"
 							StrokeDashArray="2,4"
 							Opacity="0.4"

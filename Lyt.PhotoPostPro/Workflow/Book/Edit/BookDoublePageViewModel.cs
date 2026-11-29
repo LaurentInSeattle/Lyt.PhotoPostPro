@@ -22,5 +22,5 @@ public partial class BookDoublePageViewModel(
     public partial GridLength PageWidth { get; set; } = new GridLength(pageWidth, GridUnitType.Pixel);
 
     [ObservableProperty]
-    public partial GridLength PageHeight { get; set; } = new GridLength(pageHeight, GridUnitType.Pixel);
+    public partial double PageHeight { get; set; } = pageHeight; 
 }

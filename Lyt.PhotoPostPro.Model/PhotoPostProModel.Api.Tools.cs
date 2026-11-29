@@ -74,7 +74,7 @@ public sealed partial class PhotoPostProModel : ModelBase
         try
         {
             this.Signatures.AvailableSignatures.Add(newSignature);
-            if ( withSave)
+            if (withSave)
             {
                 this.Save();
             }
@@ -295,9 +295,9 @@ public sealed partial class PhotoPostProModel : ModelBase
 
     internal void AdjustDefaultTypography(PageBackground pageBackground)
     {
-        foreach ( var textStyle in this.TextStyles.AvailableSlotTextStyles)
+        foreach (var textStyle in this.TextStyles.AvailableSlotTextStyles)
         {
-            if ( pageBackground == PageBackground.Black)
+            if (pageBackground == PageBackground.Black)
             {
                 // White text on Black background 
                 textStyle.Colorize(255, 255, 255);
@@ -326,7 +326,7 @@ public sealed partial class PhotoPostProModel : ModelBase
             if (withSave)
             {
                 this.Save();
-            } 
+            }
 
             return true;
         }

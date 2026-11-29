@@ -21,6 +21,15 @@ public partial class BookPageViewModel :
     private readonly PhotoPostProModel model;
 
     [ObservableProperty]
+    public partial IImmutableSolidColorBrush PageBackgroundBrush { get; set; }
+
+    [ObservableProperty]
+    public partial IBrush GridBrush { get; set; }
+
+    [ObservableProperty]
+    public partial double GridBrushOpacity { get; set; }
+
+    [ObservableProperty]
     public partial double PageWidth { get; set; }
 
     [ObservableProperty]
@@ -48,7 +57,14 @@ public partial class BookPageViewModel :
         this.IsDummy = page is null;
 
         // ! We do have a book 
-        var size = this.model.BookManager.CurrentBook!.PageSize;
+        var book = this.model.BookManager.CurrentBook!;
+        var size = book.PageSize;
+        this.PageBackgroundBrush =
+            book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White;
+        this.GridBrush =
+            book.DefaultPageBackground == PageBackground.Black ? Brushes.DarkGray: Brushes.Black;
+        this.GridBrushOpacity =
+            book.DefaultPageBackground == PageBackground.Black ? 0.4 : 0.8;
         this.PageWidth = size.Width;
         this.PageHeight = size.Height;
 
@@ -90,7 +106,7 @@ public partial class BookPageViewModel :
         this.IsVisibleBindingArea = !this.IsDummy && show;
 
         // ! we are a page 
-        this.BindingAreaAlignmentSide = this.Page!.IsFront ? HorizontalAlignment.Left: HorizontalAlignment.Right;
+        this.BindingAreaAlignmentSide = this.Page!.IsFront ? HorizontalAlignment.Left : HorizontalAlignment.Right;
     }
 
     public void CreateSlots()
