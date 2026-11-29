@@ -236,6 +236,7 @@ public sealed partial class BookManager
         this.IsEditing = true;
         this.CurrentBook = book;
         this.model.PhotoBook = book.FriendlyName;
+        this.model.AdjustDefaultTypography(book.DefaultPageBackground); 
         this.model.Save();
         this.LoadAllImageCandidates();
         this.FixImageCandidatesDimensions();

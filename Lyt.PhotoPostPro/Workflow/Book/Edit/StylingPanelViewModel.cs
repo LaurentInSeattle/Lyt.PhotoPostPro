@@ -24,13 +24,17 @@ public partial class StylingPanelViewModel :
     public StylingPanelViewModel(PhotoPostProModel model)
     {
         this.Subscribe<BookTextSlotSelectedMessage>();
+        this.Update(model); 
+    }
 
+    public void Update (PhotoPostProModel model)
+    {
         // ! We have a book 
         var book = model.BookManager.CurrentBook!;
         var pageColor =
-            book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White ;
+            book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White;
         var styles = model.TextStyles.AvailableSlotTextStyles;
-        List<TextStyleViewModel> list = [with(Styles.Count)];
+        List<TextStyleViewModel> list = [with(styles.Count)];
         foreach (var style in styles)
         {
             TextStyleViewModel textStyleViewModel = new(pageColor, style);

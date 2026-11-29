@@ -75,6 +75,7 @@ public partial class BookPageViewModel :
             this.AreVisibleGridLines = false;
             this.IsVisibleBindingArea = false;
             this.IsVisibleSafeArea = false;
+            this.PageBackgroundBrush = new SolidColorBrush(Colors.DarkGray);
             return;
         }
 
