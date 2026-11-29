@@ -80,6 +80,22 @@
 							HorizontalAlignment="Center" VerticalAlignment="Top"
 							Command="{Binding OnToggleOpenSplitViewLeft}"
 							/>
+						<!-- Reads bottom-to-top (-90 degrees) -->
+						<LayoutTransformControl 
+							Grid.Row="2"
+							IsVisible="{Binding !IsPaneOpen, ElementName=SplitViewLeft}"
+							HorizontalAlignment="Center" VerticalAlignment="Top"
+							>
+							<LayoutTransformControl.LayoutTransform>
+								<RotateTransform Angle="-90" />
+							</LayoutTransformControl.LayoutTransform>
+							<TextBlock 
+								Theme="{StaticResource H2}"
+								Foreground="{StaticResource PastelOrchid_0_080}"
+								Text="Images" 
+								/>
+						</LayoutTransformControl>
+
 						<!-- Expander toggle--> 
 						<glyphs:GlyphButton
 							Grid.Row="0"
@@ -170,6 +186,22 @@
 								HorizontalAlignment="Center" VerticalAlignment="Top"
 								Command="{Binding OnToggleOpenSplitViewRight}"
 								/>
+						<!-- Reads bottom-to-top (-90 degrees) -->
+						<LayoutTransformControl 
+							IsVisible="{Binding !IsPaneOpen, ElementName=SplitViewRight}"
+							HorizontalAlignment="Center" VerticalAlignment="Top"
+							Margin="0 52 0 0"
+							>
+							<LayoutTransformControl.LayoutTransform>
+								<RotateTransform Angle="-90" />
+							</LayoutTransformControl.LayoutTransform>
+							<TextBlock 
+								Theme="{StaticResource H2}"
+								Foreground="{StaticResource PastelOrchid_0_080}"
+								Text="Text Styles" 
+								/>
+						</LayoutTransformControl>
+
 							<!-- Expander toggle--> 
 							<glyphs:GlyphButton
 								IsVisible="{Binding IsPaneOpen, ElementName=SplitViewRight}"
@@ -254,10 +286,10 @@
 								<TextBlock
 									Margin="10 0 0 0"
 									Theme="{StaticResource H3}"
+									Foreground="{StaticResource PastelOrchid_0_080}"
 									Text="Pages:"
 									HorizontalAlignment="Left" VerticalAlignment="Center"
 									FontWeight="Normal"
-									Foreground="{StaticResource PastelOrchid_0_080}"
 									/>
 								<toggle:ToggleSwitch
 									x:Name="ShowGridLinesSwitch"
