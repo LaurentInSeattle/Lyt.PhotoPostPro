@@ -9,9 +9,7 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 
-	xmlns:images="clr-namespace:Lyt.Avalonia.Controls.Images;assembly=Lyt.Avalonia.Controls"
-	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
-
+	x:Name="RootControl"
 	DragDrop.AllowDrop="True"
 	>
 	<Grid
@@ -41,10 +39,10 @@
 					<VisualBrush.Visual>
 						<Path 
 							Data="M 50 0 L 0 0 0 50"
-							Stroke="Black"
+							Stroke="{Binding #RootControl.DataContext.GridBrush}"
 							StrokeThickness="1.5"
 							StrokeDashArray="2,4"
-							Opacity="0.4"
+							Opacity="{Binding #RootControl.DataContext.GridBrushOpacity}"
 							/>
 					</VisualBrush.Visual>
 				</VisualBrush>
@@ -86,6 +84,18 @@
 			HorizontalAlignment="{Binding BindingAreaAlignmentSide}"
 			Fill="#808080"
 			Opacity="0.3"
+			IsHitTestVisible="False"
+			/>
+		<Rectangle
+			x:Name="SafeArea"
+			IsVisible="{Binding IsVisibleSafeArea}"
+			Margin="16"
+			VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+			Fill="Transparent"
+			Stroke="{Binding GridBrush}"
+			StrokeThickness="1.5"
+			StrokeDashArray="1, 1"
+			Opacity="0.7"
 			IsHitTestVisible="False"
 			/>
 		<!-- DropRectangle MUST be made  IsHitTestVisible="False" or else the slots do not gets the clicks --> 

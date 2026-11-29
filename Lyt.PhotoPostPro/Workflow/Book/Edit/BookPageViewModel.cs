@@ -7,13 +7,12 @@ using Books = Model.PhotoBook;
 using Pages = Model.PhotoBook.Pages;
 using Slots = Model.PhotoBook.Slots;
 
-using System.IO;
-
 public partial class BookPageViewModel :
     ViewModel<BookPageView>,
     IDropTarget,
     IRecipient<BookGridLinesMessage>,
     IRecipient<BookBindingAreaMessage>,
+    IRecipient<BookSafeAreaMessage>,
     IRecipient<BookPageEditedMessage>
 {
     public readonly Pages.Page? Page;
@@ -21,10 +20,10 @@ public partial class BookPageViewModel :
     private readonly PhotoPostProModel model;
 
     [ObservableProperty]
-    public partial IImmutableSolidColorBrush PageBackgroundBrush { get; set; }
+    public partial SolidColorBrush PageBackgroundBrush { get; set; }
 
     [ObservableProperty]
-    public partial IBrush GridBrush { get; set; }
+    public partial SolidColorBrush GridBrush { get; set; }
 
     [ObservableProperty]
     public partial double GridBrushOpacity { get; set; }
@@ -45,6 +44,9 @@ public partial class BookPageViewModel :
     public partial bool IsVisibleBindingArea { get; set; } = true;
 
     [ObservableProperty]
+    public partial bool IsVisibleSafeArea { get; set; } = true;
+
+    [ObservableProperty]
     public partial HorizontalAlignment BindingAreaAlignmentSide { get; set; }
 
     [ObservableProperty]
@@ -59,12 +61,11 @@ public partial class BookPageViewModel :
         // ! We do have a book 
         var book = this.model.BookManager.CurrentBook!;
         var size = book.PageSize;
-        this.PageBackgroundBrush =
-            book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White;
-        this.GridBrush =
-            book.DefaultPageBackground == PageBackground.Black ? Brushes.DarkGray: Brushes.Black;
-        this.GridBrushOpacity =
-            book.DefaultPageBackground == PageBackground.Black ? 0.4 : 0.8;
+        var pageColor = book.DefaultPageBackground == PageBackground.Black ? Colors.Black : Colors.White;
+        this.PageBackgroundBrush = new SolidColorBrush(pageColor);
+        var gridColor = book.DefaultPageBackground == PageBackground.Black ? Colors.DarkGray : Colors.Black;
+        this.GridBrush = new SolidColorBrush(gridColor);
+        this.GridBrushOpacity = book.DefaultPageBackground == PageBackground.Black ? 0.4 : 0.8;
         this.PageWidth = size.Width;
         this.PageHeight = size.Height;
 
@@ -73,10 +74,12 @@ public partial class BookPageViewModel :
             // Even dummy page needs to be sized 
             this.AreVisibleGridLines = false;
             this.IsVisibleBindingArea = false;
+            this.IsVisibleSafeArea = false;
             return;
         }
 
         this.Subscribe<BookGridLinesMessage>();
+        this.Subscribe<BookSafeAreaMessage>();
         this.Subscribe<BookBindingAreaMessage>();
         this.Subscribe<BookPageEditedMessage>();
         this.ShowGridLines(show: false);
@@ -87,6 +90,8 @@ public partial class BookPageViewModel :
     public void Receive(BookGridLinesMessage message) => this.ShowGridLines(message.ShowGridLines);
 
     public void Receive(BookBindingAreaMessage message) => this.ShowBindingArea(message.ShowBindingArea);
+
+    public void Receive(BookSafeAreaMessage message) => this.ShowSafeArea(message.ShowSafeArea);
 
     public void Receive(BookPageEditedMessage message)
     {
@@ -100,6 +105,8 @@ public partial class BookPageViewModel :
     }
 
     public void ShowGridLines(bool show) => this.AreVisibleGridLines = !this.IsDummy && show;
+
+    public void ShowSafeArea(bool show) => this.IsVisibleSafeArea = !this.IsDummy && show;
 
     public void ShowBindingArea(bool show)
     {
