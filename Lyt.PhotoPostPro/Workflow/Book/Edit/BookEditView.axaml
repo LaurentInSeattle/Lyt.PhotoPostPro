@@ -9,10 +9,10 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 
-	xmlns:images="clr-namespace:Lyt.Avalonia.Controls.Images;assembly=Lyt.Avalonia.Controls"
-	xmlns:doc="using:Lyt.PhotoPostPro.Workflow.Documentation"
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
 	xmlns:toggle="clr-namespace:Lyt.Avalonia.Controls.Toggle;assembly=Lyt.Avalonia.Controls"
+	xmlns:doc="using:Lyt.PhotoPostPro.Workflow.Documentation"
+	xmlns:controls="clr-namespace:Lyt.PhotoPostPro.Controls"
 
 	Background="Transparent"
 	>
@@ -224,7 +224,7 @@
 						>
 						<Grid.RowDefinitions>
 							<RowDefinition Height="152" /> <!-- Doc Preview --> 
-							<RowDefinition Height="64" /> <!-- Toolbar --> 
+							<RowDefinition Height="104" /> <!-- Toolbar --> 
 							<RowDefinition Height="*" /> <!-- Edit --> 
 							<RowDefinition Height="32" /> <!-- Pips --> 
 							<RowDefinition Height="0" /> <!-- Templates --> 
@@ -269,35 +269,63 @@
 						<Grid
 							Grid.Row="1"
 							Background="#40000020"
+							Margin="0 4 0 0"
 							>
+							<Grid.RowDefinitions>
+								<RowDefinition Height="72" /> <!-- controls -->
+								<RowDefinition Height="16" /> <!-- Extended Text Blocks -->
+								<RowDefinition Height="10" /> <!-- Spacer -->
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<!-- Spacer -->
+								<ColumnDefinition Width="0" />
+								<!-- Layout-->
+								<ColumnDefinition Width="120" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="24" />
+								<!-- Page Options -->
+								<ColumnDefinition Width="380" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="24" />
+								<!-- Pages Edit-->
+								<ColumnDefinition Width="210" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="24" />
+								<!-- Slots  -->
+								<ColumnDefinition Width="210" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="24" />
+								<!-- Preview-->
+								<ColumnDefinition Width="280" />
+							</Grid.ColumnDefinitions>
+							<toggle:ToggleSwitch
+								x:Name="ModeSwitch"
+								Grid.Row="0" Grid.Column="1"
+								Style="{StaticResource StandardToggleSwitch}"
+								Orientation="Vertical"
+								Height="72" Width="120"
+								TrueText="Single Page"
+								FalseText="Opposites"
+								HorizontalAlignment="Center" VerticalAlignment="Center"
+								Value="{Binding IsSingleImageMode}"
+								/>
+							<controls:ExtendedTextBlock
+								Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Layout"
+								Typography="{StaticResource Medium}"
+								/>
 							<StackPanel
+								Grid.Row="0" Grid.Column="3"
 								Orientation="Horizontal"
-								>	
-								<toggle:ToggleSwitch
-									x:Name="ModeSwitch"
-									Margin="8 0 8 0"
-									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="1"
-									FalseText="2"
-									Height="30" Width="140"
-									HorizontalAlignment="Center" VerticalAlignment="Center"
-									Value="{Binding IsSingleImageMode}"
-									/>
-								<TextBlock
-									Margin="10 0 0 0"
-									Theme="{StaticResource H3}"
-									Foreground="{StaticResource PastelOrchid_0_080}"
-									Text="Pages:"
-									HorizontalAlignment="Left" VerticalAlignment="Center"
-									FontWeight="Normal"
-									/>
+								> 
 								<toggle:ToggleSwitch
 									x:Name="ShowGridLinesSwitch"
-									Margin="8 0 8 0"
+									Margin="0"
 									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="Grid"
+									TrueText="Snap Grid"
 									FalseText="Hide"
-									Height="30" Width="160"
+									Orientation="Vertical"
+									Height="72" Width="120"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowGridLines}"
 									/>
@@ -305,30 +333,43 @@
 									x:Name="ShowBindingSwitch"
 									Margin="8 0 8 0"
 									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="Binding"
+									TrueText="Binding Zone"
 									FalseText="Hide"
-									Height="30" Width="200"
+									Orientation="Vertical"
+									Height="72" Width="120"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowBindingArea}"
 									/>
 								<toggle:ToggleSwitch
 									x:Name="ShowSafeSwitch"
-									Margin="8 0 8 0"
+									Margin="0"
 									Style="{StaticResource StandardToggleSwitch}"
 									TrueText="Safe Area"
 									FalseText="Hide"
-									Height="30" Width="220"
+									Orientation="Vertical"
+									Height="72" Width="120"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowSafeArea}"
 									/>
+							</StackPanel>
+							<controls:ExtendedTextBlock
+								Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Page Display Options"
+								Typography="{StaticResource Medium}"
+								/>
+
+							<StackPanel
+								Grid.Row="0" Grid.Column="5"
+								Orientation="Horizontal"
+								>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
 									Layout="IconOnly"
 									GlyphSource="add_circle"
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnAddPageBefore}"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
+									Margin="0"
 									ToolTip.Tip="Add Page BEFORE current"
 									/>
 								<glyphs:GlyphButton
@@ -338,8 +379,8 @@
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnDeletePage}"
 									CommandParameter="Check"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
+									Margin="8 0 8 0"
 									ToolTip.Tip="Delete current page"
 									/>
 								<glyphs:GlyphButton
@@ -348,26 +389,31 @@
 									GlyphSource="add_circle"
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnAddPageAfter}"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
+									Margin="0"
 									ToolTip.Tip="Add Page AFTER current"
 									/>
-								<TextBlock
-									Margin="10 0 0 0"
-									Theme="{StaticResource H3}"
-									Text="Slots:"
-									HorizontalAlignment="Left" VerticalAlignment="Center"
-									FontWeight="Normal"
-									Foreground="{StaticResource PastelOrchid_0_080}"
-									/>
+							</StackPanel>
+							<controls:ExtendedTextBlock
+								Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Editing Pages"
+								Typography="{StaticResource Medium}"
+								/>
+
+
+
+							<StackPanel
+								Grid.Row="0" Grid.Column="7"
+								Orientation="Horizontal"
+								>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
 									Layout="IconOnly"
 									GlyphSource="add_circle"
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnAddSlot}"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
+									Margin="0"
 									ToolTip.Tip="Add Slot to current page"
 									/>
 								<glyphs:GlyphButton
@@ -377,8 +423,8 @@
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnDeleteSlot}"
 									CommandParameter="Check"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
+									Margin="8 0 8 0"
 									ToolTip.Tip="Delete selected slot"
 									/>
 								<glyphs:GlyphButton
@@ -387,27 +433,38 @@
 									GlyphSource="edit"
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnEditSlot}"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
-									ToolTip.Tip="Edit selected Slot"
+									Width="60" Height="44" 
+									ToolTip.Tip="Edit Selected Slot"
 									/>
+							</StackPanel>
+							<controls:ExtendedTextBlock
+								Grid.Column="7" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Editing Slots"
+								Typography="{StaticResource Medium}"
+								/>
+
+
+							<StackPanel
+								Grid.Row="0" Grid.Column="9"
+								Orientation="Horizontal"
+								>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
 									Layout="IconOnly"
 									GlyphSource="eye"
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnPreview}"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
 									ToolTip.Tip="Preview photo book PDF document"
 									/>
 								<toggle:ToggleSwitch
 									x:Name="PdfQuality"
-									Margin="8 0 8 0"
 									Style="{StaticResource StandardToggleSwitch}"
+									Orientation="Vertical"
 									TrueText="Display"
 									FalseText="Print"
-									Height="30" Width="220"
+									Height="72" Width="120"
+									Margin=" 12 0 0 0"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding PdfQualityIsDisplay}"
 									/>
@@ -417,11 +474,16 @@
 									GlyphSource="folder_open"
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnNavigateToPdf}"
-									Width="60" Height="36" 
-									Margin="8 0 0 0"
+									Width="60" Height="44" 
+									Margin="0"
 									ToolTip.Tip="Navigate to PDF document"
 									/>
 							</StackPanel>
+							<controls:ExtendedTextBlock
+								Grid.Column="9" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Document Preview"
+								Typography="{StaticResource Medium}"
+								/>
 						</Grid>
 
 						<!-- Pages --> 
