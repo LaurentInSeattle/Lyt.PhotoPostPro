@@ -170,7 +170,7 @@
 					PanePlacement="Right"
 					DisplayMode="CompactInline"
 					IsPaneOpen="{Binding IsSplitViewRightOpen}"
-					OpenPaneLength="300"
+					OpenPaneLength="360"
 					CompactPaneLength="40"
 					>
 					<SplitView.Pane>
@@ -186,21 +186,21 @@
 								HorizontalAlignment="Center" VerticalAlignment="Top"
 								Command="{Binding OnToggleOpenSplitViewRight}"
 								/>
-						<!-- Reads bottom-to-top (-90 degrees) -->
-						<LayoutTransformControl 
-							IsVisible="{Binding !IsPaneOpen, ElementName=SplitViewRight}"
-							HorizontalAlignment="Center" VerticalAlignment="Top"
-							Margin="0 52 0 0"
-							>
-							<LayoutTransformControl.LayoutTransform>
-								<RotateTransform Angle="-90" />
-							</LayoutTransformControl.LayoutTransform>
-							<TextBlock 
-								Theme="{StaticResource H2}"
-								Foreground="{StaticResource PastelOrchid_0_080}"
-								Text="Text Styles" 
-								/>
-						</LayoutTransformControl>
+							<!-- Reads bottom-to-top (-90 degrees) -->
+							<LayoutTransformControl 
+								IsVisible="{Binding !IsPaneOpen, ElementName=SplitViewRight}"
+								HorizontalAlignment="Center" VerticalAlignment="Top"
+								Margin="0 52 0 0"
+								>
+								<LayoutTransformControl.LayoutTransform>
+									<RotateTransform Angle="-90" />
+								</LayoutTransformControl.LayoutTransform>
+								<TextBlock 
+									Theme="{StaticResource H2}"
+									Foreground="{StaticResource PastelOrchid_0_080}"
+									Text="Text Styles" 
+									/>
+							</LayoutTransformControl>
 
 							<!-- Expander toggle--> 
 							<glyphs:GlyphButton
@@ -209,13 +209,14 @@
 								Layout="IconOnly"
 								GlyphSource="chevron_right"
 								GlyphStrokeThickness="0.1"
-								Width="296" Height="36" 
+								Width="356" Height="36" 
 								HorizontalAlignment="Center" VerticalAlignment="Top"
 								Command="{Binding OnToggleOpenSplitViewRight}"
 								/>
 							<vm:StylingPanelView
 								DataContext="{Binding StylingPanelViewModel}"
 								IsVisible="{Binding IsPaneOpen, ElementName=SplitViewRight}"
+								HorizontalAlignment="Center" VerticalAlignment="Stretch"
 								/>
 						</StackPanel>
 					</SplitView.Pane>

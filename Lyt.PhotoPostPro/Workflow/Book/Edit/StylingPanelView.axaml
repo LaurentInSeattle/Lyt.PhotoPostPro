@@ -9,20 +9,27 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 
-	xmlns:images="clr-namespace:Lyt.Avalonia.Controls.Images;assembly=Lyt.Avalonia.Controls"
-	xmlns:local="using:Lyt.PhotoPostPro.Workflow.Documentation"
-	xmlns:shared="clr-namespace:Lyt.PhotoPostPro.Workflow.Shared"
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
-	xmlns:meta="clr-namespace:Lyt.PhotoPostPro.Panes.MetadataPane"
+	xmlns:toggle="clr-namespace:Lyt.Avalonia.Controls.Toggle;assembly=Lyt.Avalonia.Controls"
 
 	Background="Transparent"
+	Width="360" 
 	>
+	<!-- Width is fixed at 360 in BookEditView --> 
 	<Grid
-		Background="#40008080"
+		Background="#28002080"
 		>
-		<!-- Styles --> 
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" /> <!-- Built In Styles --> 
+			<RowDefinition Height="12" /> <!-- Spacer --> 
+			<RowDefinition Height="Auto" /> <!-- Style Editor --> 
+			<RowDefinition Height="*" /> <!-- Spacer --> 
+		</Grid.RowDefinitions>
+
+		<!-- Built In Styles --> 
 		<ListBox
-			Grid.Row="2"
+			Grid.Row="0"
+			Margin="2 0 2 0"
 			x:Name="StripListBox"
 			ItemsSource="{Binding Styles}"
 			SelectedIndex="{Binding SelectedStyleIndex}"
@@ -41,10 +48,129 @@
 				<DataTemplate>
 					<vm:TextStyleView 
 						Margin="4 0 4 0"
-						Width="292" MaxHeight="180"
+						Width="344" MaxHeight="200"
 						/>
 				</DataTemplate>
 			</ListBox.ItemTemplate>
 		</ListBox>
+
+		<!-- Style Editor --> 
+		<Grid 
+			Grid.Row="2"
+			> 
+			<Grid.RowDefinitions>
+				<RowDefinition Height="64" /> <!-- Font Family --> 
+				<RowDefinition Height="64" /> <!-- Font Size -->
+				<RowDefinition Height="84" /> <!-- Font Weight and Style-->
+				<RowDefinition Height="64" /> <!-- TextAlignment -->
+				<RowDefinition Height="84" /> <!-- Font Color -->
+				<RowDefinition Height="60" /> <!-- Apply to style button -->
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="0" /> <!-- Label --> 
+				<ColumnDefinition Width="360" /> <!-- Control -->
+			</Grid.ColumnDefinitions>
+
+			<!-- Font Family --> 
+			<TextBlock
+				Grid.Column="0" Grid.Row="0" 
+				Text="{DynamicResource Tools.Editor.FontFamilyPrompt}"
+				Theme="{StaticResource Medium}"
+				TextAlignment="Right"
+				VerticalAlignment="Center" HorizontalAlignment="Right"
+				/>
+			<ComboBox
+				Grid.Column="1" Grid.Row="0" 
+				IsEditable="False"
+				Width="344" Height="44"
+				VerticalAlignment="Center" HorizontalAlignment="Center"
+				ItemsSource="{Binding SupportedFontFamilies}"
+				SelectedIndex="{Binding SelectedFontFamilyIndex}"
+				>
+				<ComboBox.ItemsPanel>
+					<ItemsPanelTemplate>
+						<StackPanel Orientation="Vertical"/>
+					</ItemsPanelTemplate>
+				</ComboBox.ItemsPanel>
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock 
+							Text="{Binding Name}" 
+							FontFamily="{Binding}" 
+							Foreground="{StaticResource LightAqua_0_100}"
+							FontSize="22"
+							/>
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+
+			<!-- Font Size --> 
+			<StackPanel
+				Orientation="Horizontal"
+				Grid.Column="1" Grid.Row="1" 
+				HorizontalAlignment="Center" VerticalAlignment="Center" 
+				>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="subtract"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnSmallerFont}"
+					Width="60" Height="44" 
+					Margin="0"
+					/>
+				<TextBlock
+					Text="{Binding FontSize}"
+					Theme="{StaticResource Large}"
+					TextAlignment="Center"
+					HorizontalAlignment="Center" VerticalAlignment="Center" 
+					FontSize="24"
+					FontWeight="DemiBold"
+					Width="60"
+					Margin="12 0 12 0"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="add"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnLargerFont}"
+					Width="68" Height="44" 
+					Margin="0"
+					/>
+			</StackPanel>
+
+			<!-- Font Styles -->
+			<Grid
+				Grid.Column="1" Grid.Row="2" 
+				>
+				<Grid.ColumnDefinitions> 
+					<ColumnDefinition Width="*"/> 
+					<ColumnDefinition Width="*"/> 
+				</Grid.ColumnDefinitions>
+				<toggle:ToggleSwitch
+					x:Name="BoldSwitch"
+					Grid.Column="0"
+					Style="{StaticResource StandardToggleSwitch}"
+					Orientation="Vertical"
+					Height="72" Width="120"
+					TrueText="Bold"
+					FalseText="Regular"
+					HorizontalAlignment="Center" VerticalAlignment="Center"
+					Value="{Binding IsBold}"
+					/>
+				<toggle:ToggleSwitch
+					x:Name="ItalicSwitch"
+					Grid.Column="1"
+					Style="{StaticResource StandardToggleSwitch}"
+					Orientation="Vertical"
+					Height="72" Width="120"
+					TrueText="Italic"
+					FalseText="Regular"
+					HorizontalAlignment="Center" VerticalAlignment="Center"
+					Value="{Binding IsItalic}"
+					/>
+			</Grid>
+		</Grid>
 	</Grid>
 </UserControl>

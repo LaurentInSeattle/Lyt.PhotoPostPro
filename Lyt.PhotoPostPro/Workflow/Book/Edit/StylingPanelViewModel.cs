@@ -1,6 +1,6 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.PhotoPostPro.Model.PhotoBook.Typography;
+using static Lyt.PhotoPostPro.Workflow.Tools.ToolsStatics;
 
 using Books = Model.PhotoBook;
 using Pages = Model.PhotoBook.Pages;
@@ -12,6 +12,7 @@ public partial class StylingPanelViewModel :
 {
     private bool isProgammaticUpdate;
     private SlotViewModel? selectedTextSlot; 
+    private int fontSize = 22;
 
     [ObservableProperty]
     // The collection of styles in the list box
@@ -21,9 +22,27 @@ public partial class StylingPanelViewModel :
     // SelectedIndex in the styles list box  
     public partial int SelectedStyleIndex { get; set; }
 
+    [ObservableProperty]
+    public partial List<FontFamily> SupportedFontFamilies { get; set; }
+
+    [ObservableProperty]
+    public partial int SelectedFontFamilyIndex { get; set; }
+
+    [ObservableProperty]
+    public partial string FontSize { get; set; } = "22";
+
+    [ObservableProperty]
+    public partial bool IsBold { get; set; } = false;
+
+    [ObservableProperty]
+    public partial bool IsItalic { get; set; } = false;
+
     public StylingPanelViewModel(PhotoPostProModel model)
     {
+        this.SupportedFontFamilies = FontFamilies();
+
         this.Subscribe<BookTextSlotSelectedMessage>();
+
         this.Update(model); 
     }
 
@@ -96,5 +115,33 @@ public partial class StylingPanelViewModel :
 
         var style = this.Styles[value].SlotTextStyle;
         new BookApplyStyleMessage(this.selectedTextSlot, style).Publish(); 
+    }
+
+    [RelayCommand]
+    public void OnSmallerFont()
+    {
+        if (int.TryParse(this.FontSize, out int fontSize))
+        {
+            this.FontSize = (fontSize - 2).ToString();
+        }
+    }
+
+    [RelayCommand]
+    public void OnLargerFont()
+    {
+        if (int.TryParse(this.FontSize, out int fontSize))
+        {
+            this.FontSize = (fontSize + 2).ToString();
+        }
+    }
+
+    partial void OnIsBoldChanged ( bool value)
+    {
+
+    }
+
+    partial void OnIsItalicChanged(bool value)
+    {
+
     }
 }
