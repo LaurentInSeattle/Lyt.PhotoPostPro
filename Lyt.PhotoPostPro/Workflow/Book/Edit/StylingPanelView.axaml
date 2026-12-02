@@ -21,7 +21,7 @@
 		>
 		<Grid.RowDefinitions>
 			<RowDefinition Height="Auto" /> <!-- Built In Styles --> 
-			<RowDefinition Height="12" /> <!-- Spacer --> 
+			<RowDefinition Height="16" /> <!-- Spacer --> 
 			<RowDefinition Height="Auto" /> <!-- Style Editor --> 
 			<RowDefinition Height="*" /> <!-- Spacer --> 
 		</Grid.RowDefinitions>
@@ -60,11 +60,11 @@
 			> 
 			<Grid.RowDefinitions>
 				<RowDefinition Height="64" /> <!-- Font Family --> 
-				<RowDefinition Height="64" /> <!-- Font Size -->
-				<RowDefinition Height="84" /> <!-- Font Weight and Style-->
-				<RowDefinition Height="64" /> <!-- TextAlignment -->
 				<RowDefinition Height="84" /> <!-- Font Color -->
-				<RowDefinition Height="60" /> <!-- Apply to style button -->
+				<RowDefinition Height="84" /> <!-- Font Weight and Style-->
+				<RowDefinition Height="64" /> <!-- Font Size -->
+				<RowDefinition Height="64" /> <!-- TextAlignment -->
+				<RowDefinition Height="84" /> <!-- Apply to style button -->
 			</Grid.RowDefinitions>
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="0" /> <!-- Label --> 
@@ -104,53 +104,31 @@
 				</ComboBox.ItemTemplate>
 			</ComboBox>
 
-			<!-- Font Size --> 
-			<StackPanel
-				Orientation="Horizontal"
+			<!-- Font ForegroundColor -->
+			<ColorPicker
 				Grid.Column="1" Grid.Row="1" 
-				HorizontalAlignment="Center" VerticalAlignment="Center" 
-				>
-				<glyphs:GlyphButton
-					Style="{StaticResource PanelIconButton}"
-					Layout="IconOnly"
-					GlyphSource="subtract"
-					GlyphStrokeThickness="0.1"
-					Command="{Binding OnSmallerFont}"
-					Width="60" Height="44" 
-					Margin="0"
-					/>
-				<TextBlock
-					Text="{Binding FontSize}"
-					Theme="{StaticResource Large}"
-					TextAlignment="Center"
-					HorizontalAlignment="Center" VerticalAlignment="Center" 
-					FontSize="24"
-					FontWeight="DemiBold"
-					Width="60"
-					Margin="12 0 12 0"
-					/>
-				<glyphs:GlyphButton
-					Style="{StaticResource PanelIconButton}"
-					Layout="IconOnly"
-					GlyphSource="add"
-					GlyphStrokeThickness="0.1"
-					Command="{Binding OnLargerFont}"
-					Width="68" Height="44" 
-					Margin="0"
-					/>
-			</StackPanel>
+				Width="344" Height="44"
+				Color="{Binding ForegroundColor}"
+				ColorModel="Rgba"
+				Foreground="{StaticResource LightAqua_0_120}"
+				IsAlphaEnabled="False"
+				IsAlphaVisible="False"
+				VerticalAlignment="Center" HorizontalAlignment="Stretch" 
+				/> 
 
 			<!-- Font Styles -->
 			<Grid
 				Grid.Column="1" Grid.Row="2" 
 				>
 				<Grid.ColumnDefinitions> 
+					<ColumnDefinition Width="26"/> 
 					<ColumnDefinition Width="*"/> 
+					<ColumnDefinition Width="80"/> 
 					<ColumnDefinition Width="*"/> 
 				</Grid.ColumnDefinitions>
 				<toggle:ToggleSwitch
 					x:Name="BoldSwitch"
-					Grid.Column="0"
+					Grid.Column="1"
 					Style="{StaticResource StandardToggleSwitch}"
 					Orientation="Vertical"
 					Height="72" Width="120"
@@ -161,7 +139,7 @@
 					/>
 				<toggle:ToggleSwitch
 					x:Name="ItalicSwitch"
-					Grid.Column="1"
+					Grid.Column="3"
 					Style="{StaticResource StandardToggleSwitch}"
 					Orientation="Vertical"
 					Height="72" Width="120"
@@ -171,6 +149,102 @@
 					Value="{Binding IsItalic}"
 					/>
 			</Grid>
+
+			<!-- Font Size --> 
+			<Grid
+				Grid.Column="1" Grid.Row="3" 
+				>
+				<Grid.ColumnDefinitions> 
+					<ColumnDefinition Width="*"/> 
+					<ColumnDefinition Width="*"/> 
+					<ColumnDefinition Width="*"/> 
+				</Grid.ColumnDefinitions>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Grid.Column="0"
+					Layout="IconOnly"
+					GlyphSource="font_decrease"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnSmallerFont}"
+					Width="70" Height="40" 
+					Margin="0"
+					/>
+				<TextBlock
+					Text="{Binding FontSize}"
+					Theme="{StaticResource Large}"
+					Grid.Column="1"
+					TextAlignment="Center"
+					HorizontalAlignment="Center" VerticalAlignment="Center" 
+					FontSize="26"
+					FontWeight="DemiBold"
+					Width="60"
+					Margin="12 0 12 0"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Grid.Column="2"
+					Layout="IconOnly"
+					GlyphSource="font_increase"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnLargerFont}"
+					Width="70" Height="40" 
+					Margin="0"
+					/>
+			</Grid>
+
+			<!-- Text Align -->
+			<Grid
+				Grid.Column="1" Grid.Row="4" 
+				>
+				<Grid.ColumnDefinitions> 
+					<ColumnDefinition Width="*"/> 
+					<ColumnDefinition Width="*"/> 
+					<ColumnDefinition Width="*"/> 
+				</Grid.ColumnDefinitions>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Grid.Column="0"
+					Layout="IconOnly"
+					GlyphSource="text_align_left"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnLeftAlign}"
+					Width="70" Height="40" 
+					Margin="0"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Grid.Column="1"
+					Layout="IconOnly"
+					GlyphSource="text_align_center"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnCenterAlign}"
+					Width="70" Height="40" 
+					Margin="0"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Grid.Column="2"
+					Layout="IconOnly"
+					GlyphSource="text_align_right"
+					GlyphStrokeThickness="0.1"
+					Command="{Binding OnRightAlign}"
+					Width="70" Height="40" 
+					Margin="0"
+					/>
+			</Grid>
+
+			<glyphs:GlyphButton
+				Grid.Column="1" Grid.Row="5"
+				Style="{StaticResource PanelIconButton}"
+				Layout="IconTextRightSide"
+				Text="Apply to Style"
+				GlyphSource="text_edit_style"
+				GlyphStrokeThickness="0.1"
+				Width="344" Height="64"
+				FontSize="20"
+				HorizontalAlignment="Center" VerticalAlignment="Center"
+				Command="{Binding OnApplyToStyle}"
+				/>
 		</Grid>
 	</Grid>
 </UserControl>

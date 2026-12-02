@@ -29,6 +29,9 @@ public partial class StylingPanelViewModel :
     public partial int SelectedFontFamilyIndex { get; set; }
 
     [ObservableProperty]
+    public partial Color ForegroundColor { get; set; } = Color.FromUInt32(0xFF_FF_FF_FF); // Pure White 
+
+    [ObservableProperty]
     public partial string FontSize { get; set; } = "22";
 
     [ObservableProperty]
@@ -116,23 +119,39 @@ public partial class StylingPanelViewModel :
         var style = this.Styles[value].SlotTextStyle;
         new BookApplyStyleMessage(this.selectedTextSlot, style).Publish(); 
     }
+    
+    [RelayCommand]
+    public void OnApplyToStyle()
+    {
+    }
+
+    [RelayCommand]
+    public void OnLeftAlign()
+    {
+    }
+
+    [RelayCommand]
+    public void OnCenterAlign()
+    {
+    }
+
+    [RelayCommand]
+    public void OnRightAlign()
+    {
+    }
 
     [RelayCommand]
     public void OnSmallerFont()
     {
-        if (int.TryParse(this.FontSize, out int fontSize))
-        {
-            this.FontSize = (fontSize - 2).ToString();
-        }
+        -- this.fontSize;
+        this.FontSize = this.fontSize.ToString();
     }
 
     [RelayCommand]
     public void OnLargerFont()
     {
-        if (int.TryParse(this.FontSize, out int fontSize))
-        {
-            this.FontSize = (fontSize + 2).ToString();
-        }
+        ++this.fontSize;
+        this.FontSize = this.fontSize.ToString();
     }
 
     partial void OnIsBoldChanged ( bool value)
