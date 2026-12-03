@@ -1,7 +1,5 @@
 namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.PhotoPostPro.Model.PhotoBook.Slots;
-
 public partial class SlotView : View
 {
     public SlotView()
@@ -14,6 +12,7 @@ public partial class SlotView : View
     {
         if (this.DataContext is SlotViewModel slotViewModel)
         {
+            Debug.WriteLine(" SlotViewModel Click " + slotViewModel.IsImageSlot); 
             slotViewModel.OnClicked(false);
             e.Handled = true;
         }

@@ -1,5 +1,9 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
+using Lyt.PhotoPostPro.Model.PhotoBook.Slots;
+
+using Model.PhotoBook.Typography;
+
 using static Lyt.PhotoPostPro.Workflow.Tools.ToolsStatics;
 
 using Books = Model.PhotoBook;
@@ -10,9 +14,14 @@ public partial class StylingPanelViewModel :
     ViewModel<StylingPanelView>,
     IRecipient<BookTextSlotSelectedMessage>
 {
+    private readonly PhotoPostProModel model;
     private bool isProgammaticUpdate;
-    private SlotViewModel? selectedTextSlot; 
+    private SlotViewModel? selectedTextSlot;
+    private SlotTextStyle? selectedSlotTextStyle;
     private int fontSize = 22;
+
+    [ObservableProperty]
+    public partial bool IsEnabled { get; set; } = false;
 
     [ObservableProperty]
     // The collection of styles in the list box
@@ -42,17 +51,16 @@ public partial class StylingPanelViewModel :
 
     public StylingPanelViewModel(PhotoPostProModel model)
     {
+        this.model = model;
         this.SupportedFontFamilies = FontFamilies();
-
         this.Subscribe<BookTextSlotSelectedMessage>();
-
-        this.Update(model); 
+        this.Update();
     }
 
-    public void Update (PhotoPostProModel model)
+    public void Update()
     {
         // ! We have a book 
-        var book = model.BookManager.CurrentBook!;
+        var book = this.model.BookManager.CurrentBook!;
         var pageColor =
             book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White;
         var styles = model.TextStyles.AvailableSlotTextStyles;
@@ -63,45 +71,77 @@ public partial class StylingPanelViewModel :
             list.Add(textStyleViewModel);
         }
 
-        this.Styles = [with(list)];
+        With.Flag(ref this.isProgammaticUpdate, () =>
+        {
+            // Lame but works: Force state changes to prevent 
+            // incorrect state displayed on the UI switches 
+            this.IsBold = true;
+            this.IsBold = false;
+            this.IsItalic = true;
+            this.IsItalic = false;
+
+            // But this is actually needed.
+            this.Styles = [with(list)];
+        }); 
     }
 
     public void Receive(BookTextSlotSelectedMessage message)
     {
-        this.selectedTextSlot = message.TextSlotViewModel; 
+        Debug.WriteLine(" Received : BookTextSlotSelectedMessage");
+
+        this.selectedTextSlot = message.TextSlotViewModel;
         if (this.selectedTextSlot is null)
         {
             // nothing selected 
-            return; 
+            this.IsEnabled = false;
+            this.selectedSlotTextStyle = null;
+            return;
         }
 
         if (this.selectedTextSlot.Slot is not Slots.TextSlot textSlot)
         {
             // not text , should never happen 
+            this.IsEnabled = false;
+            this.selectedTextSlot = null;
+            this.selectedSlotTextStyle = null;
             return;
         }
 
-        string styleName = textSlot.Style.FriendlyName; 
+        this.IsEnabled = true;
+        this.selectedSlotTextStyle = textSlot.Style;
+
+        // Load UI from current style 
+        With.Flag(ref this.isProgammaticUpdate, () =>
+        {
+            this.fontSize = this.selectedSlotTextStyle.FontSize;
+            this.FontSize = this.fontSize.ToString();
+            var fontStyle = this.selectedSlotTextStyle.FontStyle;
+            this.IsBold = fontStyle == BookFontStyle.Bold || fontStyle == BookFontStyle.BoldItalic;
+            this.IsItalic = fontStyle == BookFontStyle.Italic || fontStyle == BookFontStyle.BoldItalic; ;
+        });
+
+        // Default styles 
+        string styleName = textSlot.Style.FriendlyName;
         With.Flag(ref this.isProgammaticUpdate, () =>
         {
             // Find matching style in list             
             for (int index = 0; index < this.Styles.Count; ++index)
             {
-                var styleViewModel = this.Styles[index]; 
-                if ( styleViewModel.SlotTextStyle.FriendlyName == styleName)
+                var styleViewModel = this.Styles[index];
+                if (styleViewModel.SlotTextStyle.FriendlyName == styleName)
                 {
                     this.SelectedStyleIndex = index;
-                    break; 
+                    break;
                 }
             }
-        }); 
+        });
     }
 
     partial void OnSelectedStyleIndexChanged(int value)
     {
         if (this.isProgammaticUpdate)
         {
-            return; 
+            return;
         }
 
         if (this.selectedTextSlot is null)
@@ -116,10 +156,16 @@ public partial class StylingPanelViewModel :
             return;
         }
 
+        if ( value < 0 || value >= this.Styles.Count)
+        {
+            // out of range,  can happen 
+            return;
+        }
+
         var style = this.Styles[value].SlotTextStyle;
-        new BookApplyStyleMessage(this.selectedTextSlot, style).Publish(); 
+        new BookApplyStyleMessage(this.selectedTextSlot, style).Publish();
     }
-    
+
     [RelayCommand]
     public void OnApplyToStyle()
     {
@@ -143,24 +189,82 @@ public partial class StylingPanelViewModel :
     [RelayCommand]
     public void OnSmallerFont()
     {
-        -- this.fontSize;
-        this.FontSize = this.fontSize.ToString();
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        {
+            return;
+        }
+
+        --this.fontSize;
+        if (this.fontSize < 4)
+        {
+            this.fontSize = 4;
+        }
+
+        this.UpdateFontSize();
     }
 
     [RelayCommand]
     public void OnLargerFont()
     {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        {
+            return;
+        }
+
         ++this.fontSize;
+        if (this.fontSize > 200)
+        {
+            this.fontSize = 200;
+        }
+
+        this.UpdateFontSize();
+    }
+
+    private void UpdateFontSize()
+    {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        {
+            return;
+        }
+
         this.FontSize = this.fontSize.ToString();
+        this.selectedSlotTextStyle.FontSize = this.fontSize;
+        this.UpdateModel();
     }
 
-    partial void OnIsBoldChanged ( bool value)
-    {
+    partial void OnIsBoldChanged(bool value) => this.UpdateFontStyle(); 
 
+    partial void OnIsItalicChanged(bool value) => this.UpdateFontStyle(); 
+
+    private void UpdateFontStyle()
+    {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        {
+            return;
+        }
+
+        BookFontStyle bookFontStyle =
+            this.IsBold && this.IsItalic ?
+                BookFontStyle.BoldItalic :
+                this.IsBold && !this.IsItalic ?
+                    BookFontStyle.Bold :
+                    !this.IsBold && this.IsItalic ?
+                        BookFontStyle.Italic :
+                        BookFontStyle.Regular;
+        this.selectedSlotTextStyle.FontStyle = bookFontStyle;
+        this.UpdateModel();
     }
 
-    partial void OnIsItalicChanged(bool value)
+    private void UpdateModel()
     {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        {
+            return;
+        }
 
+        var bookManager = this.model.BookManager;
+        var textSlot = (TextSlot)this.selectedTextSlot.Slot;
+        var page = this.selectedTextSlot.Page;
+        bookManager.UpdateTextSlotStyle(page, textSlot, this.selectedSlotTextStyle);
     }
 }

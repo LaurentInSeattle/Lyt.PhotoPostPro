@@ -13,6 +13,7 @@
 	xmlns:toggle="clr-namespace:Lyt.Avalonia.Controls.Toggle;assembly=Lyt.Avalonia.Controls"
 
 	Background="Transparent"
+	IsEnabled="{Binding IsEnabled}"
 	Width="360" 
 	>
 	<!-- Width is fixed at 360 in BookEditView --> 
@@ -175,9 +176,9 @@
 					Grid.Column="1"
 					TextAlignment="Center"
 					HorizontalAlignment="Center" VerticalAlignment="Center" 
-					FontSize="26"
+					FontSize="28"
 					FontWeight="DemiBold"
-					Width="60"
+					Width="64"
 					Margin="12 0 12 0"
 					/>
 				<glyphs:GlyphButton
@@ -246,5 +247,12 @@
 				Command="{Binding OnApplyToStyle}"
 				/>
 		</Grid>
+
+		<!-- Gray out everything if not enabled -->
+		<Rectangle
+			Fill="#80202060"
+			Grid.RowSpan="999"
+			IsVisible="{Binding !IsEnabled}"
+			/>
 	</Grid>
 </UserControl>

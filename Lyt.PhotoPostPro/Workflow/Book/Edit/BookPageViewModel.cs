@@ -101,8 +101,28 @@ public partial class BookPageViewModel :
             return;
         }
 
+        // Save the Id of the selected slot if any 
+        Guid slotId = Guid.Empty;
+        if (SlotViewModel.SelectedSlot is not null)
+        {
+            slotId = SlotViewModel.SelectedSlot.Slot.Id;
+        }
+
         this.Slots.Clear();
         this.CreateSlots();
+
+        // Restore selection 
+        if (slotId != Guid.Empty)
+        {
+            foreach (var slotViewModel in this.Slots)
+            {
+                if (slotViewModel.Slot.Id == slotId)
+                {
+                    slotViewModel.Select();
+                    break;
+                }
+            }
+        }
     }
 
     public void ShowGridLines(bool show) => this.AreVisibleGridLines = !this.IsDummy && show;

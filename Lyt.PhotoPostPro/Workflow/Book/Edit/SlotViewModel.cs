@@ -43,6 +43,7 @@ public partial class SlotViewModel :
             }
             else if (value.Slot is TextSlot)
             {
+                Debug.WriteLine(" Published : BookTextSlotSelectedMessage");
                 new BookTextSlotSelectedMessage(value).Publish();
             }
         }
@@ -52,7 +53,6 @@ public partial class SlotViewModel :
     public readonly Slots.Slot Slot;
 
     private readonly PhotoPostProModel model;
-    private readonly BookEditViewModel bookEditViewModel;
     private readonly Slots.ImageSlot? imageSlot;
     private readonly Slots.TextSlot? textSlot;
 
@@ -124,8 +124,6 @@ public partial class SlotViewModel :
         this.model = model;
         this.Page = page;
         this.Slot = slot;
-
-        this.bookEditViewModel = App.GetRequiredService<BookEditViewModel>();
 
         this.isSelected = false;
         this.isHighlighted = false;

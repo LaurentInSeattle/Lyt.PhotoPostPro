@@ -13,6 +13,7 @@ public sealed partial class BookManager
         QuestPDF.Settings.UseSystemFonts = true;
     }
 
+    #region Doc - About:  QuestPDF.Settings.UseSystemFonts 
     /*
     About:  QuestPDF.Settings.UseSystemFonts = true;
 
@@ -36,9 +37,9 @@ public sealed partial class BookManager
     • PDF/A compliance: If your print vendor specifically requires PDF/A-1b or PDF/A-2b standards (which enforce strict 
         font embedding rules and color profiles), ensure you test the output or run it through a PDF/A validator, as 
         standard PDF generation does not automatically attach PDF/A conformance metadata.
-
     */
-
+    #endregion 
+    
     public const string PhotoBooksFolderName = "PhotoBooks";
     public const string PhotoBooksFolderImagesName = "Images";
     public const string PhotoBookJSonFileName = "Photobook.json";
