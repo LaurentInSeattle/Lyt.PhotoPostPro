@@ -49,7 +49,7 @@ public sealed partial class WatermarkEditViewModel :
         this.editorViewModel = editorViewModel;
 
         this.SetDefaults();
-        this.SupportedFontFamilies = FontFamilies();
+        this.SupportedFontFamilies = ToolsStatics.FontFamilies;
         this.ValidationMessage = string.Empty;
     }
 

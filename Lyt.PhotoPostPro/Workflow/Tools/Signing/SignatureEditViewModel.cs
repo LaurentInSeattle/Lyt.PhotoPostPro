@@ -63,7 +63,7 @@ public sealed partial class SignatureEditViewModel : ViewModel<SignatureEditView
         this.editorViewModel = editorViewModel;
 
         this.SetDefaults();
-        this.SupportedFontFamilies = FontFamilies();
+        this.SupportedFontFamilies = ToolsStatics.FontFamilies;
         this.SupportedFontWeights = SupportedFontWeightText;
 
         // Enforce property changed

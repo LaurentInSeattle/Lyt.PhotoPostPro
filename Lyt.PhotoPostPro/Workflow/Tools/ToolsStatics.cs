@@ -109,16 +109,21 @@ internal static class ToolsStatics
         "Tools.Editor.Hefty",
     ];
 
-    internal static List<FontFamily> FontFamilies()
+    private static List<FontFamily>? fontFamilies ;
+
+    // ! Loaded 
+    internal static List<FontFamily> FontFamilies => fontFamilies!;
+
+    internal static void LoadFontFamilies()
     {
         var fontCollection = FontManager.Current.SystemFonts;
-        var fontFamilies = new List<FontFamily>(fontCollection).OrderBy(x => x.Name).ToList();
+        var families = new List<FontFamily>(fontCollection).OrderBy(x => x.Name).ToList();
 
         // UGLY HACK !
         // Crash when opening the combo if the InterV font is present in the list
         // Note: Inter is doing fine...
         var toRemove =
-            (from family in fontFamilies
+            (from family in families
              where family.Name.StartsWith("InterV", StringComparison.InvariantCultureIgnoreCase)
              // where family.Name.StartsWith("Inter", StringComparison.InvariantCultureIgnoreCase) 
              select family).ToList();
@@ -126,11 +131,11 @@ internal static class ToolsStatics
         {
             foreach (var family in toRemove)
             {
-                fontFamilies.Remove(family);
+                families.Remove(family);
             }
         }
 
-        return fontFamilies;
+        fontFamilies = families;
     }
 
     internal static readonly List<BookPage> SupportedPagesValues =

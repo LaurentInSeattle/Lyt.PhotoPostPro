@@ -29,6 +29,7 @@ public sealed partial class ShellViewModel
         this.MouseMonitor.Start(App.MainWindow);
         this.KeyboardMonitor = new Keyboard();
         this.KeyboardMonitor.Start(App.MainWindow);
+        ToolsStatics.LoadFontFamilies();
         this.model.SetupLanguage();
         this.Subscribe<ToolbarCommandMessage>();
         this.Subscribe<LanguageChangedMessage>();

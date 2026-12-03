@@ -52,7 +52,7 @@ public partial class StylingPanelViewModel :
     public StylingPanelViewModel(PhotoPostProModel model)
     {
         this.model = model;
-        this.SupportedFontFamilies = FontFamilies();
+        this.SupportedFontFamilies = ToolsStatics.FontFamilies;
         this.Subscribe<BookTextSlotSelectedMessage>();
         this.Update();
     }
