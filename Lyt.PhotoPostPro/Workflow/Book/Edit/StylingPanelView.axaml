@@ -164,6 +164,7 @@
 					Style="{StaticResource PanelIconButton}"
 					Grid.Column="0"
 					Layout="IconOnly"
+					Behaviour="Continuous"
 					GlyphSource="font_decrease"
 					GlyphStrokeThickness="0.1"
 					Command="{Binding OnSmallerFont}"
@@ -185,6 +186,7 @@
 					Style="{StaticResource PanelIconButton}"
 					Grid.Column="2"
 					Layout="IconOnly"
+					Behaviour="Continuous"
 					GlyphSource="font_increase"
 					GlyphStrokeThickness="0.1"
 					Command="{Binding OnLargerFont}"
@@ -202,33 +204,41 @@
 					<ColumnDefinition Width="*"/> 
 					<ColumnDefinition Width="*"/> 
 				</Grid.ColumnDefinitions>
+				<glyphs:SelectionGroup x:Name="TextAlignmentGroup" />
 				<glyphs:GlyphButton
 					Style="{StaticResource PanelIconButton}"
 					Grid.Column="0"
+					Group="{Binding ElementName=TextAlignmentGroup}"
+					IsSelected="True"
 					Layout="IconOnly"
 					GlyphSource="text_align_left"
 					GlyphStrokeThickness="0.1"
-					Command="{Binding OnLeftAlign}"
+					Command="{Binding OnAlign}"
+					CommandParameter="Left"
 					Width="70" Height="40" 
 					Margin="0"
 					/>
 				<glyphs:GlyphButton
 					Style="{StaticResource PanelIconButton}"
+					Group="{Binding ElementName=TextAlignmentGroup}"
 					Grid.Column="1"
 					Layout="IconOnly"
 					GlyphSource="text_align_center"
 					GlyphStrokeThickness="0.1"
-					Command="{Binding OnCenterAlign}"
+					Command="{Binding OnAlign}"
+					CommandParameter="Center"
 					Width="70" Height="40" 
 					Margin="0"
 					/>
 				<glyphs:GlyphButton
 					Style="{StaticResource PanelIconButton}"
+					Group="{Binding ElementName=TextAlignmentGroup}"
 					Grid.Column="2"
 					Layout="IconOnly"
 					GlyphSource="text_align_right"
 					GlyphStrokeThickness="0.1"
-					Command="{Binding OnRightAlign}"
+					Command="{Binding OnAlign}"
+					CommandParameter="Right"
 					Width="70" Height="40" 
 					Margin="0"
 					/>

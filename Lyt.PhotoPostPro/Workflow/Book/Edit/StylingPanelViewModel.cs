@@ -14,8 +14,11 @@ public partial class StylingPanelViewModel :
     ViewModel<StylingPanelView>,
     IRecipient<BookTextSlotSelectedMessage>
 {
+    private const int MinFontSize = 4;
+    private const int MaxFontSize = 200;
+
     private readonly PhotoPostProModel model;
-    private bool isProgammaticUpdate;
+    private bool isProgrammaticUpdate;
     private SlotViewModel? selectedTextSlot;
     private SlotTextStyle? selectedSlotTextStyle;
     private int fontSize = 22;
@@ -71,7 +74,7 @@ public partial class StylingPanelViewModel :
             list.Add(textStyleViewModel);
         }
 
-        With.Flag(ref this.isProgammaticUpdate, () =>
+        With.Flag(ref this.isProgrammaticUpdate, () =>
         {
             // Lame but works: Force state changes to prevent 
             // incorrect state displayed on the UI switches 
@@ -111,7 +114,7 @@ public partial class StylingPanelViewModel :
         this.selectedSlotTextStyle = textSlot.Style;
 
         // Load UI from current style 
-        With.Flag(ref this.isProgammaticUpdate, () =>
+        With.Flag(ref this.isProgrammaticUpdate, () =>
         {
             this.fontSize = this.selectedSlotTextStyle.FontSize;
             this.FontSize = this.fontSize.ToString();
@@ -120,9 +123,12 @@ public partial class StylingPanelViewModel :
             this.IsItalic = fontStyle == BookFontStyle.Italic || fontStyle == BookFontStyle.BoldItalic; ;
         });
 
+        // Out the With because includes a "with" as well 
+        this.ProgrammaticSelectAlignment(this.selectedSlotTextStyle.TextAlignment);
+
         // Default styles 
         string styleName = textSlot.Style.FriendlyName;
-        With.Flag(ref this.isProgammaticUpdate, () =>
+        With.Flag(ref this.isProgrammaticUpdate, () =>
         {
             // Find matching style in list             
             for (int index = 0; index < this.Styles.Count; ++index)
@@ -139,7 +145,7 @@ public partial class StylingPanelViewModel :
 
     partial void OnSelectedStyleIndexChanged(int value)
     {
-        if (this.isProgammaticUpdate)
+        if (this.isProgrammaticUpdate)
         {
             return;
         }
@@ -172,49 +178,91 @@ public partial class StylingPanelViewModel :
     }
 
     [RelayCommand]
-    public void OnLeftAlign()
+    public void OnAlign(object? parameter)
     {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
+        {
+            return;
+        }
+
+        if (parameter is string tag)
+        {
+            BookTextAlignment bookTextAlignment = 
+                Enum.TryParse(tag, out BookTextAlignment kind) ? kind : BookTextAlignment.Left;
+            this.selectedSlotTextStyle.TextAlignment = bookTextAlignment;
+            this.UpdateModel();
+        }
+    }
+
+    private void ProgrammaticSelectAlignment(BookTextAlignment bookTextAlignment)
+    {
+        string parameter = bookTextAlignment.ToString();
+        GlyphButton? glyphButton = this.View.FindChildControlParametrized<GlyphButton>(parameter);
+        if (glyphButton is not null)
+        {
+            With.Flag(ref this.isProgrammaticUpdate, () =>
+            {
+                if (glyphButton.Group is SelectionGroup group)
+                {
+                    group.Select(glyphButton);
+                }
+                else
+                {
+                    glyphButton.IsSelected = true;
+                }
+            });
+        }
     }
 
     [RelayCommand]
-    public void OnCenterAlign()
+    public void OnSmallerFont(object? parameter)
     {
-    }
+        if (parameter is ButtonTag buttonTag && buttonTag == ButtonTag.CountinuousEnd)
+        {
+            return;
+        }
 
-    [RelayCommand]
-    public void OnRightAlign()
-    {
-    }
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
+        {
+            return;
+        }
 
-    [RelayCommand]
-    public void OnSmallerFont()
-    {
-        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        if (this.fontSize == MinFontSize)
         {
             return;
         }
 
         --this.fontSize;
-        if (this.fontSize < 4)
+        if (this.fontSize < MinFontSize)
         {
-            this.fontSize = 4;
+            this.fontSize = MinFontSize;
         }
 
         this.UpdateFontSize();
     }
 
     [RelayCommand]
-    public void OnLargerFont()
+    public void OnLargerFont(object? parameter)
     {
-        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        if ( parameter is ButtonTag buttonTag && buttonTag == ButtonTag.CountinuousEnd)
+        {
+            return; 
+        }
+
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
+        {
+            return;
+        }
+
+        if (this.fontSize == MaxFontSize)
         {
             return;
         }
 
         ++this.fontSize;
-        if (this.fontSize > 200)
+        if (this.fontSize > MaxFontSize)
         {
-            this.fontSize = 200;
+            this.fontSize = MaxFontSize;
         }
 
         this.UpdateFontSize();
@@ -222,7 +270,7 @@ public partial class StylingPanelViewModel :
 
     private void UpdateFontSize()
     {
-        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
         {
             return;
         }
@@ -238,7 +286,7 @@ public partial class StylingPanelViewModel :
 
     private void UpdateFontStyle()
     {
-        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
         {
             return;
         }
@@ -257,7 +305,7 @@ public partial class StylingPanelViewModel :
 
     private void UpdateModel()
     {
-        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgammaticUpdate)
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
         {
             return;
         }
