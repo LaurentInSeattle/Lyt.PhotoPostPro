@@ -260,7 +260,7 @@
 
 		<!-- Gray out everything if not enabled -->
 		<Rectangle
-			Fill="#80202060"
+			Fill="#80101060"
 			Grid.RowSpan="999"
 			IsVisible="{Binding !IsEnabled}"
 			/>

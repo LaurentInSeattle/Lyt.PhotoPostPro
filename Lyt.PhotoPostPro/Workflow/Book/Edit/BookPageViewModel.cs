@@ -101,6 +101,11 @@ public partial class BookPageViewModel :
             return;
         }
 
+        Schedule.OnUiThread(65, this.ReceiveBookPageEditedOnUiThread, DispatcherPriority.Background);
+    } 
+
+    public void ReceiveBookPageEditedOnUiThread()
+    {
         // Save the Id of the selected slot if any 
         Guid slotId = Guid.Empty;
         if (SlotViewModel.SelectedSlot is not null)
@@ -108,7 +113,24 @@ public partial class BookPageViewModel :
             slotId = SlotViewModel.SelectedSlot.Slot.Id;
         }
 
-        this.Slots.Clear();
+        try
+        {
+            this.Slots.Clear();
+        }
+        catch (Exception ex1)
+        {
+            Debug.WriteLine("BookPageViewModel.ReceiveBookPageEditedOnUiThread() Exception : " + ex1.Message);
+
+            try
+            {
+                this.Slots.Clear();
+            }
+            catch (Exception ex2)
+            {
+                Debug.WriteLine("BookPageViewModel.ReceiveBookPageEditedOnUiThread() Exception : " + ex2.Message);
+            }
+        }
+
         this.CreateSlots();
 
         // Restore selection 

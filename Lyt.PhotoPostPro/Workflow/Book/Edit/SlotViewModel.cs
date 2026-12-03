@@ -99,13 +99,14 @@ public partial class SlotViewModel :
     public partial FontFamily SlotFontFamily { get; set; } = DefaultFontFamily;
 
     [ObservableProperty]
-    public partial double SlotFontSize { get; set; }
+    public partial double SlotFontSize { get; set; } = 16.0; 
 
     [ObservableProperty]
-    public partial FontStyle SlotFontStyle { get; set; }
+    public partial FontStyle SlotFontStyle { get; set; } = FontStyle.Normal; 
 
     [ObservableProperty]
-    public partial FontWeight SlotFontWeight { get; set; }
+    // Initialization needed of else Ava will crash 
+    public partial FontWeight SlotFontWeight { get; set; } = FontWeight.Regular; 
 
     [ObservableProperty]
     public partial SolidColorBrush SlotForegroundColor { get; set; } = new(Colors.White);

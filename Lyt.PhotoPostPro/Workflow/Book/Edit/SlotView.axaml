@@ -48,6 +48,7 @@
 				IsVisible="{Binding IsTextBlockVisible}"
 				Text="{Binding SlotText}"
 				FontFamily="{Binding SlotFontFamily}"
+				FontWeight="{Binding SlotFontWeight}"
 				FontSize="{Binding SlotFontSize}"
 				FontStyle="{Binding SlotFontStyle}"
 				Foreground="{Binding SlotForegroundColor}"
@@ -75,7 +76,7 @@
 			<Rectangle
 				IsVisible="{Binding IsSlotBorderVisible}"
 				Fill="Transparent"
-				Stroke="{Binding SlotBorderBrush}"
+				Stroke="DodgerBlue"
 				StrokeThickness="2"
 				StrokeDashArray="2, 2"
 				IsHitTestVisible="False"

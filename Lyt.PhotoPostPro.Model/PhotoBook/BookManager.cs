@@ -704,6 +704,7 @@ public sealed partial class BookManager
                 Style = SlotTextStyle.LargeBodyText
             };
         newSlot.AdjustToPage(this.CurrentBook);
+        newSlot.AdjustColor(this.CurrentBook);
         page.Slots.Add(newSlot);
 
         // Save and Post message 

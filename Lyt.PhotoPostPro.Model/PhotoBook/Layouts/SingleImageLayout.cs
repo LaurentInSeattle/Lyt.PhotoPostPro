@@ -26,6 +26,7 @@ public sealed class SingleImageLayoutWithLegend : Layout
         textSlot.Text = legend;
         textSlot.Style = SlotTextStyle.LargeBodyText; 
         textSlot.Style.TextAlignment = BookTextAlignment.Center;
+        textSlot.AdjustColor(book); 
     }
 
     public SingleImageLayoutWithLegend() : base(PageLayout.SingleImageWithLegend)

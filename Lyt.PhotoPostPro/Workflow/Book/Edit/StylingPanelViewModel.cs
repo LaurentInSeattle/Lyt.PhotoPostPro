@@ -85,7 +85,7 @@ public partial class StylingPanelViewModel :
 
             // But this is actually needed.
             this.Styles = [with(list)];
-        }); 
+        });
     }
 
     public void Receive(BookTextSlotSelectedMessage message)
@@ -120,7 +120,32 @@ public partial class StylingPanelViewModel :
             this.FontSize = this.fontSize.ToString();
             var fontStyle = this.selectedSlotTextStyle.FontStyle;
             this.IsBold = fontStyle == BookFontStyle.Bold || fontStyle == BookFontStyle.BoldItalic;
-            this.IsItalic = fontStyle == BookFontStyle.Italic || fontStyle == BookFontStyle.BoldItalic; ;
+            this.IsItalic = fontStyle == BookFontStyle.Italic || fontStyle == BookFontStyle.BoldItalic;
+
+            var pdfColor = this.selectedSlotTextStyle.Color;
+            byte r = pdfColor.Red;
+            byte g = pdfColor.Green;
+            byte b = pdfColor.Blue;
+            this.ForegroundColor = Color.FromRgb(r, g, b);
+
+            // Find matching font family in list
+            bool found = false;
+            for (int index = 0; index < this.SupportedFontFamilies.Count; ++index)
+            {
+                var fontFamily = this.SupportedFontFamilies[index];
+                if (fontFamily.Name == this.selectedSlotTextStyle.FontFamily)
+                {
+                    this.SelectedFontFamilyIndex = index;
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found)
+            {
+                // Not found, select first one 
+                this.SelectedFontFamilyIndex = 0;
+            }
         });
 
         // Out the With because includes a "with" as well 
@@ -162,7 +187,7 @@ public partial class StylingPanelViewModel :
             return;
         }
 
-        if ( value < 0 || value >= this.Styles.Count)
+        if (value < 0 || value >= this.Styles.Count)
         {
             // out of range,  can happen 
             return;
@@ -170,6 +195,23 @@ public partial class StylingPanelViewModel :
 
         var style = this.Styles[value].SlotTextStyle;
         new BookApplyStyleMessage(this.selectedTextSlot, style).Publish();
+    }
+
+    partial void OnSelectedFontFamilyIndexChanged(int value)
+    {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
+        {
+            return;
+        }
+
+        if (value < 0 || value >= this.SupportedFontFamilies.Count)
+        {
+            // out of range, can happen 
+            return;
+        }
+
+        this.selectedSlotTextStyle.FontFamily = this.SupportedFontFamilies[value].Name;
+        this.UpdateModel();
     }
 
     [RelayCommand]
@@ -187,7 +229,7 @@ public partial class StylingPanelViewModel :
 
         if (parameter is string tag)
         {
-            BookTextAlignment bookTextAlignment = 
+            BookTextAlignment bookTextAlignment =
                 Enum.TryParse(tag, out BookTextAlignment kind) ? kind : BookTextAlignment.Left;
             this.selectedSlotTextStyle.TextAlignment = bookTextAlignment;
             this.UpdateModel();
@@ -244,9 +286,9 @@ public partial class StylingPanelViewModel :
     [RelayCommand]
     public void OnLargerFont(object? parameter)
     {
-        if ( parameter is ButtonTag buttonTag && buttonTag == ButtonTag.CountinuousEnd)
+        if (parameter is ButtonTag buttonTag && buttonTag == ButtonTag.CountinuousEnd)
         {
-            return; 
+            return;
         }
 
         if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
@@ -280,9 +322,9 @@ public partial class StylingPanelViewModel :
         this.UpdateModel();
     }
 
-    partial void OnIsBoldChanged(bool value) => this.UpdateFontStyle(); 
+    partial void OnIsBoldChanged(bool value) => this.UpdateFontStyle();
 
-    partial void OnIsItalicChanged(bool value) => this.UpdateFontStyle(); 
+    partial void OnIsItalicChanged(bool value) => this.UpdateFontStyle();
 
     private void UpdateFontStyle()
     {
@@ -300,6 +342,21 @@ public partial class StylingPanelViewModel :
                         BookFontStyle.Italic :
                         BookFontStyle.Regular;
         this.selectedSlotTextStyle.FontStyle = bookFontStyle;
+        this.UpdateModel();
+    }
+
+    
+    partial void OnForegroundColorChanged(Color value)
+    {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
+        {
+            return;
+        }
+
+        byte r = value.R;
+        byte g = value.G;
+        byte b = value.B;
+        this.selectedSlotTextStyle.Colorize(r, g, b);
         this.UpdateModel();
     }
 
