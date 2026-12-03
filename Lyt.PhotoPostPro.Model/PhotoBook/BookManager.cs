@@ -43,7 +43,8 @@ public sealed partial class BookManager
     public const string PhotoBooksFolderName = "PhotoBooks";
     public const string PhotoBooksFolderImagesName = "Images";
     public const string PhotoBookJSonFileName = "Photobook.json";
-    public const string PhotoBookPdfFileName = "Photobook.pdf";
+    public const string PhotoBookPrintPdfFileName = "Photobook_Print.pdf";
+    public const string PhotoBookDisplayPdfFileName = "Photobook_Display.pdf";
 
     public readonly string PhotobooksFolderPath = string.Empty;
 
@@ -236,6 +237,7 @@ public sealed partial class BookManager
     {
         this.IsEditing = true;
         this.CurrentBook = book;
+        this.EnsurePathAndFolder(book);
         this.model.PhotoBook = book.FriendlyName;
         this.model.AdjustDefaultTypography(book.DefaultPageBackground); 
         this.model.Save();
@@ -284,7 +286,7 @@ public sealed partial class BookManager
         return this.SaveBook(this.CurrentBook);
     }
 
-    public bool SaveBook(Book book)
+    public bool EnsurePathAndFolder(Book book)
     {
         try
         {
@@ -300,9 +302,25 @@ public sealed partial class BookManager
                 Directory.CreateDirectory(imagesFolder);
             }
 
-            string photoBookPdfPathName = Path.Combine(photobookFolderPath, PhotoBookPdfFileName);
-            book.OutputPdfPathName = photoBookPdfPathName;
+            book.OutputPrintPdfPathName = Path.Combine(photobookFolderPath, PhotoBookPrintPdfFileName);
+            book.OutputDisplayPdfPathName = Path.Combine(photobookFolderPath, PhotoBookDisplayPdfFileName);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            string msg = "Exception thrown when saving book. \n" + ex.ToString();
+            Debug.WriteLine(msg);
+            this.logger.Error(msg);
+            return false;
+        }
+    }
 
+    public bool SaveBook(Book book)
+    {
+        try
+        {
+            this.EnsurePathAndFolder(book);
+            string photobookFolderPath = Path.Combine(this.PhotobooksFolderPath, book.FolderName);
             string photobookPath = Path.Combine(photobookFolderPath, PhotoBookJSonFileName);
             var jsonTypeInfo = AppJsonContext.Default.Book;
             string serialized = fileManager.Serialize(book, jsonTypeInfo);

@@ -562,11 +562,15 @@ public partial class BookEditViewModel :
     {
         // ! we have a book 
         var book = this.model.BookManager.CurrentBook!;
-        string pdfPath = book.OutputPdfPathName;
+        string pdfPath = book.OutputDisplayPdfPathName;
         if (string.IsNullOrWhiteSpace(pdfPath) || !File.Exists(pdfPath))
         {
-            // No PDF book 
-            return;
+            pdfPath = book.OutputPrintPdfPathName;
+            if (string.IsNullOrWhiteSpace(pdfPath) || !File.Exists(pdfPath))
+            {
+                // No PDF book 
+                return;
+            }
         }
 
         string? folderPath = System.IO.Path.GetDirectoryName(pdfPath);

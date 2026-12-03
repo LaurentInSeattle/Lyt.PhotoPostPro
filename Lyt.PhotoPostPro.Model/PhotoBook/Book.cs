@@ -34,7 +34,9 @@ public sealed partial class Book : IEditable
 
     public string Description { get; set; } = string.Empty;
 
-    public string OutputPdfPathName { get; set; } = string.Empty;
+    public string OutputPrintPdfPathName { get; set; } = string.Empty;
+
+    public string OutputDisplayPdfPathName { get; set; } = string.Empty;
 
     public BookPage BookPage { get; set; } = BookPage.UsLetter;
 
@@ -595,15 +597,13 @@ public sealed partial class Book : IEditable
             {
                 default:
                 case BookResolution.Print:
-                    document.GeneratePdf(this.OutputPdfPathName);
-                    toReturn = this.OutputPdfPathName;
+                    document.GeneratePdf(this.OutputPrintPdfPathName);
+                    toReturn = this.OutputPrintPdfPathName;
                     break;
 
                 case BookResolution.Display:
-                    // string file = string.Concat("LowRes_", this.OutputPdfFileName);
-                    document.GeneratePdf(this.OutputPdfPathName);
-                    // toReturn = file;
-                    toReturn = this.OutputPdfPathName;
+                    document.GeneratePdf(this.OutputDisplayPdfPathName);
+                    toReturn = this.OutputDisplayPdfPathName;
                     break;
 
                 case BookResolution.Thumbnails:
