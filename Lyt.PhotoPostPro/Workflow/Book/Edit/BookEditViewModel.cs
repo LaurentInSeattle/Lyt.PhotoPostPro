@@ -601,9 +601,38 @@ public partial class BookEditViewModel :
         // Clear selection so that the Adorner layer will not pollute the PDF display 
         SlotViewModel.ClearSelection();
 
-        var book = this.model.BookManager.CurrentBook!;
-        var bookResolution =
-            this.PdfQualityIsDisplay ? BookResolution.Display : BookResolution.Print;
+        var book = this.model.BookManager.CurrentBook;
+        if(book is null)
+        {
+            return;
+        }
+
+        string? GeneratePdf(BookResolution bookResolution)
+        {
+            // ! we have a book 
+            var book = this.model.BookManager.CurrentBook!;
+            string? documentPath = book.GeneratePdf(bookResolution);
+            return documentPath;
+        }
+
+        void OnPdfGenerated(string? documentPath)
+        {
+            if (string.IsNullOrWhiteSpace(documentPath))
+            {
+                // failed :( 
+                return;
+            }
+            if (!File.Exists(documentPath))
+            {
+                // failed :( 
+                return;
+            }
+
+            this.IsEditing = false;
+            this.DocumentViewModel.Open(documentPath);
+        }
+
+        var bookResolution = this.PdfQualityIsDisplay ? BookResolution.Display : BookResolution.Print;
         int allPagesCount = book.AllPages().Count;
         if (allPagesCount == 0)
         {
@@ -613,8 +642,8 @@ public partial class BookEditViewModel :
         else if (allPagesCount <= 6)
         {
             // We can generate the PDF in the UI thread
-            string? documentPath = this.GeneratePdf(bookResolution);
-            this.OnPdfGenerated(documentPath);
+            string? documentPath = GeneratePdf(bookResolution);
+            OnPdfGenerated(documentPath);
         }
         else
         {
@@ -624,40 +653,15 @@ public partial class BookEditViewModel :
             // Generate the PDF in a background thread 
             Task.Run(() =>
             {
-                string? documentPath = this.GeneratePdf(bookResolution);
+                string? documentPath = GeneratePdf(bookResolution);
                 Schedule.OnUiThread(
                     60, () =>
                     {
-                        this.OnPdfGenerated(documentPath);
+                        OnPdfGenerated(documentPath);
                         this.SpinnerIsActive = false;
                     }, DispatcherPriority.Background);
             });
         }
-    }
-
-    private string? GeneratePdf(BookResolution bookResolution)
-    {
-        // ! we have a book 
-        var book = this.model.BookManager.CurrentBook!;
-        string? documentPath = book.GeneratePdf(bookResolution);
-        return documentPath;
-    }
-
-    private void OnPdfGenerated(string? documentPath)
-    {
-        if (string.IsNullOrWhiteSpace(documentPath))
-        {
-            // failed :( 
-            return;
-        }
-        if (!File.Exists(documentPath))
-        {
-            // failed :( 
-            return;
-        }
-
-        this.IsEditing = false;
-        this.DocumentViewModel.Open(documentPath);
     }
 
     [RelayCommand]
