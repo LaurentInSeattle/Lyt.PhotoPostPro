@@ -11,8 +11,10 @@
 
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
 	xmlns:toggle="clr-namespace:Lyt.Avalonia.Controls.Toggle;assembly=Lyt.Avalonia.Controls"
-	xmlns:doc="using:Lyt.PhotoPostPro.Workflow.Documentation"
 	xmlns:controls="clr-namespace:Lyt.PhotoPostPro.Controls"
+	xmlns:progress="clr-namespace:Lyt.Avalonia.Controls.Progress;assembly=Lyt.Avalonia.Controls"
+
+	xmlns:doc="using:Lyt.PhotoPostPro.Workflow.Documentation"
 
 	Background="Transparent"
 	>
@@ -65,7 +67,8 @@
 							<RowDefinition Height="44" />
 							<RowDefinition Height="44" />
 							<RowDefinition Height="*" />
-							<RowDefinition Height="64" />
+							<RowDefinition Height="58" />
+							<RowDefinition Height="58" />
 						</Grid.RowDefinitions>
 
 						<!-- Expander toggle--> 
@@ -156,10 +159,23 @@
 							Text="Remove From List"
 							GlyphSource="delete"
 							GlyphStrokeThickness="0.1"
-							Width="246" Height="64" 
+							Width="246" Height="52" 
 							FontSize="20"
-							HorizontalAlignment="Center" VerticalAlignment="Top"
+							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Command="{Binding OnDeleteCandidateImage}"
+							/>
+						<glyphs:GlyphButton
+							Grid.Row="4"
+							IsVisible="{Binding IsPaneOpen, ElementName=SplitViewLeft}"
+							Style="{StaticResource PanelIconButton}"
+							Layout="IconTextRightSide"
+							Text="Import Any Images"
+							GlyphSource="add_circle"
+							GlyphStrokeThickness="0.1"
+							Width="246" Height="52" 
+							FontSize="20"
+							HorizontalAlignment="Center" VerticalAlignment="Center"
+							Command="{Binding OnImportAnyImages}"
 							/>
 					</Grid>
 				</SplitView.Pane>
@@ -451,8 +467,16 @@
 								Grid.Row="0" Grid.Column="9"
 								Orientation="Horizontal"
 								>
+								<progress:ProgressRing
+									Width="44" Height="44" Margin="24 0 24 0"
+									IsVisible="{Binding SpinnerIsActive}"
+									IsActive="{Binding SpinnerIsActive}"
+									Foreground="{StaticResource OrangePeel_1_100}"
+									VerticalAlignment="Center" 
+									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
+									IsVisible="{Binding !SpinnerIsActive}"
 									Layout="IconOnly"
 									GlyphSource="eye"
 									GlyphStrokeThickness="0.1"

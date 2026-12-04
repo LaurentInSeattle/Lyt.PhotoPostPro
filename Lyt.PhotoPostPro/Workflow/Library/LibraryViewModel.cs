@@ -114,7 +114,7 @@ public sealed partial class LibraryViewModel :
     public partial bool HasNoPhotobook { get; set; }
 
     [ObservableProperty]
-    public partial string AddToPhotobookText { get; set; }
+    public partial string AddToPhotobookText { get; set; } = string.Empty;
 
     public LibraryViewModel(
         PhotoPostProModel photoPostProModel,

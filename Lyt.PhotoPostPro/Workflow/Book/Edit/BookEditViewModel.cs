@@ -43,6 +43,9 @@ public partial class BookEditViewModel :
     public partial bool ShowSafeArea { get; set; } = true;
 
     [ObservableProperty]
+    public partial bool SpinnerIsActive { get; set; }
+
+    [ObservableProperty]
     public partial bool PdfQualityIsDisplay { get; set; } = true;
 
     [ObservableProperty]
@@ -167,9 +170,9 @@ public partial class BookEditViewModel :
 
     private void LoadBook()
     {
-        var book= this.model.BookManager.CurrentBook;
+        var book = this.model.BookManager.CurrentBook;
         // ! we have a book we are loading it !
-        this.HasNoBinding = book!.BookBinding == BookBinding.None; 
+        this.HasNoBinding = book!.BookBinding == BookBinding.None;
         this.IsSingleImageMode = false;
 
         this.LoadPages();
@@ -365,20 +368,79 @@ public partial class BookEditViewModel :
         }
 
         BookImageViewModel selected = this.ImageThumbnails[this.SelectedThumbnailIndex];
-        Guid key = selected.Key; 
+        Guid key = selected.Key;
         var bookManager = this.model.BookManager;
 
         // ! We have a book 
         var includedImages = bookManager.CurrentBook!.IncludedImages;
-        if ( includedImages.Contains(key))
+        if (includedImages.Contains(key))
         {
             // TODO : Message
-            return; 
+            return;
         }
 
         selected.Detach();
         this.ImageThumbnails.Remove(selected);
-        bookManager.RemoveImageCandidate(key); 
+        bookManager.RemoveImageCandidate(key);
+    }
+
+    [RelayCommand]
+    public async Task OnImportAnyImages()
+    {
+        // Get TopLevel from the main window 
+        var topLevel = TopLevel.GetTopLevel(App.MainWindow);
+        if (topLevel is null)
+        {
+            return;
+        }
+
+        // Open the file picker dialog with options
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Import Images Files",
+            AllowMultiple = true,
+            FileTypeFilter = [FilePickerFileTypes.ImageAll]
+        });
+
+        if (files is null || files.Count == 0)
+        {
+            return;
+        }
+
+        // Loop through files and check if they are valid 
+        int imported = 0;
+        foreach (IStorageFile file in files)
+        {
+            Uri uri = file.Path;
+            if (!uri.IsFile)
+            {
+                continue;
+            }
+
+            string localPath = uri.LocalPath;
+            if (!File.Exists(localPath))
+            {
+                continue;
+            }
+
+            // Add the image to the book manager, no thumbnail is needed, the book manager
+            // will generate it
+            var bookMgr = this.model.BookManager;
+            bool success = bookMgr.ImportImage(localPath, exportedThumbnailPath: "");
+            if (success)
+            {
+                imported++;
+            }
+        }
+
+        if (imported > 0)
+        {
+            this.LoadImageCandidates();
+            this.AttachDragableToImages();
+        }
+
+        // Message end user how many images were imported successfully
+        // Not needed since they're going to appear in the film strip anyway
     }
 
     private void LoadPdfThumbnails()
@@ -533,23 +595,61 @@ public partial class BookEditViewModel :
     }
 
     [RelayCommand]
+    // Generate PDF document and launch the viewer if successful
     public void OnPreview()
     {
         // Clear selection so that the Adorner layer will not pollute the PDF display 
         SlotViewModel.ClearSelection();
 
-        // Generate PDF document and launch the viewer 
-        var bookMgr = this.model.BookManager;
+        var book = this.model.BookManager.CurrentBook!;
         var bookResolution =
             this.PdfQualityIsDisplay ? BookResolution.Display : BookResolution.Print;
+        int allPagesCount = book.AllPages().Count;
+        if (allPagesCount == 0)
+        {
+            // No pages in the book 
+            return;
+        }
+        else if (allPagesCount <= 6)
+        {
+            // We can generate the PDF in the UI thread
+            string? documentPath = this.GeneratePdf(bookResolution);
+            this.OnPdfGenerated(documentPath);
+        }
+        else
+        {
+            // We have a large book, launch the spinner
+            this.SpinnerIsActive = true;
+
+            // Generate the PDF in a background thread 
+            Task.Run(() =>
+            {
+                string? documentPath = this.GeneratePdf(bookResolution);
+                Schedule.OnUiThread(
+                    60, () =>
+                    {
+                        this.OnPdfGenerated(documentPath);
+                        this.SpinnerIsActive = false;
+                    }, DispatcherPriority.Background);
+            });
+        }
+    }
+
+    private string? GeneratePdf(BookResolution bookResolution)
+    {
         // ! we have a book 
-        string? documentPath = bookMgr.CurrentBook!.GeneratePdf(bookResolution);
+        var book = this.model.BookManager.CurrentBook!;
+        string? documentPath = book.GeneratePdf(bookResolution);
+        return documentPath;
+    }
+
+    private void OnPdfGenerated(string? documentPath)
+    {
         if (string.IsNullOrWhiteSpace(documentPath))
         {
             // failed :( 
             return;
         }
-
         if (!File.Exists(documentPath))
         {
             // failed :( 

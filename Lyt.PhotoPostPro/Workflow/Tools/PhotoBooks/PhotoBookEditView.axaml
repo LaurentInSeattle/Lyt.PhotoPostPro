@@ -157,7 +157,7 @@
 			VerticalAlignment="Center" HorizontalAlignment="Right"
 			/>
 		<ComboBox
-			Grid.Column="2" Grid.Row="5" 
+			Grid.Column="2" Grid.Row="6" 
 			IsEditable="False"
 			Width="360" Height="40"
 			VerticalAlignment="Center" HorizontalAlignment="Center"
