@@ -155,9 +155,33 @@ public sealed partial class Book : IEditable
         }
     }
 
+    public bool AlreadyHasImage(string imagePath)
+    {
+        if (string.IsNullOrWhiteSpace(imagePath))
+        {
+            return false;
+        }
+
+        foreach (var candidate in this.ImageCandidates.Values)
+        {
+            if (candidate.SourcePath == imagePath)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public BookImage? ImportImage(string booksPath, string imagePath, string thumbailPath, out string message)
     {
         message = string.Empty;
+
+        if(this.AlreadyHasImage(imagePath))
+        {
+            message = "Workflow.Book.AlreadyImported";
+            return null;
+        }
 
         if (!File.Exists(imagePath))
         {
@@ -180,7 +204,7 @@ public sealed partial class Book : IEditable
         try
         {
             // Step 0 - Prepare file paths 
-            var bookImage = new BookImage();
+            BookImage bookImage = new() { SourcePath = imagePath };
             string imageBaseFileName = bookImage.Id.ToShortString();
             string highResImageFileName = string.Concat(HighResPrefix, imageBaseFileName, JpgExtension);
             string mediumResImageFileName = string.Concat(MediumResPrefix, imageBaseFileName, JpgExtension);

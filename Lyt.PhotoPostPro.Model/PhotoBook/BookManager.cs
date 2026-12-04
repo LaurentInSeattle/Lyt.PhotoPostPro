@@ -529,10 +529,11 @@ public sealed partial class BookManager
 
         var imageCandidates = this.CurrentBook.ImageCandidates;
         imageCandidates.Remove(key);
+        this.CurrentBookThumbnails.Remove(key);
 
         var includedImages = this.CurrentBook.IncludedImages;
         includedImages.Remove(key); 
-        this.model.Save();
+        this.SaveCurrentBook();
         return true;
     }
 

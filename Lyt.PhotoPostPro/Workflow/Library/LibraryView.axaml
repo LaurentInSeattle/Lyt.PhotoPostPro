@@ -127,18 +127,20 @@
 				Command="{Binding OnProcess}"
 	    		/>
 			<glyphs:GlyphButton
-				x:Name="RemoveButton"
+				x:Name="PhotobookButton"
 				IsVisible="{Binding HasSelection}"
+				IsDisabled="{Binding HasNoPhotobook}"
 				Style="{StaticResource ViewIconButton}"
 				FontSize="24"
 				HorizontalAlignment="Center" VerticalAlignment="Center"
 				Width="520" Height="56"
-				Margin="0 0 0 4"
-				GlyphSource="delete"
+				Margin="0 4 0 12"
+				GlyphSource="add_circle"
 				ButtonBackground="BorderlessRectangle"
 				GlyphStrokeThickness="0"
-				Text="{DynamicResource Library.RemoveImage}"
-				Command="{Binding OnRemove}"
+				Text="{Binding AddToPhotobookText}"
+				Command="{Binding OnAddToPhotobook}"
+				ToolTip.Tip="This will add the original NON EDITED image to the currently selected photo book. Consider editing this image."
 	    		/>
 			<metadatapane:MetadataView
 				DataContext="{Binding SelectedThumnailMetadataViewModel}"
@@ -146,12 +148,26 @@
 				Margin="0 0 0 4"
 				/>
 			<glyphs:GlyphButton
+				x:Name="RemoveButton"
 				IsVisible="{Binding HasSelection}"
 				Style="{StaticResource ViewIconButton}"
 				FontSize="24"
 				HorizontalAlignment="Center" VerticalAlignment="Center"
 				Width="520" Height="56"
-				Margin="0 0 0 12"
+				Margin="0 8 0 4"
+				GlyphSource="delete"
+				ButtonBackground="BorderlessRectangle"
+				GlyphStrokeThickness="0"
+				Text="{DynamicResource Library.RemoveImage}"
+				Command="{Binding OnRemove}"
+	    		/>
+			<glyphs:GlyphButton
+				IsVisible="{Binding HasSelection}"
+				Style="{StaticResource ViewIconButton}"
+				FontSize="24"
+				HorizontalAlignment="Center" VerticalAlignment="Center"
+				Width="520" Height="56"
+				Margin="0 8 0 12"
 				GlyphSource="folder_open"
 				ButtonBackground="BorderlessRectangle"
 				GlyphStrokeThickness="0"

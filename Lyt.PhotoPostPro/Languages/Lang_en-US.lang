@@ -586,6 +586,9 @@
 	<system:String x:Key="Library.Day.Friday">Friday</system:String>
 	<system:String x:Key="Library.Day.Saturday">Saturday</system:String>
 
+	<system:String x:Key="Library.AddToPhotobook.NoBook">No Photo Book</system:String>
+	<system:String x:Key="Library.AddToPhotobook">Add 'As Is' to Photobook</system:String>
+
 	<!-- Library Dialogs -->
 	<system:String x:Key="Dialog.ConfirmRemove.Title">Remove from Library ?</system:String>
 	<system:String x:Key="Dialog.ConfirmRemove.Message">This master image and all its attached data such as thumbnails and edit logs will be deleted. &#xD;&#xA;&#xD;&#xA;All files will be moved to the Recycle Bin.&#xD;&#xA;&#xD;&#xA;This operation cannot be undone.</system:String>

@@ -61,7 +61,7 @@ public sealed partial class LibraryViewModel :
     private readonly ShellViewModel shellViewModel;
     private readonly LibraryManager libraryMgr;
 
-    private bool isFirstActivate; 
+    private bool isFirstActivate;
     private Viewing selectedViewing;
     private YearFolder? selectedYear;
     private MonthFolder? selectedMonth;
@@ -110,6 +110,12 @@ public sealed partial class LibraryViewModel :
     [ObservableProperty]
     public partial bool LibraryIsEmpty { get; set; }
 
+    [ObservableProperty]
+    public partial bool HasNoPhotobook { get; set; }
+
+    [ObservableProperty]
+    public partial string AddToPhotobookText { get; set; }
+
     public LibraryViewModel(
         PhotoPostProModel photoPostProModel,
         IDialogService dialogService,
@@ -126,7 +132,7 @@ public sealed partial class LibraryViewModel :
             IsActive = false,
         };
 
-        this.isFirstActivate= true;
+        this.isFirstActivate = true;
         this.HasSelection = false;
         this.selectedViewing = Viewing.Captured;
 
@@ -145,7 +151,7 @@ public sealed partial class LibraryViewModel :
 
         if (this.isFirstActivate)
         {
-            this.isFirstActivate = false; 
+            this.isFirstActivate = false;
 
             // Need to schedule so that the newly created control is bound to its view model 
             Schedule.OnUiThread(80, () =>
@@ -153,13 +159,26 @@ public sealed partial class LibraryViewModel :
                 int index = (int)this.selectedViewing;
                 if (index.IsInBounds(this.Options))
                 {
-                    var option = this.Options[index]; 
+                    var option = this.Options[index];
                     if (option.IsBound)
                     {
                         option.Select();
                     }
-                } 
+                }
             }, DispatcherPriority.Background);
+        }
+
+        var book = this.model.BookManager.CurrentBook;
+        this.HasNoPhotobook = book == null;
+        if (book == null)
+        {
+            this.AddToPhotobookText = this.Localize("Library.AddToPhotobook.NoBook");
+        }
+        else
+        {
+            this.AddToPhotobookText = 
+                string.Concat(
+                    this.Localize("Library.AddToPhotobook"), " : ", book.FriendlyName);
         }
 
         // We are potentially about to launch heavy stuff, so clean up while we still can
@@ -386,7 +405,7 @@ public sealed partial class LibraryViewModel :
             this.ClearSelection();
             if (this.selectedViewing == Viewing.Unrated)
             {
-                this.IsCullTextVisible = true; 
+                this.IsCullTextVisible = true;
             }
         }
     }
@@ -461,7 +480,7 @@ public sealed partial class LibraryViewModel :
         }
 
 
-        this.LibraryIsEmpty = this.libraryMgr.LoadedThumbnails.Count ==0 ;
+        this.LibraryIsEmpty = this.libraryMgr.LoadedThumbnails.Count == 0;
 
         void AddFiles(HashSet<string> files)
         {
@@ -538,7 +557,7 @@ public sealed partial class LibraryViewModel :
     {
         if (this.selectedLibraryThumbnailViewModel is null || this.selectedLibraryThumbnailViewModel.Metadata is null)
         {
-            return; 
+            return;
         }
 
         var metadata = this.selectedLibraryThumbnailViewModel.Metadata;
@@ -562,11 +581,11 @@ public sealed partial class LibraryViewModel :
         }
 
         var metadata = this.selectedLibraryThumbnailViewModel.Metadata;
-        this.ProcessLibraryImage(metadata); 
+        this.ProcessLibraryImage(metadata);
     }
 
     public void ProcessLibraryImage(Metadata metadata)
-    { 
+    {
         List<ExistingPostProcessParameters> parameters = this.model.LibraryManager.EnumerateExistingEditParameters(metadata);
 
         // Launch dialogs if needed 
@@ -634,7 +653,7 @@ public sealed partial class LibraryViewModel :
                     if (!isNew)
                     {
                         this.libraryMgr.UpdateEditedFile(metadata);
-                    } 
+                    }
 
                     this.LaunchProcessing(isReplayMode);
                     this.SpinWait(start: false);
@@ -818,4 +837,37 @@ public sealed partial class LibraryViewModel :
         var shell = App.GetRequiredService<ShellViewModel>();
         shell.EnableAndSelect(ActivatedView.Culling);
     }
-}
+
+    [RelayCommand]
+    public void OnAddToPhotobook()
+    {
+        // Make sure we have a selected image and a photobook to add to
+        if (this.selectedLibraryThumbnailViewModel is null ||
+            this.selectedLibraryThumbnailViewModel.Metadata is null)
+        {
+            return;
+        }
+
+        var book = this.model.BookManager.CurrentBook;
+        if (book is null)
+        {
+            // No photobook to add to
+            return;
+        }
+
+        var metadata = this.selectedLibraryThumbnailViewModel.Metadata;
+        string? imageFullPath = metadata.FullPath;
+        if (string.IsNullOrWhiteSpace(imageFullPath) || !File.Exists(imageFullPath))
+        {
+            return;
+        }
+
+        if (book.AlreadyHasImage(imageFullPath))
+        {
+            // message = "Workflow.Book.AlreadyImported";
+            return ;
+        }
+
+        this.model.BookManager.ImportImage(imageFullPath);
+    }
+} 
