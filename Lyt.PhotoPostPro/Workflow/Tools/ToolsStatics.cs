@@ -173,4 +173,18 @@ internal static class ToolsStatics
         "Tools.Editor.PageColor.Black",
         "Tools.Editor.PageColor.White",
     ];
+
+    internal static readonly List<BookBinding> SupportedBindingsValues =
+    [
+        BookBinding.None,
+        BookBinding.Left,
+        BookBinding.Top,
+    ];
+
+    internal static readonly List<string> SupportedBindingsText =
+    [
+        "Tools.Editor.Binding.None",
+        "Tools.Editor.Binding.Left",
+        "Tools.Editor.Binding.Top",
+    ];
 }

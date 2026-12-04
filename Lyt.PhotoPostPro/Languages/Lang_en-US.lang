@@ -190,18 +190,22 @@
 	<system:String x:Key="Tools.Editor.Watermark.None">No Watermark</system:String>
 	<system:String x:Key="Tools.Editor.Signature.None">No Signature</system:String>
 
-  <!-- Book -->
+	<!-- Book -->
 	<system:String x:Key="Tools.Editor.Page">Page Size</system:String>
 	<system:String x:Key="Tools.Editor.BookPage.UsLetter">US Letter</system:String>
 	<system:String x:Key="Tools.Editor.BookPage.EuroA4">Euro A4</system:String>
 	<system:String x:Key="Tools.Editor.Orientation">Page Orientation</system:String>
 	<system:String x:Key="Tools.Editor.BookFormat.Landscape">Landscape</system:String>
 	<system:String x:Key="Tools.Editor.BookFormat.Portrait">Portrait</system:String>
-  <system:String x:Key="Tools.Editor.PageColor">Page Color</system:String>
-  <system:String x:Key="Tools.Editor.PageColor.Black">Black</system:String>
-  <system:String x:Key="Tools.Editor.PageColor.White">White</system:String>
-
-  <!-- Documentation -->
+	<system:String x:Key="Tools.Editor.PageColor">Page Color</system:String>
+	<system:String x:Key="Tools.Editor.PageColor.Black">Black</system:String>
+	<system:String x:Key="Tools.Editor.PageColor.White">White</system:String>
+	<system:String x:Key="Tools.Editor.Binding">Binding</system:String>
+	<system:String x:Key="Tools.Editor.Binding.None">None</system:String>
+	<system:String x:Key="Tools.Editor.Binding.Left">Left</system:String>
+	<system:String x:Key="Tools.Editor.Binding.Top">Top</system:String>
+	
+	<!-- Documentation -->
 	<system:String x:Key="Workflow.Documentation.Back">Back</system:String>
 	<system:String x:Key="Workflow.Documentation.First">First</system:String>
 	<system:String x:Key="Workflow.Documentation.Previous">Previous</system:String>

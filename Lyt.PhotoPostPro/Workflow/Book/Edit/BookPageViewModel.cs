@@ -15,6 +15,9 @@ public partial class BookPageViewModel :
     IRecipient<BookSafeAreaMessage>,
     IRecipient<BookPageEditedMessage>
 {
+    private const double ConstBindingAreaWidth = 40;
+    private const double ConstBindingAreaHeight = 40;
+
     public readonly Pages.Page? Page;
 
     private readonly PhotoPostProModel model;
@@ -47,7 +50,16 @@ public partial class BookPageViewModel :
     public partial bool IsVisibleSafeArea { get; set; } = true;
 
     [ObservableProperty]
-    public partial HorizontalAlignment BindingAreaAlignmentSide { get; set; }
+    public partial HorizontalAlignment BindingAreaHorizontalAlignment { get; set; }
+
+    [ObservableProperty]
+    public partial VerticalAlignment BindingAreaVerticalAlignment { get; set; }
+
+    [ObservableProperty]
+    public partial double BindingAreaWidth { get; set; }
+
+    [ObservableProperty]
+    public partial double BindingAreaHeight { get; set; }
 
     [ObservableProperty]
     public partial ObservableCollection<SlotViewModel> Slots { get; set; } = [];
@@ -153,10 +165,36 @@ public partial class BookPageViewModel :
 
     public void ShowBindingArea(bool show)
     {
-        this.IsVisibleBindingArea = !this.IsDummy && show;
+        var book = this.model.BookManager.CurrentBook;
+        if ( book is null || this.Page is null)
+        {
+            return;
+        }
 
-        // ! we are a page 
-        this.BindingAreaAlignmentSide = this.Page!.IsFront ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        BookBinding bookBinding = book.BookBinding; 
+        if (bookBinding == BookBinding.None)
+        {
+            this.IsVisibleBindingArea = false;
+            return; 
+        }
+
+        bool isFrontPage = this.Page.IsFront;
+        this.IsVisibleBindingArea = !this.IsDummy && show;
+        if (bookBinding == BookBinding.Left)
+        {
+            // ! we are a page 
+            this.BindingAreaWidth = ConstBindingAreaWidth;
+            this.BindingAreaHeight = this.PageHeight;
+            this.BindingAreaVerticalAlignment = VerticalAlignment.Stretch; 
+            this.BindingAreaHorizontalAlignment = isFrontPage ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        }
+        else if (bookBinding == BookBinding.Top)
+        {
+            this.BindingAreaWidth = this.PageWidth;
+            this.BindingAreaHeight = ConstBindingAreaHeight;
+            this.BindingAreaHorizontalAlignment = HorizontalAlignment.Stretch;
+            this.BindingAreaVerticalAlignment = isFrontPage ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+        }
     }
 
     public void CreateSlots()

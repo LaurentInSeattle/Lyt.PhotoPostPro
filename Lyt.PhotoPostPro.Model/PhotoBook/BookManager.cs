@@ -115,6 +115,7 @@ public sealed partial class BookManager
         BookPage bookPage,
         BookFormat format,
         PageBackground pageBackground,
+        BookBinding bookBinding,
         bool withFrontCover,
         bool withBackCover,
         out string message)
@@ -153,6 +154,7 @@ public sealed partial class BookManager
             BookPage = bookPage,
             Format = format,
             DefaultPageBackground = pageBackground,
+            BookBinding = bookBinding,
             WithFrontCover = withFrontCover,
             WithBackCover = withBackCover,
         };

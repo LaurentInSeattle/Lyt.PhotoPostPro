@@ -43,6 +43,7 @@
 [JsonSerializable(typeof(FrontCover))]
 [JsonSerializable(typeof(BackCover))]
 [JsonSerializable(typeof(BookFormat))]
+[JsonSerializable(typeof(BookBinding))]
 [JsonSerializable(typeof(BookResolution))]
 [JsonSerializable(typeof(PageBackground))]
 [JsonSerializable(typeof(BookTextAlignment))]

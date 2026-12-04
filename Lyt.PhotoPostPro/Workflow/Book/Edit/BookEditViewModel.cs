@@ -34,6 +34,9 @@ public partial class BookEditViewModel :
     public partial bool ShowGridLines { get; set; } = true;
 
     [ObservableProperty]
+    public partial bool HasNoBinding { get; set; } = true;
+
+    [ObservableProperty]
     public partial bool ShowBindingArea { get; set; } = true;
 
     [ObservableProperty]
@@ -142,14 +145,11 @@ public partial class BookEditViewModel :
         this.AttachDragableToImages();
     }
 
-    partial void OnShowGridLinesChanged(bool value)
-        => new BookGridLinesMessage(value).Publish();
+    partial void OnShowGridLinesChanged(bool value) => new BookGridLinesMessage(value).Publish();
 
-    partial void OnShowBindingAreaChanged(bool value)
-        => new BookBindingAreaMessage(value).Publish();
+    partial void OnShowBindingAreaChanged(bool value) => new BookBindingAreaMessage(value).Publish();
 
-    partial void OnShowSafeAreaChanged(bool value)
-        => new BookSafeAreaMessage(value).Publish();
+    partial void OnShowSafeAreaChanged(bool value) => new BookSafeAreaMessage(value).Publish();
 
     partial void OnIsSingleImageModeChanged(bool value) => this.LoadPages();
 
@@ -167,6 +167,9 @@ public partial class BookEditViewModel :
 
     private void LoadBook()
     {
+        var book= this.model.BookManager.CurrentBook;
+        // ! we have a book we are loading it !
+        this.HasNoBinding = book!.BookBinding == BookBinding.None; 
         this.IsSingleImageMode = false;
 
         this.LoadPages();

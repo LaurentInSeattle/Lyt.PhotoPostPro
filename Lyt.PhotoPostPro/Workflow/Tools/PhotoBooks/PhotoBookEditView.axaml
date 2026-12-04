@@ -21,6 +21,7 @@
 			<RowDefinition Height="54" /> <!-- PAge size -->
 			<RowDefinition Height="54" /> <!-- Orientation -->
 			<RowDefinition Height="54" /> <!-- Page Colour -->
+			<RowDefinition Height="54" /> <!-- Binding -->
 			<RowDefinition Height="60" /> <!-- Validation -->
 			<RowDefinition Height="4" />
 		</Grid.RowDefinitions>
@@ -148,9 +149,36 @@
 			</ComboBox.ItemTemplate>
 		</ComboBox>
 
+		<TextBlock
+			Grid.Column="1" Grid.Row="6" 
+			Theme="{StaticResource Medium}"
+			Text="{DynamicResource Tools.Editor.Binding}"
+			TextAlignment="Right"
+			VerticalAlignment="Center" HorizontalAlignment="Right"
+			/>
+		<ComboBox
+			Grid.Column="2" Grid.Row="5" 
+			IsEditable="False"
+			Width="360" Height="40"
+			VerticalAlignment="Center" HorizontalAlignment="Center"
+			ItemsSource="{Binding SupportedBindings}"
+			SelectedIndex="{Binding SelectedBindingIndex}"
+			>
+			<ComboBox.ItemsPanel>
+				<ItemsPanelTemplate>
+					<StackPanel Orientation="Vertical"/>
+				</ItemsPanelTemplate>
+			</ComboBox.ItemsPanel>
+			<ComboBox.ItemTemplate>
+				<DataTemplate>
+					<TextBlock Text="{Binding}" Foreground="{StaticResource LightAqua_0_100}"/>
+				</DataTemplate>
+			</ComboBox.ItemTemplate>
+		</ComboBox>
+
 
 		<TextBlock
-			Grid.Row="6"  Grid.Column="1" Grid.ColumnSpan="2" 
+			Grid.Row="7"  Grid.Column="1" Grid.ColumnSpan="2" 
 			Text="{Binding ValidationMessage}"
 			Theme="{StaticResource ValidationError}"
 			TextAlignment="Center"

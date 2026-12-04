@@ -11,6 +11,14 @@ public enum BookPage
     EuroA4,
 }
 
+[JsonConverter(typeof(JsonStringEnumConverter<BookBinding>))]
+public enum BookBinding
+{
+    None, 
+    Left,
+    Top,
+}
+
 
 [JsonConverter(typeof(JsonStringEnumConverter<BookFormat>))]
 public enum BookFormat

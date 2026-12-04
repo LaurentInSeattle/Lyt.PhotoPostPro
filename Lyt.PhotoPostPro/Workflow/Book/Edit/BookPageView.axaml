@@ -79,9 +79,10 @@
 		<Rectangle
 			x:Name="BindingArea"
 			IsVisible="{Binding IsVisibleBindingArea}"
-			Width="40"
-			VerticalAlignment="Stretch" 
-			HorizontalAlignment="{Binding BindingAreaAlignmentSide}"
+			Width="{Binding BindingAreaWidth}"
+			Height="{Binding BindingAreaHeight}"
+			VerticalAlignment="{Binding BindingAreaVerticalAlignment}" 
+			HorizontalAlignment="{Binding BindingAreaHorizontalAlignment}"
 			Fill="#808080"
 			Opacity="0.3"
 			IsHitTestVisible="False"
@@ -89,7 +90,7 @@
 		<Rectangle
 			x:Name="SafeArea"
 			IsVisible="{Binding IsVisibleSafeArea}"
-			Margin="16"
+			Margin="12"
 			VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
 			Fill="Transparent"
 			Stroke="{Binding GridBrush}"

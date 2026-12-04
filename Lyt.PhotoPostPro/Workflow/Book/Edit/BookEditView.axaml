@@ -334,8 +334,9 @@
 								<toggle:ToggleSwitch
 									x:Name="ShowBindingSwitch"
 									Margin="8 0 8 0"
+									IsDisabled="{Binding HasNoBinding}"
 									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="Binding Zone"
+									TrueText="Binding"
 									FalseText="Hide"
 									Orientation="Vertical"
 									Height="72" Width="120"

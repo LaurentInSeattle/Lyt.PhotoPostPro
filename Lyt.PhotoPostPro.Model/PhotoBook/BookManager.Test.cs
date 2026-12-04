@@ -30,6 +30,7 @@ public sealed partial class BookManager
             BookPage.UsLetter,
             BookFormat.Landscape,
             PageBackground.Black,
+            BookBinding.Left,
             withFrontCover: true,
             withBackCover: false,
             out string message);

@@ -37,6 +37,12 @@ public sealed partial class PhotoBookEditViewModel :
     public partial int SelectedPageColorIndex { get; set; }
 
     [ObservableProperty]
+    public partial ObservableCollection<string> SupportedBindings { get; set; } = [];
+
+    [ObservableProperty]
+    public partial int SelectedBindingIndex { get; set; }
+
+    [ObservableProperty]
     public partial string ValidationMessage { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -96,6 +102,19 @@ public sealed partial class PhotoBookEditViewModel :
         // Enforce property changed
         this.SelectedPageColorIndex = 1;
         this.SelectedPageColorIndex = 0;
+
+        list = [];
+        foreach (string item in SupportedBindingsText)
+        {
+            list.Add(this.Localize(item));
+        }
+
+        this.SupportedBindings = new(list);
+
+        // Enforce property changed
+        this.SelectedBindingIndex = 1;
+        this.SelectedBindingIndex = 0;
+        this.SelectedBindingIndex = 1; // Defaults to Left binding
     }
 
     partial void OnFriendlyNameChanged(string value) => this.ValidateAndMessage();
@@ -189,10 +208,11 @@ public sealed partial class PhotoBookEditViewModel :
         BookPage page = SupportedPagesValues[this.SelectedPageIndex];
         BookFormat bookFormat = SupportedOrientationsValues[this.SelectedOrientationIndex];
         PageBackground pageBackground = SupportedPageColorsValues[this.SelectedPageColorIndex]; 
+        BookBinding bookBinding = SupportedBindingsValues[this.SelectedBindingIndex];
 
         if (this.model.BookManager.CreateBook(
             friendlyName, description, 
-            page, bookFormat, pageBackground,
+            page, bookFormat, pageBackground, bookBinding,
             withFrontCover: true,
             withBackCover: false,
             out string message) is null)
