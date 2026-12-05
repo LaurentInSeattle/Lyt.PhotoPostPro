@@ -631,7 +631,8 @@ public partial class BookEditViewModel :
             }
 
             this.IsEditing = false;
-            this.DocumentViewModel.Open(documentPath);
+            bool singlePageView = book.Format == BookFormat.Landscape;
+            this.DocumentViewModel.Open(documentPath, singlePageView);
         }
 
         var bookResolution = this.PdfQualityIsDisplay ? BookResolution.Display : BookResolution.Print;

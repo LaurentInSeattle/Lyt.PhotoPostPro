@@ -102,4 +102,10 @@
     <Folder Include="Controls\Panels\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="Workflow\Documentation\DocDoublePageView.axaml.cs">
+      <DependentUpon>DocDoublePageView.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
 </Project>

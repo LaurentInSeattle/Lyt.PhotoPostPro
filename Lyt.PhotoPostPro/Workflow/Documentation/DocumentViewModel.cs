@@ -13,14 +13,23 @@ public sealed partial class DocumentViewModel :
     public sealed record class PageThumbnail(int PageNumber, Bitmap Bitmap);
 
     private int currentPageIndex;
+    private int documentPageCount;
+    private Bitmap? oddPage;
+
+    [ObservableProperty]
+    public partial bool IsSinglePageView { get; set; }
 
     // The collection of pages in the film strip 
     [ObservableProperty]
     public partial ObservableCollection<PageThumbnail> PageThumbnails { get; set; } = [];
 
-    // The collection of full pages in the main area
+    // The collection of full single pages in the main area
     [ObservableProperty]
     public partial ObservableCollection<DocPageViewModel> Pages { get; set; } = [];
+
+    // The collection of double pages in the main area
+    [ObservableProperty]
+    public partial ObservableCollection<DocDoublePageViewModel> DoublePages { get; set; } = [];
 
     [ObservableProperty]
     // SelectedIndex in the film strip 
@@ -28,18 +37,24 @@ public sealed partial class DocumentViewModel :
 
     public DocumentViewModel() => this.currentPageIndex = -1;
 
-    internal void Open(Document document)
+    internal void Open(Document document, bool isSinglePageView = true)
     {
         this.SubscribeToAllEvents();
         PdfLoader.BeginLoadDocument(document);
         this.currentPageIndex = -1;
+        this.oddPage = null;
+        this.documentPageCount = 0;
+        this.IsSinglePageView = isSinglePageView;
     }
 
-    internal void Open(string filePath)
+    internal void Open(string filePath, bool isSinglePageView = true)
     {
         this.SubscribeToAllEvents();
         PdfLoader.BeginLoadDocument(filePath);
         this.currentPageIndex = -1;
+        this.oddPage = null;
+        this.documentPageCount = 0;
+        this.IsSinglePageView = isSinglePageView;
     }
 
     private void SubscribeToAllEvents()
@@ -56,7 +71,9 @@ public sealed partial class DocumentViewModel :
         PdfLoader.Unload();
 
         this.Pages.Clear();
+        this.DoublePages.Clear();
         this.PageThumbnails.Clear();
+        this.oddPage = null;
 
         this.Unregister<PdfPageLoadedMessage>();
         this.Unregister<PdfLoadedStatusMessage>();
@@ -92,16 +109,47 @@ public sealed partial class DocumentViewModel :
     public void ReceiveOnUiThread(PdfPageLoadedMessage message)
     {
         var page = message.PdfPage;
+        ++ this.documentPageCount;
         var pageThumbnail = new PageThumbnail(page.PageNumber, page.Thumbnail);
         this.PageThumbnails.Add(pageThumbnail);
-        this.Pages.Add(new DocPageViewModel(page.PageNumber, page.Page));
-        new PdfPageInViewMessage(1 + this.currentPageIndex, this.Pages.Count).Publish();
+
+        if (this.IsSinglePageView)
+        {
+            this.Pages.Add(new DocPageViewModel(page.PageNumber, page.Page));
+            new PdfPageInViewMessage(1 + this.currentPageIndex, this.Pages.Count).Publish();
+        }
+        else
+        {
+            if (page.PageNumber % 2 == 1)
+            {
+                this.oddPage = page.Page;
+            }
+            else
+            {
+                if (this.oddPage is null)
+                {
+                    // Should never happen
+                    return;
+                }
+
+                this.DoublePages.Add(new DocDoublePageViewModel(page.PageNumber / 2, this.oddPage, page.Page));
+                this.oddPage = null;
+                new PdfPageInViewMessage(1 + this.currentPageIndex, this.DoublePages.Count).Publish();
+            }
+        }
     }
 
     public void ReceiveOnUiThread(PdfLoadedStatusMessage message)
     {
         if (message.Complete)
         {
+            if ( !this.IsSinglePageView && this.oddPage != null )
+            {
+                // We need to add the last odd page as a double page with a blank right page
+                this.DoublePages.Add(new DocDoublePageViewModel(this.documentPageCount-1, this.oddPage, null));
+                this.oddPage = null;
+            }
+
             new PdfPageInViewMessage(1 + this.currentPageIndex, this.Pages.Count).Publish();
         }
     }
@@ -120,7 +168,9 @@ public sealed partial class DocumentViewModel :
 
     public void Receive(DocPageNavigateMessage message)
     {
-        int pageCount = this.Pages.Count;
+        int pageCount = this.documentPageCount;
+        int offset = this.IsSinglePageView ? 1 : 2; 
+    
         int newPageIndex;
         switch (message.Navigate)
         {
@@ -129,7 +179,7 @@ public sealed partial class DocumentViewModel :
                 break;
 
             case DocPageNavigateMessage.NavigateTo.Previous:
-                newPageIndex = this.currentPageIndex - 1;
+                newPageIndex = this.currentPageIndex - offset;
                 if (newPageIndex < 0)
                 {
                     newPageIndex = 0;
@@ -138,7 +188,7 @@ public sealed partial class DocumentViewModel :
                 break;
 
             case DocPageNavigateMessage.NavigateTo.Next:
-                newPageIndex = this.currentPageIndex + 1;
+                newPageIndex = this.currentPageIndex + offset;
                 if (newPageIndex >= pageCount)
                 {
                     newPageIndex = pageCount - 1;
@@ -165,24 +215,51 @@ public sealed partial class DocumentViewModel :
 
     private void NavigateTo(int pageIndex)
     {
-        // First we scroll into view so that the page gets realized 
-        this.View.PagesItemControl.ScrollIntoView(pageIndex);
-        Schedule.OnUiThread(30, () =>
+        if (this.IsSinglePageView)
         {
-            // Then we bring into view the page once it gets realized 
-            var container = this.View.PagesItemControl.ContainerFromIndex(pageIndex);
-            if (container is ContentPresenter contentPresenter)
+            // First we scroll into view so that the page gets realized 
+            this.View.SinglePagesItemControl.ScrollIntoView(pageIndex);
+            Schedule.OnUiThread(60, () =>
             {
-                // Now realized 
-                object? content = contentPresenter.Content;
-                if (content is DocPageViewModel pageVm && pageVm.IsBound)
+                // Then we bring into view the page once it gets realized 
+                var container = this.View.SinglePagesItemControl.ContainerFromIndex(pageIndex);
+                if (container is ContentPresenter contentPresenter)
                 {
-                    // Bring only the top pixels of the page into view                        
-                    var view = pageVm.View;
-                    var topRegion = new Rect(0, 0, view.Bounds.Width, 2);
-                    view?.BringIntoView(topRegion);
+                    // Now realized 
+                    object? content = contentPresenter.Content;
+                    if (content is DocPageViewModel pageVm && pageVm.IsBound)
+                    {
+                        // Bring only the top pixels of the page into view                        
+                        var view = pageVm.View;
+                        var topRegion = new Rect(0, 0, view.Bounds.Width, 2);
+                        view?.BringIntoView(topRegion);
+                    }
                 }
-            }
-        }, DispatcherPriority.Background);
+            }, DispatcherPriority.Background);
+        }
+        else
+        {
+            pageIndex /= 2; // Convert to double page index
+
+            // First we scroll into view so that the page gets realized 
+            this.View.DoublePagesItemControl.ScrollIntoView(pageIndex);
+            Schedule.OnUiThread(60, () =>
+            {
+                // Then we bring into view the page once it gets realized 
+                var container = this.View.DoublePagesItemControl.ContainerFromIndex(pageIndex);
+                if (container is ContentPresenter contentPresenter)
+                {
+                    // Now realized 
+                    object? content = contentPresenter.Content;
+                    if (content is DocPageViewModel pageVm && pageVm.IsBound)
+                    {
+                        // Bring only the top pixels of the page into view                        
+                        var view = pageVm.View;
+                        var topRegion = new Rect(0, 0, view.Bounds.Width, 2);
+                        view?.BringIntoView(topRegion);
+                    }
+                }
+            }, DispatcherPriority.Background);
+        }
     }
 }

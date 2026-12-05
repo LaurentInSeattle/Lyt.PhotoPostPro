@@ -7,7 +7,10 @@ public partial class DocumentView : View
     private int pdfPageInView = -1;
 
     public DocumentView() : base()
-        => this.PagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
+    {
+        this.SinglePagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
+        this.DoublePagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
+    }
 
     private void OnScrollViewerScrollChanged(object? sender, ScrollChangedEventArgs e)
     {
@@ -16,13 +19,13 @@ public partial class DocumentView : View
             int page = docPageViewModel.PageNumber;
             if (page != this.pdfPageInView)
             {
-                int pageCount = this.PagesItemControl.ItemCount;
+                int pageCount = this.SinglePagesItemControl.ItemCount;
                 new PdfPageInViewMessage(page, pageCount).Publish();
                 this.pdfPageInView = page;
             }
         }
 
-        var controls = this.PagesItemControl.GetRealizedContainers().ToList();
+        var controls = this.SinglePagesItemControl.GetRealizedContainers().ToList();
         if (controls.Count == 0)
         {
             // Happens when the pages are about to load and user shake the mouse
@@ -43,7 +46,7 @@ public partial class DocumentView : View
 
         double bestVisibleRatio = double.MinValue;
         DocPageViewModel? bestDocPageViewModel = null;
-        var viewport = this.PagesScrollViewer.Viewport;
+        var viewport = this.SinglePagesScrollViewer.Viewport;
         foreach (var control in controls)
         {
             if ((control is not ContentPresenter presenter) ||
@@ -52,7 +55,8 @@ public partial class DocumentView : View
                 continue;
             }
 
-            var transform = control.TransformToVisual(this.PagesScrollViewer);
+            // TODO ! 
+            var transform = control.TransformToVisual(this.SinglePagesScrollViewer);
             if (transform is null)
             {
                 continue;

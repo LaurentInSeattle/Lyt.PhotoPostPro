@@ -55,22 +55,24 @@
 					<Image
 						Margin="4 0 24 0"
 						Source="{Binding Bitmap}"
-						Width="320" MaxHeight="300"
+						Width="320" MaxHeight="280"
 						/>
 				</DataTemplate>
 			</ListBox.ItemTemplate>
 		</ListBox>
 
 		<ScrollViewer
-			x:Name="PagesScrollViewer"
+			x:Name="SinglePagesScrollViewer"
 			Grid.Row="1" Grid.Column="3"
+			IsVisible="{Binding IsSinglePageView}" 
 			Background="Transparent"
 			VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
 			ScrollViewer.HorizontalScrollBarVisibility="Disabled"
 			ScrollViewer.VerticalScrollBarVisibility="Auto"
 			>
 			<ItemsControl
-				x:Name="PagesItemControl"
+				x:Name="SinglePagesItemControl"
+				IsVisible="{Binding IsSinglePageView}" 
 				ItemsSource="{Binding Pages}"
 				Margin="0 0 24 0"
 				>
@@ -82,6 +84,34 @@
 				<ItemsControl.ItemTemplate>
 					<DataTemplate>
 						<vm:DocPageView Margin="8 16 8 16" />
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+
+		<ScrollViewer
+			x:Name="DoublePagesScrollViewer"
+			Grid.Row="1" Grid.Column="3"
+			IsVisible="{Binding !IsSinglePageView}" 
+			Background="Transparent"
+			VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+			ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+			ScrollViewer.VerticalScrollBarVisibility="Auto"
+			>
+			<ItemsControl
+				x:Name="DoublePagesItemControl"
+				IsVisible="{Binding !IsSinglePageView}" 
+				ItemsSource="{Binding DoublePages}"
+				Margin="0 0 24 0"
+				>
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<VirtualizingStackPanel/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<vm:DocDoublePageView Margin="8 16 8 16" />
 					</DataTemplate>
 				</ItemsControl.ItemTemplate>
 			</ItemsControl>
