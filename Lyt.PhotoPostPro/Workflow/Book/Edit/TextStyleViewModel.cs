@@ -1,7 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.PhotoPostPro.Model.PhotoBook.Typography;
-
 using static TextStyleUtilities; 
 
 public partial class TextStyleViewModel : ViewModel<TextStyleView>

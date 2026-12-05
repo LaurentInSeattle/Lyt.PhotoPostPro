@@ -1,8 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.Avalonia.Mvvm.Behaviors.DragDrop;
-using Lyt.PhotoPostPro.Model.PhotoBook.Slots;
-using Lyt.PhotoPostPro.Model.PhotoBook.Typography;
 using Lyt.Avalonia.Controls;
 
 using Books = Model.PhotoBook;
@@ -19,13 +16,18 @@ public partial class SlotViewModel :
 {
     public readonly static FontFamily DefaultFontFamily = new("Arial");
 
-    private readonly static SolidColorBrush? selectedBrush;
-    private readonly static SolidColorBrush? highlightedBrush;
+    private readonly static SolidColorBrush selectedBrushDark = new (Colors.DarkBlue);
+    private readonly static SolidColorBrush selectedBrushLight = new(Colors.DodgerBlue);
+    private readonly static SolidColorBrush highlightedBrush = new(Colors.DarkOrange);
 
     static SlotViewModel()
     {
-        Utilities.TryFindResource<SolidColorBrush>("OrangePeel_1_100", out highlightedBrush);
-        Utilities.TryFindResource<SolidColorBrush>("LightAqua_0_080", out selectedBrush);
+        // ! Load
+        Utilities.TryFindResource<SolidColorBrush>("OrangePeel_1_100", out highlightedBrush!);
+        // ! Load
+        Utilities.TryFindResource<SolidColorBrush>("LightAqua_0_120", out selectedBrushDark!);
+        // ! Load
+        Utilities.TryFindResource<SolidColorBrush>("DeepBlue_3_100", out selectedBrushLight!);
     }
 
     public static void ClearSelection() => SlotViewModel.SelectedSlot?.Select(false); 
@@ -56,6 +58,7 @@ public partial class SlotViewModel :
     private readonly Slots.ImageSlot? imageSlot;
     private readonly Slots.TextSlot? textSlot;
 
+    private SolidColorBrush selectedBrush;
     private bool isSelected;
     private bool isHighlighted;
 
@@ -63,7 +66,7 @@ public partial class SlotViewModel :
     public partial bool IsSlotBorderVisible { get; set; }
 
     [ObservableProperty]
-    public partial SolidColorBrush? SlotBorderBrush { get; set; }
+    public partial SolidColorBrush SlotBorderBrush { get; set; }
 
     [ObservableProperty]
     public partial bool IsImageSlot { get; set; }
@@ -125,6 +128,17 @@ public partial class SlotViewModel :
         this.model = model;
         this.Page = page;
         this.Slot = slot;
+
+        if ( this.Page.PageBackground == PageBackground.White)
+        {
+            this.selectedBrush = selectedBrushLight;
+        }
+        else
+        {
+            this.selectedBrush = selectedBrushDark;
+        }
+
+        this.SlotBorderBrush = this.selectedBrush;
 
         this.isSelected = false;
         this.isHighlighted = false;
@@ -284,7 +298,7 @@ public partial class SlotViewModel :
 
             // ! we have a book  
             var pageSize = this.model.BookManager.CurrentBook!.PageSize;
-            var adorner = new ResizeAdorner(this.View, pageSize.Width, pageSize.Height, snaps: 10);
+            var adorner = new ResizeAdorner(this.View, pageSize.Width, pageSize.Height, this.selectedBrush,snaps: 10);
             AdornerLayer.SetAdorner(this.View, adorner);
         }
         else
@@ -309,7 +323,7 @@ public partial class SlotViewModel :
         }
         else if (this.isSelected)
         {
-            this.SlotBorderBrush = selectedBrush;
+            this.SlotBorderBrush = this.selectedBrush;
         }
     }
 

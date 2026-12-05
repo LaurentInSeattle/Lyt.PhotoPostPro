@@ -1,13 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.PhotoPostPro.Model.PhotoBook.Slots;
-
-using Model.PhotoBook.Typography;
-
-using static Lyt.PhotoPostPro.Workflow.Tools.ToolsStatics;
-
-using Books = Model.PhotoBook;
-using Pages = Model.PhotoBook.Pages;
 using Slots = Model.PhotoBook.Slots;
 
 public partial class StylingPanelViewModel :
@@ -379,5 +371,17 @@ public partial class StylingPanelViewModel :
             var page = this.selectedTextSlot.Page;
             bookManager.UpdateTextSlotStyle(page, textSlot, this.selectedSlotTextStyle);
         }, DispatcherPriority.Background); 
+    }
+
+    [RelayCommand]
+    public void OnAlwaysUseFont()
+    {
+
+    }
+
+    [RelayCommand]
+    public void OnAlwaysUseColor()
+    {
+        
     }
 }

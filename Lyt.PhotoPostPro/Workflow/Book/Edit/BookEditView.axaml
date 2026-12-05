@@ -159,7 +159,7 @@
 							Text="Remove From List"
 							GlyphSource="delete"
 							GlyphStrokeThickness="0.1"
-							Width="246" Height="50" 
+							Width="242" Height="48" 
 							FontSize="20"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Command="{Binding OnDeleteCandidateImage}"
@@ -172,7 +172,7 @@
 							Text="Import Any Images"
 							GlyphSource="add_circle"
 							GlyphStrokeThickness="0.1"
-							Width="246" Height="50" 
+							Width="242" Height="48" 
 							FontSize="20"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Command="{Binding OnImportAnyImages}"
@@ -536,7 +536,7 @@
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="11" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Document Preview"
+								Text="Document Creation"
 								Typography="{StaticResource Medium}"
 								/>
 						</Grid>

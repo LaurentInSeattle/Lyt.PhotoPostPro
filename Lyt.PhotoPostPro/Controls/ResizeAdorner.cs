@@ -6,8 +6,6 @@ using global::Avalonia.Input;
 using global::Avalonia.Layout;
 using global::Avalonia.Media;
 
-using Lyt.PhotoPostPro.Model.PhotoBook.Slots;
-
 public class ResizeAdorner : Grid
 {
     private const double HandleSize = 24;
@@ -18,6 +16,7 @@ public class ResizeAdorner : Grid
     private readonly Thumb bottomRight;
     private readonly double pageWidth;
     private readonly double pageHeight;
+    private readonly SolidColorBrush borderBrush;
     private readonly int snaps;
 
     private double top;
@@ -31,11 +30,16 @@ public class ResizeAdorner : Grid
     private double dx;
     private double dy;
 
-    public ResizeAdorner(Control target, double pageWidth, double pageHeight, int snaps = 5)
+    public ResizeAdorner(
+        Control target, 
+        double pageWidth, double pageHeight, 
+        SolidColorBrush borderBrush,
+        int snaps = 5)
     {
         this.target = target;
         this.pageWidth = pageWidth;
         this.pageHeight = pageHeight;
+        this.borderBrush = borderBrush;
         this.snaps = snaps;
 
         // Prevent the AdornerLayer from clipping handles that extend past the target's bounds
@@ -73,7 +77,7 @@ public class ResizeAdorner : Grid
             Template = new FuncControlTemplate<Thumb>((_, _) => new Border
             {
                 Background = Brushes.Transparent,
-                BorderBrush = Brushes.DodgerBlue,
+                BorderBrush = this.borderBrush,
                 BorderThickness = new Thickness(2.0),
                 CornerRadius = new CornerRadius(2) // slightly rounded corners
             })

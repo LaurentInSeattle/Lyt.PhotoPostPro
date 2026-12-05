@@ -77,6 +77,7 @@ global using Lyt.Avalonia.Controls.Glyphs;
 
 global using Lyt.Avalonia.Mvvm;
 global using Lyt.Avalonia.Mvvm.Animations;
+global using Lyt.Avalonia.Mvvm.Behaviors.DragDrop;
 global using Lyt.Avalonia.Mvvm.Behaviors.DragMove;
 global using Lyt.Avalonia.Mvvm.Behaviors.Visual;
 global using Lyt.Avalonia.Mvvm.Dialogs;
@@ -167,7 +168,6 @@ global using Lyt.PhotoPostPro.Workflow.Tools.Watermarking;
 // Model assembly namespaces
 //
 global using Lyt.PhotoPostPro.Model;
-global using Lyt.PhotoPostPro.Model.PhotoBook;
 global using Lyt.PhotoPostPro.Model.Camera;
 global using Lyt.PhotoPostPro.Model.Export;
 global using Lyt.PhotoPostPro.Model.Frames;
@@ -175,6 +175,11 @@ global using Lyt.PhotoPostPro.Model.Messaging;
 global using Lyt.PhotoPostPro.Model.Library;
 global using Lyt.PhotoPostPro.Model.Loader;
 global using Lyt.PhotoPostPro.Model.LookUp;
+global using Lyt.PhotoPostPro.Model.PhotoBook;
+global using Lyt.PhotoPostPro.Model.PhotoBook.Layouts;
+global using Lyt.PhotoPostPro.Model.PhotoBook.Pages;
+global using Lyt.PhotoPostPro.Model.PhotoBook.Slots;
+global using Lyt.PhotoPostPro.Model.PhotoBook.Typography;
 global using Lyt.PhotoPostPro.Model.ProcessSteps;
 global using Lyt.PhotoPostPro.Model.Process;
 global using Lyt.PhotoPostPro.Model.Utilities;

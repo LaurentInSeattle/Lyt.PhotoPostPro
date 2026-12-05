@@ -76,7 +76,7 @@
 			<Rectangle
 				IsVisible="{Binding IsSlotBorderVisible}"
 				Fill="Transparent"
-				Stroke="DodgerBlue"
+				Stroke="{Binding SlotBorderBrush}"
 				StrokeThickness="2"
 				StrokeDashArray="2, 2"
 				IsHitTestVisible="False"

@@ -1,7 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.Avalonia.Mvvm.Behaviors.DragDrop;
-
 public partial class BookImageViewModel : ViewModel<BookImageView>, IDragAbleViewModel
 // , IRecipient<DocPageNavigateMessage>
 {

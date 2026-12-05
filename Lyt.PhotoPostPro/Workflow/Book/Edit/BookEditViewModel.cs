@@ -1,7 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.PhotoPostPro.Workflow.Book.Messages;
-
 using Books = Model.PhotoBook;
 using Pages = Model.PhotoBook.Pages;
 using Slots = Model.PhotoBook.Slots;
@@ -573,9 +571,6 @@ public partial class BookEditViewModel :
         var slotViewModel = SlotViewModel.SelectedSlot;
         if (slotViewModel is null)
         {
-            // create a text slot and begin editing it 
-            var bookMgr = this.model.BookManager;
-            bookMgr.AddTextSlot(this.SelectedPdfThumbnailIndex);
             return;
         }
 
@@ -597,8 +592,8 @@ public partial class BookEditViewModel :
     [RelayCommand]
     public void OnAddTextSlot()
     {
-        //var bookMgr = this.model.BookManager;
-        //bookMgr.AddTextSlot(this.SelectedPdfThumbnailIndex);
+        var bookMgr = this.model.BookManager;
+        bookMgr.AddTextSlot(this.SelectedPdfThumbnailIndex);
     }
 
     [RelayCommand]

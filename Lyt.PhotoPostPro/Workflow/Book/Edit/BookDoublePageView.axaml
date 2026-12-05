@@ -12,7 +12,7 @@
 	Background="Transparent"
 	>
 	<Grid >
-		<Viewbox Margin="2" >
+		<Viewbox Margin="4" >
 			<Grid
 				Width="{Binding DoublePageWidth}" Height="{Binding PageHeight}"
 				>

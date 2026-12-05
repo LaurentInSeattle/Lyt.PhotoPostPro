@@ -1,11 +1,6 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Lyt.Avalonia.Mvvm.Behaviors.DragDrop;
-using Lyt.PhotoPostPro.Workflow.Book.Messages;
-
-using Books = Model.PhotoBook;
 using Pages = Model.PhotoBook.Pages;
-using Slots = Model.PhotoBook.Slots;
 
 public partial class BookPageViewModel :
     ViewModel<BookPageView>,

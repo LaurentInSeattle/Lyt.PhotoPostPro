@@ -65,7 +65,9 @@
 				<RowDefinition Height="84" /> <!-- Font Weight and Style-->
 				<RowDefinition Height="64" /> <!-- Font Size -->
 				<RowDefinition Height="64" /> <!-- TextAlignment -->
-				<RowDefinition Height="84" /> <!-- Apply to style button -->
+				<RowDefinition Height="64" /> <!-- Apply to style button -->
+				<RowDefinition Height="64" /> <!-- Apply Font to All button -->
+				<RowDefinition Height="64" /> <!-- Apply Color to All button -->
 			</Grid.RowDefinitions>
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="0" /> <!-- Label --> 
@@ -251,10 +253,36 @@
 				Text="Apply to Style"
 				GlyphSource="text_edit_style"
 				GlyphStrokeThickness="0.1"
-				Width="344" Height="64"
+				Width="344" Height="48"
 				FontSize="20"
 				HorizontalAlignment="Center" VerticalAlignment="Center"
 				Command="{Binding OnApplyToStyle}"
+				/>
+
+			<glyphs:GlyphButton
+				Grid.Column="1" Grid.Row="6"
+				Style="{StaticResource PanelIconButton}"
+				Layout="IconTextRightSide"
+				Text="Always Use This Font "
+				GlyphSource="text_font"
+				GlyphStrokeThickness="0.1"
+				Width="344" Height="48"
+				FontSize="20"
+				HorizontalAlignment="Center" VerticalAlignment="Center"
+				Command="{Binding OnAlwaysUseFont}"
+				/>
+
+			<glyphs:GlyphButton
+				Grid.Column="1" Grid.Row="7"
+				Style="{StaticResource PanelIconButton}"
+				Layout="IconTextRightSide"
+				Text="Always Use This Text Color"
+				GlyphSource="color"
+				GlyphStrokeThickness="0.1"
+				Width="344" Height="48"
+				FontSize="20"
+				HorizontalAlignment="Center" VerticalAlignment="Center"
+				Command="{Binding OnAlwaysUseColor}"
 				/>
 		</Grid>
 
