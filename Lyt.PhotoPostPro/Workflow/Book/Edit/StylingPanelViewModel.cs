@@ -57,6 +57,14 @@ public partial class StylingPanelViewModel :
         this.model = model;
         this.SupportedFontFamilies = ToolsStatics.FontFamilies;
         this.Subscribe<BookTextSlotSelectedMessage>();
+
+        // Lame but works: Force state changes to prevent 
+        // incorrect state displayed on the UI switches 
+        this.IsBold = true;
+        this.IsBold = false;
+        this.IsItalic = true;
+        this.IsItalic = false;
+
         this.Update();
     }
 
@@ -76,13 +84,6 @@ public partial class StylingPanelViewModel :
 
         With.Flag(ref this.isProgrammaticUpdate, () =>
         {
-            // Lame but works: Force state changes to prevent 
-            // incorrect state displayed on the UI switches 
-            this.IsBold = true;
-            this.IsBold = false;
-            this.IsItalic = true;
-            this.IsItalic = false;
-
             // But this is actually needed.
             this.Styles = [with(list)];
         });
@@ -119,8 +120,12 @@ public partial class StylingPanelViewModel :
             this.fontSize = this.selectedSlotTextStyle.FontSize;
             this.FontSize = this.fontSize.ToString();
             var fontStyle = this.selectedSlotTextStyle.FontStyle;
-            this.IsBold = fontStyle == BookFontStyle.Bold || fontStyle == BookFontStyle.BoldItalic;
-            this.IsItalic = fontStyle == BookFontStyle.Italic || fontStyle == BookFontStyle.BoldItalic;
+            bool isBold = fontStyle == BookFontStyle.Bold || fontStyle == BookFontStyle.BoldItalic;
+            bool isItalic = fontStyle == BookFontStyle.Italic || fontStyle == BookFontStyle.BoldItalic;
+
+            // Bug in the Toggle switch , we should not have to do that 
+            this.View.BoldSwitch.Value = isBold;
+            this.View.ItalicSwitch.Value = isItalic;
 
             var pdfColor = this.selectedSlotTextStyle.Color;
             byte r = pdfColor.Red;
@@ -367,9 +372,12 @@ public partial class StylingPanelViewModel :
             return;
         }
 
-        var bookManager = this.model.BookManager;
-        var textSlot = (TextSlot)this.selectedTextSlot.Slot;
-        var page = this.selectedTextSlot.Page;
-        bookManager.UpdateTextSlotStyle(page, textSlot, this.selectedSlotTextStyle);
+        Schedule.OnUiThread(60, () => 
+        {
+            var bookManager = this.model.BookManager;
+            var textSlot = (TextSlot)this.selectedTextSlot.Slot;
+            var page = this.selectedTextSlot.Page;
+            bookManager.UpdateTextSlotStyle(page, textSlot, this.selectedSlotTextStyle);
+        }, DispatcherPriority.Background); 
     }
 }

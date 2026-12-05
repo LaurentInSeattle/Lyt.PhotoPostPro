@@ -605,12 +605,6 @@ public sealed partial class BookManager
             throw new InvalidOperationException("No current book to remove a leaf from.");
         }
 
-        message = string.Empty;
-        if (this.CurrentBook == null)
-        {
-            throw new InvalidOperationException("No current book to add a leaf to.");
-        }
-
         if ((pageNumber <= 1) && this.CurrentBook.WithFrontCover)
         {
             message = "Workflow.Book.Edit.CantChangeCover";
@@ -629,6 +623,18 @@ public sealed partial class BookManager
         if (this.CurrentBook.WithFrontCover)
         {
             pageNumber -= 2;
+        }
+
+        if (pages.Count == 1)
+        {
+            message = "Workflow.Book.Edit.CantDeleteLastPage";
+            return false;
+        }
+
+        if (pageNumber < 0 || pageNumber >= pages.Count)
+        {
+            message = "Workflow.Book.Edit.InvalidPageNumber";
+            return false;
         }
 
         pages.RemoveAt(pageNumber);

@@ -136,7 +136,7 @@
 					TrueText="Bold"
 					FalseText="Regular"
 					HorizontalAlignment="Center" VerticalAlignment="Center"
-					Value="{Binding IsBold}"
+					Value="{Binding IsBold, Mode=TwoWay}"
 					/>
 				<toggle:ToggleSwitch
 					x:Name="ItalicSwitch"
@@ -147,7 +147,7 @@
 					TrueText="Italic"
 					FalseText="Regular"
 					HorizontalAlignment="Center" VerticalAlignment="Center"
-					Value="{Binding IsItalic}"
+					Value="{Binding IsItalic, Mode=TwoWay}"
 					/>
 			</Grid>
 

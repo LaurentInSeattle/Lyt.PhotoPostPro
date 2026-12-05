@@ -588,10 +588,17 @@ public partial class BookEditViewModel :
     }
 
     [RelayCommand]
-    public void OnAddSlot()
+    public void OnAddImageSlot()
     {
         var bookMgr = this.model.BookManager;
         bookMgr.AddImageSlot(this.SelectedPdfThumbnailIndex);
+    }
+
+    [RelayCommand]
+    public void OnAddTextSlot()
+    {
+        //var bookMgr = this.model.BookManager;
+        //bookMgr.AddTextSlot(this.SelectedPdfThumbnailIndex);
     }
 
     [RelayCommand]

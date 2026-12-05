@@ -159,7 +159,7 @@
 							Text="Remove From List"
 							GlyphSource="delete"
 							GlyphStrokeThickness="0.1"
-							Width="246" Height="52" 
+							Width="246" Height="50" 
 							FontSize="20"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Command="{Binding OnDeleteCandidateImage}"
@@ -172,7 +172,7 @@
 							Text="Import Any Images"
 							GlyphSource="add_circle"
 							GlyphStrokeThickness="0.1"
-							Width="246" Height="52" 
+							Width="246" Height="50" 
 							FontSize="20"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Command="{Binding OnImportAnyImages}"
@@ -296,23 +296,27 @@
 							</Grid.RowDefinitions>
 							<Grid.ColumnDefinitions>
 								<!-- Spacer -->
-								<ColumnDefinition Width="0" />
+								<ColumnDefinition Width="8" />
 								<!-- Layout-->
 								<ColumnDefinition Width="120" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="32" />
 								<!-- Page Options -->
 								<ColumnDefinition Width="380" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="32" />
 								<!-- Pages Edit-->
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="32" />
 								<!-- Slots  -->
-								<ColumnDefinition Width="210" />
+								<ColumnDefinition Width="140" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="32" />
+								<!-- Slots  -->
+								<ColumnDefinition Width="140" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="32" />
 								<!-- Preview-->
 								<ColumnDefinition Width="280" />
 							</Grid.ColumnDefinitions>
@@ -373,10 +377,11 @@
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Page Display Options"
+								Text="Display Options"
 								Typography="{StaticResource Medium}"
 								/>
 
+							<!-- Pages --> 
 							<StackPanel
 								Grid.Row="0" Grid.Column="5"
 								Orientation="Horizontal"
@@ -415,12 +420,11 @@
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Editing Pages"
+								Text="Pages"
 								Typography="{StaticResource Medium}"
 								/>
 
-
-
+							<!-- Add Slots --> 
 							<StackPanel
 								Grid.Row="0" Grid.Column="7"
 								Orientation="Horizontal"
@@ -428,12 +432,45 @@
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
 									Layout="IconOnly"
-									GlyphSource="add_circle"
+									GlyphSource="image"
 									GlyphStrokeThickness="0.1"
-									Command="{Binding OnAddSlot}"
+									Command="{Binding OnAddImageSlot}"
 									Width="60" Height="44" 
-									Margin="0"
-									ToolTip.Tip="Add Slot to current page"
+									Margin="4 0 4 0"
+									ToolTip.Tip="Add IMAGE Slot to current page"
+									/>
+								<glyphs:GlyphButton
+									Style="{StaticResource PanelIconButton}"
+									  
+									Layout="IconOnly"
+									GlyphSource="text_field"
+									GlyphStrokeThickness="0.1"
+									Command="{Binding OnAddTextSlot}"
+									Width="60" Height="44" 
+									Margin="4 0 4 0"
+									ToolTip.Tip="Add TEXT Slot to current page"
+									/>
+							</StackPanel>
+							<controls:ExtendedTextBlock
+								Grid.Column="7" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Add"
+								Typography="{StaticResource Medium}"
+								/>
+
+							<!-- Edit Slots --> 
+							<StackPanel
+								Grid.Row="0" Grid.Column="9"
+								Orientation="Horizontal"
+								>
+								<glyphs:GlyphButton
+									Style="{StaticResource PanelIconButton}"
+									Layout="IconOnly"
+									GlyphSource="edit"
+									GlyphStrokeThickness="0.1"
+									Command="{Binding OnEditSlot}"
+									Width="60" Height="44" 
+									Margin="4 0 4 0"
+									ToolTip.Tip="Edit Selected TEXT Slot"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
@@ -443,28 +480,19 @@
 									Command="{Binding OnDeleteSlot}"
 									CommandParameter="Check"
 									Width="60" Height="44" 
-									Margin="8 0 8 0"
+									Margin="4 0 4 0"
 									ToolTip.Tip="Delete selected slot"
-									/>
-								<glyphs:GlyphButton
-									Style="{StaticResource PanelIconButton}"
-									Layout="IconOnly"
-									GlyphSource="edit"
-									GlyphStrokeThickness="0.1"
-									Command="{Binding OnEditSlot}"
-									Width="60" Height="44" 
-									ToolTip.Tip="Edit Selected Slot"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="7" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Editing Slots"
+								Grid.Column="9" Grid.ColumnSpan="1" Grid.Row="1"
+								Text="Edit"
 								Typography="{StaticResource Medium}"
 								/>
 
 
 							<StackPanel
-								Grid.Row="0" Grid.Column="9"
+								Grid.Row="0" Grid.Column="11"
 								Orientation="Horizontal"
 								>
 								<progress:ProgressRing
@@ -507,7 +535,7 @@
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="9" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="11" Grid.ColumnSpan="1" Grid.Row="1"
 								Text="Document Preview"
 								Typography="{StaticResource Medium}"
 								/>
