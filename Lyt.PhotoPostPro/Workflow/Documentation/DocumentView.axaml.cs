@@ -4,28 +4,70 @@ using global::Avalonia.Controls.Presenters;
 
 public partial class DocumentView : View
 {
-    private int pdfPageInView = -1;
+    private int pdfPageInView;
+    private bool isSinglePageView;
 
-    public DocumentView() : base()
+    private ScrollViewer? scrollViewer;
+    private ItemsControl? itemsControl;
+
+    public DocumentView() : base() => this.Initialize(isSinglePageView: true);
+
+    public void Initialize (bool isSinglePageView)
     {
-        this.SinglePagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
-        this.DoublePagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
+        this.pdfPageInView = -1;
+        this.isSinglePageView = isSinglePageView;
+
+        this.SinglePagesScrollViewer.ScrollChanged -= this.OnScrollViewerScrollChanged;
+        this.DoublePagesScrollViewer.ScrollChanged -= this.OnScrollViewerScrollChanged;
+        if (isSinglePageView)
+        {
+            this.scrollViewer = this.SinglePagesScrollViewer;
+            this.itemsControl = this.SinglePagesItemControl;
+            this.SinglePagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
+        }
+        else
+        {
+            this.scrollViewer = this.DoublePagesScrollViewer;
+            this.itemsControl = this.DoublePagesItemControl;
+            this.DoublePagesScrollViewer.ScrollChanged += this.OnScrollViewerScrollChanged;
+        }
     }
 
     private void OnScrollViewerScrollChanged(object? sender, ScrollChangedEventArgs e)
     {
+        if( (this.scrollViewer is null) || (this.itemsControl is null))
+        {
+            return;
+        }
+
         void PublishPageNumberIfChanged(DocPageViewModel docPageViewModel)
         {
             int page = docPageViewModel.PageNumber;
             if (page != this.pdfPageInView)
             {
-                int pageCount = this.SinglePagesItemControl.ItemCount;
+                int pageCount = this.itemsControl.ItemCount;
                 new PdfPageInViewMessage(page, pageCount).Publish();
                 this.pdfPageInView = page;
             }
         }
 
-        var controls = this.SinglePagesItemControl.GetRealizedContainers().ToList();
+        void PublishDoublePageNumberIfChanged(DocDoublePageViewModel docDoublePageViewModel)
+        {
+            int page = docDoublePageViewModel.PageNumber;
+            if (page != this.pdfPageInView)
+            {
+                int pageCount = this.itemsControl.ItemCount *2 ;
+                if ( this.DataContext is DocumentViewModel documentViewModel)
+                {
+                    pageCount = documentViewModel.DocumentPageCount;
+                }
+
+                new PdfPageInViewMessage(page, pageCount, IsSinglePage:false).Publish();
+                this.pdfPageInView = page;
+            }
+        }
+
+        var controls = this.itemsControl.GetRealizedContainers().ToList();
         if (controls.Count == 0)
         {
             // Happens when the pages are about to load and user shake the mouse
@@ -46,17 +88,22 @@ public partial class DocumentView : View
 
         double bestVisibleRatio = double.MinValue;
         DocPageViewModel? bestDocPageViewModel = null;
-        var viewport = this.SinglePagesScrollViewer.Viewport;
+        DocDoublePageViewModel? bestDocDoublePageViewModel = null;
+        var viewport = this.scrollViewer.Viewport;
         foreach (var control in controls)
         {
-            if ((control is not ContentPresenter presenter) ||
-                (presenter.Content is not DocPageViewModel docPageViewModel))
+            if (control is not ContentPresenter presenter)
             {
                 continue;
             }
 
-            // TODO ! 
-            var transform = control.TransformToVisual(this.SinglePagesScrollViewer);
+            object? content = presenter.Content;
+            if ((content is not DocPageViewModel ) &&  (content is not DocDoublePageViewModel ))
+            {
+                continue;
+            }
+
+            var transform = control.TransformToVisual(this.scrollViewer);
             if (transform is null)
             {
                 continue;
@@ -70,13 +117,25 @@ public partial class DocumentView : View
             if (visibleRatio > bestVisibleRatio)
             {
                 bestVisibleRatio = visibleRatio;
-                bestDocPageViewModel = docPageViewModel;
+                if ( this.isSinglePageView && content is DocPageViewModel docPageViewModel)
+                {
+                    bestDocPageViewModel = docPageViewModel;
+                }
+                else if (!this.isSinglePageView && content is DocDoublePageViewModel docDoublePageViewModel)
+                {
+                    bestDocDoublePageViewModel = docDoublePageViewModel;
+                }
             }
         }
 
         if (bestDocPageViewModel is not null)
         {
             PublishPageNumberIfChanged(bestDocPageViewModel);
+        }
+        
+        if (bestDocDoublePageViewModel is not null)
+        {
+            PublishDoublePageNumberIfChanged(bestDocDoublePageViewModel);
         }
     }
 }

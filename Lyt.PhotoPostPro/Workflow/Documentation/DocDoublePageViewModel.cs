@@ -6,9 +6,6 @@ public sealed partial class DocDoublePageViewModel(int pageNumber, Bitmap leftPa
     public readonly int PageNumber = pageNumber; 
 
     [ObservableProperty]
-    public partial string PageNumberString { get; set; } = string.Empty;
-
-    [ObservableProperty]
     public partial Bitmap LeftPageBitmap { get; set; } = leftPageBitmap;
 
     [ObservableProperty]

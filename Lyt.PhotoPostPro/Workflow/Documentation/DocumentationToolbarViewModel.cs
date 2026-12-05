@@ -58,12 +58,32 @@ public sealed partial class DocumentationToolbarViewModel :
 #pragma warning restore CA1822
 
     public void Receive(PdfPageInViewMessage message)
-        => this.CurrentPage = string.Format("{0} / {1}", message.PageNumber, message.PageCount);
+    {
+        int pageNumber = message.PageNumber;
+        int pageCount = message.PageCount;
+
+        if (message.IsSinglePage)
+        {
+            this.CurrentPage = string.Format("{0} / {1}", pageNumber, pageCount);
+        }
+        else
+        {
+            if (pageNumber == pageCount)
+            {
+                this.CurrentPage = string.Format("{0} / {1}", pageNumber, pageCount);
+            }
+            else
+            {
+                this.CurrentPage = string.Format("{0}-{1} / {2}", pageNumber, 1 + pageNumber, pageCount);
+            }
+        }
+    }
 
     public void Receive(PdfLoadedStatusMessage message)
         // Need to wait because the activation system will make the toolbar visible 
-        => Schedule.OnUiThread(60, () =>
+        // Hackish / Danger !  60 can be not long enough sometimes 
+        => Schedule.OnUiThread(90, () =>
             {
-                this.View.IsVisible = message.Complete; 
-            }, DispatcherPriority.Background); 
+                this.View.IsVisible = message.Complete;
+            }, DispatcherPriority.Background);
 }

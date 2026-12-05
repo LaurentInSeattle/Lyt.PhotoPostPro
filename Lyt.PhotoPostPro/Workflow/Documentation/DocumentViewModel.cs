@@ -16,6 +16,8 @@ public sealed partial class DocumentViewModel :
     private int documentPageCount;
     private Bitmap? oddPage;
 
+    public int DocumentPageCount => this.documentPageCount;
+
     [ObservableProperty]
     public partial bool IsSinglePageView { get; set; }
 
@@ -108,8 +110,13 @@ public sealed partial class DocumentViewModel :
 
     public void ReceiveOnUiThread(PdfPageLoadedMessage message)
     {
+        if (this.documentPageCount == 0)
+        {
+            this.View.Initialize(this.IsSinglePageView);
+        }
+
         var page = message.PdfPage;
-        ++ this.documentPageCount;
+        ++this.documentPageCount;
         var pageThumbnail = new PageThumbnail(page.PageNumber, page.Thumbnail);
         this.PageThumbnails.Add(pageThumbnail);
 
@@ -132,9 +139,10 @@ public sealed partial class DocumentViewModel :
                     return;
                 }
 
-                this.DoublePages.Add(new DocDoublePageViewModel(page.PageNumber / 2, this.oddPage, page.Page));
+                this.DoublePages.Add(new DocDoublePageViewModel(this.documentPageCount - 1, this.oddPage, page.Page));
                 this.oddPage = null;
-                new PdfPageInViewMessage(1 + this.currentPageIndex, this.DoublePages.Count).Publish();
+                new PdfPageInViewMessage(
+                    1 + this.currentPageIndex, this.DoublePages.Count, IsSinglePage: false).Publish();
             }
         }
     }
@@ -143,14 +151,15 @@ public sealed partial class DocumentViewModel :
     {
         if (message.Complete)
         {
-            if ( !this.IsSinglePageView && this.oddPage != null )
+            if (!this.IsSinglePageView && this.oddPage != null)
             {
                 // We need to add the last odd page as a double page with a blank right page
-                this.DoublePages.Add(new DocDoublePageViewModel(this.documentPageCount-1, this.oddPage, null));
+                this.DoublePages.Add(new DocDoublePageViewModel(this.documentPageCount, this.oddPage, null));
                 this.oddPage = null;
             }
 
-            new PdfPageInViewMessage(1 + this.currentPageIndex, this.Pages.Count).Publish();
+            new PdfPageInViewMessage(
+                1 + this.currentPageIndex, this.documentPageCount, IsSinglePage: this.IsSinglePageView).Publish();
         }
     }
 
@@ -169,8 +178,8 @@ public sealed partial class DocumentViewModel :
     public void Receive(DocPageNavigateMessage message)
     {
         int pageCount = this.documentPageCount;
-        int offset = this.IsSinglePageView ? 1 : 2; 
-    
+        int offset = this.IsSinglePageView ? 1 : 2;
+
         int newPageIndex;
         switch (message.Navigate)
         {
@@ -251,7 +260,7 @@ public sealed partial class DocumentViewModel :
                 {
                     // Now realized 
                     object? content = contentPresenter.Content;
-                    if (content is DocPageViewModel pageVm && pageVm.IsBound)
+                    if (content is DocDoublePageViewModel pageVm && pageVm.IsBound)
                     {
                         // Bring only the top pixels of the page into view                        
                         var view = pageVm.View;
