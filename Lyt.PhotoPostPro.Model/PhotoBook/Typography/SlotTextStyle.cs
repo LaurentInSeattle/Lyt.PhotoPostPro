@@ -36,4 +36,23 @@ public sealed partial class SlotTextStyle : IEditable
         this.Green = green;
         this.Blue = blue;
     }
+
+    public SlotTextStyle DeepClone()
+    {
+        var clone = new SlotTextStyle();
+        clone.DeepCloneFrom(this);
+        return clone;
+    }
+
+    public void DeepCloneFrom(SlotTextStyle other)
+    {
+        this.FriendlyName = other.FriendlyName;
+        this.FontFamily = other.FontFamily;
+        this.FontSize = other.FontSize;
+        this.FontStyle = other.FontStyle;
+        this.TextAlignment = other.TextAlignment;
+        this.Red = other.Red;
+        this.Green = other.Green;
+        this.Blue = other.Blue;
+    }
 }

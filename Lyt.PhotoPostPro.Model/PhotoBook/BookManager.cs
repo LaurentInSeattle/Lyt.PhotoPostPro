@@ -4,6 +4,8 @@ using QuestPDF.Infrastructure;
 
 using System.IO;
 
+using static QuestPDF.Helpers.Colors;
+
 public sealed partial class BookManager
 {
     static BookManager()
@@ -38,8 +40,8 @@ public sealed partial class BookManager
         font embedding rules and color profiles), ensure you test the output or run it through a PDF/A validator, as 
         standard PDF generation does not automatically attach PDF/A conformance metadata.
     */
-    #endregion 
-    
+    #endregion
+
     public const string PhotoBooksFolderName = "PhotoBooks";
     public const string PhotoBooksFolderImagesName = "Images";
     public const string PhotoBookJSonFileName = "Photobook.json";
@@ -89,7 +91,7 @@ public sealed partial class BookManager
             throw new InvalidOperationException("No current book.");
         }
 
-        book.UpdateIncludedImages(); 
+        book.UpdateIncludedImages();
         Dictionary<Guid, byte[]> unused = [with(this.CurrentBookThumbnails.Count)];
         foreach (Guid guid in this.CurrentBookThumbnails.Keys)
         {
@@ -160,7 +162,7 @@ public sealed partial class BookManager
         };
 
         book.InitializePages();
-        this.model.AdjustDefaultTypography(pageBackground); 
+        book.CreateTextStyles(pageBackground);
 
         if (this.SaveBook(book))
         {
@@ -241,7 +243,6 @@ public sealed partial class BookManager
         this.CurrentBook = book;
         this.EnsurePathAndFolder(book);
         this.model.PhotoBook = book.FriendlyName;
-        this.model.AdjustDefaultTypography(book.DefaultPageBackground); 
         this.model.Save();
         this.LoadAllImageCandidates();
         this.FixImageCandidatesDimensions();
@@ -413,7 +414,7 @@ public sealed partial class BookManager
             return false;
         }
 
-        this.LoadOneImageCandidate(bookImage); 
+        this.LoadOneImageCandidate(bookImage);
         return this.SaveCurrentBook();
     }
 
@@ -428,9 +429,9 @@ public sealed partial class BookManager
         Parallel.ForEach(images.Keys, imageId =>
         {
             var bookImage = images[imageId];
-            if (( bookImage.HighResWidth == 0) || ( bookImage.HighResHeight == 0 ))
+            if ((bookImage.HighResWidth == 0) || (bookImage.HighResHeight == 0))
             {
-                string imagePath = string.Empty; 
+                string imagePath = string.Empty;
                 try
                 {
                     imagePath = bookImage.HighResPath;
@@ -532,7 +533,7 @@ public sealed partial class BookManager
         this.CurrentBookThumbnails.Remove(key);
 
         var includedImages = this.CurrentBook.IncludedImages;
-        includedImages.Remove(key); 
+        includedImages.Remove(key);
         this.SaveCurrentBook();
         return true;
     }
@@ -821,6 +822,10 @@ public sealed partial class BookManager
         this.SaveCurrentBook();
     }
 
+    #endregion Page Editing
+
+    #region Text Styles
+
     public void UpdateTextSlotStyle(Page page, TextSlot textSlot, SlotTextStyle slotTextStyle)
     {
         if (this.CurrentBook == null)
@@ -828,48 +833,131 @@ public sealed partial class BookManager
             throw new InvalidOperationException("No current book to move a slot from.");
         }
 
-        textSlot.Style = slotTextStyle;
+        textSlot.Style = slotTextStyle.DeepClone();
 
         // Save and Post message 
         new BookPageEditedMessage(page).Publish();
         this.SaveCurrentBook();
     }
 
-    #endregion Page Editing
-
-    #region Text Styles
-
-    public void CreateTextStyle(SlotTextStyle newStyle)
+    public void ApplyTextSlotFontToAll(SlotTextStyle selectedSlotTextStyle)
     {
         if (this.CurrentBook == null)
         {
             throw new InvalidOperationException("No current book to update a text style in.");
         }
 
-        this.CurrentBook.TextStyles.Add(newStyle);
+        // Update the styles 
+        string fontFamily = selectedSlotTextStyle.FontFamily;
+        foreach (var style in this.CurrentBook.TextStyles)
+        {
+            style.FontFamily = fontFamily;
+        }
+
+        // Update the existing slots 
+        var allPages = this.CurrentBook.AllPages();
+        foreach (var page in allPages)
+        {
+            foreach (var slot in page.Slots)
+            {
+                if (slot is TextSlot textSlot)
+                {
+                    textSlot.Style.FontFamily = fontFamily;
+                }
+            }
+        }
+
+        // Save and Post messages 
+        new BookStylesEditedMessage().Publish();
+        foreach (var page in allPages)
+        {
+            new BookPageEditedMessage(page).Publish();
+        }
+
+        this.SaveCurrentBook();
     }
 
-    public void DeleteTextStyle(SlotTextStyle newStyle)
+    public void ApplyTextSlotColorToAll(SlotTextStyle selectedSlotTextStyle)
     {
         if (this.CurrentBook == null)
         {
             throw new InvalidOperationException("No current book to update a text style in.");
         }
 
-        this.CurrentBook.TextStyles.Remove(newStyle);
+        byte red = selectedSlotTextStyle.Red;
+        byte green = selectedSlotTextStyle.Green;
+        byte blue = selectedSlotTextStyle.Blue;
+
+        // Update the styles 
+        foreach (var style in this.CurrentBook.TextStyles)
+        {
+            style.Colorize(red, green, blue);
+        }
+
+        // Update the existing slots 
+        var allPages = this.CurrentBook.AllPages();
+        foreach (var page in allPages)
+        {
+            foreach (var slot in page.Slots)
+            {
+                if (slot is TextSlot textSlot)
+                {
+                    textSlot.Style.Colorize(red, green, blue);
+                }
+            }
+        }
+
+        // Save and Post messages 
+        new BookStylesEditedMessage().Publish();
+        foreach (var page in allPages)
+        {
+            new BookPageEditedMessage(page).Publish();
+        }
+
+        this.SaveCurrentBook();
     }
 
-    public void UpdateTextStyle(string styleKey, SlotTextStyle newStyle)
+    public void ApplyTextSlotStyleToStyle(SlotTextStyle selectedSlotTextStyle)
     {
         if (this.CurrentBook == null)
         {
             throw new InvalidOperationException("No current book to update a text style in.");
         }
-        var style = this.CurrentBook.TextStyles.FirstOrDefault(s => s.FriendlyName == styleKey);
-        if (style != null)
+
+        // Update the style
+        foreach (var style in this.CurrentBook.TextStyles)
         {
-            this.CurrentBook.TextStyles[this.CurrentBook.TextStyles.IndexOf(style)] = newStyle;
+            if (style.FriendlyName == selectedSlotTextStyle.FriendlyName)
+            {
+                style.DeepCloneFrom(selectedSlotTextStyle);
+                break;
+            }
         }
+
+        // Apply the updated style to the existing slots
+        var allPages = this.CurrentBook.AllPages();
+        foreach (var page in allPages)
+        {
+            foreach (var slot in page.Slots)
+            {
+                if (slot is TextSlot textSlot)
+                {
+                    if (textSlot.Style.FriendlyName == selectedSlotTextStyle.FriendlyName)
+                    {
+                        textSlot.Style.DeepCloneFrom(selectedSlotTextStyle);
+                    }
+                }
+            }
+        }
+
+        // Save and Post messages 
+        new BookStylesEditedMessage().Publish();
+        foreach (var page in allPages)
+        {
+            new BookPageEditedMessage(page).Publish();
+        }
+
+        this.SaveCurrentBook();
     }
 
     #endregion Text Styles

@@ -4,7 +4,8 @@ using Slots = Model.PhotoBook.Slots;
 
 public partial class StylingPanelViewModel :
     ViewModel<StylingPanelView>,
-    IRecipient<BookTextSlotSelectedMessage>
+    IRecipient<BookTextSlotSelectedMessage>,
+    IRecipient<BookStylesEditedMessage>    
 {
     private const int MinFontSize = 4;
     private const int MaxFontSize = 200;
@@ -49,6 +50,7 @@ public partial class StylingPanelViewModel :
         this.model = model;
         this.SupportedFontFamilies = ToolsStatics.FontFamilies;
         this.Subscribe<BookTextSlotSelectedMessage>();
+        this.Subscribe<BookStylesEditedMessage>();
 
         // Lame but works: Force state changes to prevent 
         // incorrect state displayed on the UI switches 
@@ -57,16 +59,21 @@ public partial class StylingPanelViewModel :
         this.IsItalic = true;
         this.IsItalic = false;
 
-        this.Update();
+        this.UpdateStylesList();
     }
 
-    public void Update()
+    public void UpdateStylesList()
     {
-        // ! We have a book 
-        var book = this.model.BookManager.CurrentBook!;
+        // We may NOT have a book 
+        var book = this.model.BookManager.CurrentBook;
+        if (book is null)
+        {
+            return;
+        }
+
         var pageColor =
             book.DefaultPageBackground == PageBackground.Black ? Brushes.Black : Brushes.White;
-        var styles = model.TextStyles.AvailableSlotTextStyles;
+        var styles = book.TextStyles;
         List<TextStyleViewModel> list = [with(styles.Count)];
         foreach (var style in styles)
         {
@@ -81,6 +88,11 @@ public partial class StylingPanelViewModel :
         });
     }
 
+    public void Receive(BookStylesEditedMessage message)
+    {
+        this.UpdateStylesList();
+    } 
+        
     public void Receive(BookTextSlotSelectedMessage message)
     {
         Debug.WriteLine(" Received : BookTextSlotSelectedMessage");
@@ -208,12 +220,7 @@ public partial class StylingPanelViewModel :
         }
 
         this.selectedSlotTextStyle.FontFamily = this.SupportedFontFamilies[value].Name;
-        this.UpdateModel();
-    }
-
-    [RelayCommand]
-    public void OnApplyToStyle()
-    {
+        this.UpdateTextSlotStyleInModel();
     }
 
     [RelayCommand]
@@ -229,7 +236,7 @@ public partial class StylingPanelViewModel :
             BookTextAlignment bookTextAlignment =
                 Enum.TryParse(tag, out BookTextAlignment kind) ? kind : BookTextAlignment.Left;
             this.selectedSlotTextStyle.TextAlignment = bookTextAlignment;
-            this.UpdateModel();
+            this.UpdateTextSlotStyleInModel();
         }
     }
 
@@ -316,7 +323,7 @@ public partial class StylingPanelViewModel :
 
         this.FontSize = this.fontSize.ToString();
         this.selectedSlotTextStyle.FontSize = this.fontSize;
-        this.UpdateModel();
+        this.UpdateTextSlotStyleInModel();
     }
 
     partial void OnIsBoldChanged(bool value) => this.UpdateFontStyle();
@@ -339,7 +346,7 @@ public partial class StylingPanelViewModel :
                         BookFontStyle.Italic :
                         BookFontStyle.Regular;
         this.selectedSlotTextStyle.FontStyle = bookFontStyle;
-        this.UpdateModel();
+        this.UpdateTextSlotStyleInModel();
     }
 
     
@@ -354,10 +361,10 @@ public partial class StylingPanelViewModel :
         byte g = value.G;
         byte b = value.B;
         this.selectedSlotTextStyle.Colorize(r, g, b);
-        this.UpdateModel();
+        this.UpdateTextSlotStyleInModel();
     }
 
-    private void UpdateModel()
+    private void UpdateTextSlotStyleInModel()
     {
         if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null || this.isProgrammaticUpdate)
         {
@@ -374,14 +381,38 @@ public partial class StylingPanelViewModel :
     }
 
     [RelayCommand]
+    public void OnApplyToStyle()
+    {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null)
+        {
+            return;
+        }
+
+        var bookManager = this.model.BookManager;
+        bookManager.ApplyTextSlotStyleToStyle(this.selectedSlotTextStyle);
+    }
+
+    [RelayCommand]
     public void OnAlwaysUseFont()
     {
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null)
+        {
+            return;
+        }
 
+        var bookManager = this.model.BookManager;
+        bookManager.ApplyTextSlotFontToAll(this.selectedSlotTextStyle);
     }
 
     [RelayCommand]
     public void OnAlwaysUseColor()
     {
-        
+        if (this.selectedTextSlot is null || this.selectedSlotTextStyle is null)
+        {
+            return;
+        }
+
+        var bookManager = this.model.BookManager;
+        bookManager.ApplyTextSlotColorToAll(this.selectedSlotTextStyle);
     }
 }

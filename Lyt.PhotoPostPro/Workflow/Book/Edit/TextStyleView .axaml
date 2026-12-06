@@ -16,7 +16,7 @@
 		Background="{Binding PageColor}"
 		>
 		<TextBlock
-			Margin="4"
+			Margin="4 0 0 0"
 
 			Text="{Binding Text}"
 			FontFamily="{Binding FontFamily}"

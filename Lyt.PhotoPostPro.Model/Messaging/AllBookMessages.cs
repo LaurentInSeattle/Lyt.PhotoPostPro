@@ -7,3 +7,6 @@ public sealed record class BookPagesChangedMessage(int PageToShow);
 public sealed record class BookPageEditedMessage(Page Page);
 
 public sealed record class BookEditTextSlotMessage(Page Page, Slot Slot);
+
+public sealed record class BookStylesEditedMessage();
+

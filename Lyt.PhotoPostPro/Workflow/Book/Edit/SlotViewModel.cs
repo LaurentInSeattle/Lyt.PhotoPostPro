@@ -277,10 +277,7 @@ public partial class SlotViewModel :
         }
 
         var style = message.TextStyle;
-
-        // This needs to be done in model 
         this.model.BookManager.UpdateTextSlotStyle(this.Page, textSlot, style);
-
         this.textSlot.Style = style;
         this.SetText();
     }

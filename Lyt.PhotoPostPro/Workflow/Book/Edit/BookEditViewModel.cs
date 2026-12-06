@@ -104,7 +104,7 @@ public partial class BookEditViewModel :
 
         this.LoadBook();
         this.LoadImageCandidates();
-        this.StylingPanelViewModel.Update();
+        this.StylingPanelViewModel.UpdateStylesList();
 
         // We are potentially about to launch heavy stuff, so clean up while we still can
         // We have about at least one second for Drag and drop to happen 

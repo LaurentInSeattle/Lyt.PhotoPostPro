@@ -9,7 +9,7 @@ public sealed partial class SlotTextStyle : IEditable
         FriendlyName = "Title",
         IsBuiltIn = true,
         FontFamily = "Segoe Script",
-        FontSize = 42,
+        FontSize = 48,
         FontStyle = BookFontStyle.Bold,
         TextAlignment = BookTextAlignment.Center,
         Red = 255,
@@ -19,7 +19,7 @@ public sealed partial class SlotTextStyle : IEditable
 
     public static SlotTextStyle Header_1 => new()
     {
-        FriendlyName = "Header_1",
+        FriendlyName = "Header 1",
         IsBuiltIn = true,
         FontFamily = "Segoe Script",
         FontSize = 36,
@@ -32,7 +32,7 @@ public sealed partial class SlotTextStyle : IEditable
 
     public static SlotTextStyle Header_2 => new()
     {
-        FriendlyName = "Header_2",
+        FriendlyName = "Header 2",
         IsBuiltIn = true,
         FontFamily = "Segoe Script",
         FontSize = 30,
@@ -45,7 +45,7 @@ public sealed partial class SlotTextStyle : IEditable
 
     public static SlotTextStyle LargeBodyText => new()
     {
-        FriendlyName = "LargeBodyText",
+        FriendlyName = "Large Body Text",
         IsBuiltIn = true,
         FontFamily = "Segoe Script",
         FontSize = 24,
@@ -56,12 +56,25 @@ public sealed partial class SlotTextStyle : IEditable
         Green = 255,
     };
 
-    public static SlotTextStyle SmallBodyText => new()
+    public static SlotTextStyle MediumBodyText => new()
     {
-        FriendlyName = "SmallBodyText",
+        FriendlyName = "Medium Body Text",
         IsBuiltIn = true,
         FontFamily = "Segoe Script",
-        FontSize = 18,
+        FontSize = 20,
+        FontStyle = BookFontStyle.Bold,
+        TextAlignment = BookTextAlignment.Left,
+        Red = 255,
+        Blue = 255,
+        Green = 255,
+    };
+
+    public static SlotTextStyle SmallBodyText => new()
+    {
+        FriendlyName = "Small Body Text",
+        IsBuiltIn = true,
+        FontFamily = "Segoe Script",
+        FontSize = 16,
         FontStyle = BookFontStyle.Regular,
         TextAlignment = BookTextAlignment.Left,
         Red = 255,

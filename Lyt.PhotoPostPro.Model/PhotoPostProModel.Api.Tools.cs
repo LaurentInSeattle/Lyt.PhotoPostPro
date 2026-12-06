@@ -286,6 +286,7 @@ public sealed partial class PhotoPostProModel : ModelBase
             this.AddSlotTextStyle(SlotTextStyle.Header_1, withSave: false, out string _);
             this.AddSlotTextStyle(SlotTextStyle.Header_2, withSave: false, out string _);
             this.AddSlotTextStyle(SlotTextStyle.LargeBodyText, withSave: false, out string _);
+            this.AddSlotTextStyle(SlotTextStyle.MediumBodyText, withSave: false, out string _);
             this.AddSlotTextStyle(SlotTextStyle.SmallBodyText, withSave: false, out string _);
             needModelSave = true;
         }

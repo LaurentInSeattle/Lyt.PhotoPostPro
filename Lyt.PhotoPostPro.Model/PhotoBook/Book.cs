@@ -388,4 +388,32 @@ public sealed partial class Book : IEditable
             this.BackCover.BackPage.IsFront = false;
         }
     }
+
+    // When creating a new book, copy the built-in text styles into the book's text styles collection.
+    public void CreateTextStyles(PageBackground pageBackground)
+    {
+        void AddSlotTextStyle(SlotTextStyle style)
+        {
+            if (pageBackground == PageBackground.Black)
+            {
+                // White text on Black background 
+                style.Colorize(255, 255, 255);
+            }
+            else
+            {
+                // Black text on white background 
+                style.Colorize(0, 0, 0);
+            }
+
+            style.IsBuiltIn = false;
+            this.TextStyles.Add(style);
+        }
+
+        AddSlotTextStyle(SlotTextStyle.Title);             
+        AddSlotTextStyle(SlotTextStyle.Header_1);
+        AddSlotTextStyle(SlotTextStyle.Header_2);
+        AddSlotTextStyle(SlotTextStyle.LargeBodyText);
+        AddSlotTextStyle(SlotTextStyle.MediumBodyText);
+        AddSlotTextStyle(SlotTextStyle.SmallBodyText);
+    }
 }
