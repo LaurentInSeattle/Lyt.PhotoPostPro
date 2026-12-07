@@ -4,8 +4,6 @@ using QuestPDF.Infrastructure;
 
 using System.IO;
 
-using static QuestPDF.Helpers.Colors;
-
 public sealed partial class BookManager
 {
     static BookManager()

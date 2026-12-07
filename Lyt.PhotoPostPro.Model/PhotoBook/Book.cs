@@ -249,15 +249,67 @@ public sealed partial class Book : IEditable
                 File.WriteAllBytes(targetPath, jpgEncoded);
             }
 
-            // Step 2 - Copy original 
-            if (ImageLoader.HasJpgExtension(imagePath))
+            // Step 2 - Process original 
+            if ( this.BorderStyle == ImageBorderStyle.None)
             {
-                // Original is JPG : just copy
-                File.Copy(imagePath, highResImageFilePath);
+                // No border: just copy or reencode the original image
+                if (ImageLoader.HasJpgExtension(imagePath))
+                {
+                    // Original is JPG : just copy
+                    File.Copy(imagePath, highResImageFilePath);
+                }
+                else
+                {
+                    // Original is NOT JPG : Reencode and save 
+                    EncodeAndSave(image, highResImageFilePath, isHd: true);
+                }
             }
             else
             {
-                // Original is NOT JPG : Reencode and save 
+                // Add borders, then reencode and save as JPG.  
+                if ((this.BorderStyle == ImageBorderStyle.BlackThinWhiteBorder) ||
+                    (this.BorderStyle == ImageBorderStyle.WhiteThinBlackBorder))
+                {
+                    // Add a thin border first, then add the main border
+                    int thinBorderWidth = (int)(image.Width / 800.0);
+                    int thinBorderHeight = (int)(image.Height / 800.0);
+                    int thinBorder = 2 * Math.Max(thinBorderWidth, thinBorderHeight);
+
+                    SixLabors.ImageSharp.Color padColor =
+                        this.BorderStyle == ImageBorderStyle.BlackThinWhiteBorder ?
+                            SixLabors.ImageSharp.Color.White :
+                            SixLabors.ImageSharp.Color.Black;
+                    image.Mutate(x => x.Resize(
+                    new ResizeOptions
+                    {
+                        // Add a thin one pixel white or black border 
+                        Size = new SixLabors.ImageSharp.Size(image.Width + thinBorder, image.Height + thinBorder),
+                        Mode = ResizeMode.BoxPad,
+                        PadColor = padColor,
+                    }));
+                }
+
+                // Now add the main border
+                SixLabors.ImageSharp.Color borderColor =
+                    ((this.BorderStyle == ImageBorderStyle.BlackBorder) ||
+                    (this.BorderStyle == ImageBorderStyle.BlackThinWhiteBorder)) ?
+                        SixLabors.ImageSharp.Color.Black :
+                        SixLabors.ImageSharp.Color.White;
+                double thicknessFactor = this.BorderThickness.ThicknessFactor();
+                int borderWidth = (int)(thicknessFactor * image.Width / 100.0);
+                int borderHeight = (int)(thicknessFactor * image.Height / 100.0);
+                int border = Math.Max(borderWidth, borderHeight);
+
+                // Weigthed padding would need a second pass 
+                image.Mutate(x => x.Resize(
+                    new ResizeOptions
+                    {
+                        // Add twice the border width to both dimensions for the final canvas size
+                        Size = new SixLabors.ImageSharp.Size(image.Width + border * 2, image.Height + border * 2),
+                        Mode = ResizeMode.BoxPad,
+                        PadColor = borderColor,
+                    }));
+
                 EncodeAndSave(image, highResImageFilePath, isHd: true);
             }
 
