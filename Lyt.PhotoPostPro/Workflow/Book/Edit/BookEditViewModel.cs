@@ -169,6 +169,11 @@ public partial class BookEditViewModel :
     private void LoadBook()
     {
         var book = this.model.BookManager.CurrentBook;
+        if ( book is null)
+        {
+            return; 
+        }
+
         // ! we have a book we are loading it !
         this.HasNoBinding = book!.BookBinding == BookBinding.None;
         this.IsSingleImageMode = false;

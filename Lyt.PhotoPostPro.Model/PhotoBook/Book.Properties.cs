@@ -38,6 +38,10 @@ public sealed partial class Book : IEditable
 
     public PageBackground DefaultPageBackground { get; set; } = PageBackground.Black;
 
+    public ImageBorderStyle BorderStyle { get; set; } = ImageBorderStyle.None;
+
+    public ImageBorderThickness BorderThickness { get; set; } = ImageBorderThickness.Thick;
+
     public bool WithFrontCover { get; set; } = true;
 
     public FrontCover? FrontCover { get; set; }

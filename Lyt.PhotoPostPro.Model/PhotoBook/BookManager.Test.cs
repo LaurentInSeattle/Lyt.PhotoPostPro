@@ -31,6 +31,8 @@ public sealed partial class BookManager
             BookFormat.Landscape,
             PageBackground.Black,
             BookBinding.Left,
+            ImageBorderStyle.WhiteThinBlackBorder, 
+            ImageBorderThickness.Medium,
             withFrontCover: true,
             withBackCover: false,
             out string message);

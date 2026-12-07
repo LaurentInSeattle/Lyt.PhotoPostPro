@@ -43,6 +43,21 @@ public sealed partial class PhotoBookEditViewModel :
     public partial int SelectedBindingIndex { get; set; }
 
     [ObservableProperty]
+    public partial ObservableCollection<string> SupportedBorderStyles { get; set; } = [];
+
+    [ObservableProperty]
+    public partial int SelectedBorderStyleIndex { get; set; }
+
+    [ObservableProperty]
+    public partial ObservableCollection<string> SupportedBorderThicknesses { get; set; } = [];
+
+    [ObservableProperty]
+    public partial int SelectedBorderThicknessIndex { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsBorderThicknessEnabled { get; set; }
+
+    [ObservableProperty]
     public partial string ValidationMessage { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -62,6 +77,9 @@ public sealed partial class PhotoBookEditViewModel :
     {
         this.FriendlyName = "New Photo Book";
         this.Description = "Enter a short description here...";
+        this.SelectedBorderStyleIndex = 0;
+        this.SelectedBorderThicknessIndex = 0;
+        this.IsBorderThicknessEnabled = false;
     }
 
     private void PopulateLocalizedComboBoxes()
@@ -115,6 +133,31 @@ public sealed partial class PhotoBookEditViewModel :
         this.SelectedBindingIndex = 1;
         this.SelectedBindingIndex = 0;
         this.SelectedBindingIndex = 1; // Defaults to Left binding
+
+        list = [];
+        foreach (string item in SupportedImageBorderStyleText)
+        {
+            list.Add(this.Localize(item));
+        }
+
+        this.SupportedBorderStyles = new(list);
+
+        // Enforce property changed
+        this.SelectedBorderStyleIndex = 1;
+        this.SelectedBorderStyleIndex = 0;
+        this.IsBorderThicknessEnabled = false;
+
+        list = [];
+        foreach (string item in SupportedImageBorderThicknessText)
+        {
+            list.Add(this.Localize(item));
+        }
+
+        this.SupportedBorderThicknesses = new(list);
+
+        // Enforce property changed
+        this.SelectedBorderThicknessIndex = 1;
+        this.SelectedBorderThicknessIndex = 0;
     }
 
     partial void OnFriendlyNameChanged(string value) => this.ValidateAndMessage();
@@ -184,8 +227,84 @@ public sealed partial class PhotoBookEditViewModel :
         this.FriendlyNameIsEnabled = false;
         this.FriendlyName = book.FriendlyName;
         this.Description = book.Description;
+
+        this.SelectedPageIndex= 0;
+        for (int i = 0; i < SupportedPagesValues.Count; ++i)
+        {
+            if (book.BookPage == SupportedPagesValues[i])
+            {
+                this.SelectedPageIndex = i;
+                break;
+            }
+        }
+
+        this.SelectedPageColorIndex = 0;
+        for (int i = 0; i < SupportedPageColorsValues.Count; ++i)
+        {
+            if (book.DefaultPageBackground == SupportedPageColorsValues[i])
+            {
+                this.SelectedPageColorIndex = i;
+                break;
+            }
+        }
+
+        this.SelectedOrientationIndex= 0;
+        for (int i = 0; i < SupportedOrientationsValues.Count; ++i)
+        {
+            if (book.Format == SupportedOrientationsValues[i])
+            {
+                this.SelectedOrientationIndex = i;
+                break;
+            }
+        }
+
+        this.SelectedBindingIndex= 0;
+        for (int i = 0; i < SupportedBindingsValues.Count; ++i)
+        {
+            if (book.BookBinding == SupportedBindingsValues[i])
+            {
+                this.SelectedBindingIndex = i;
+                break;
+            }
+        }
+
+
+        this.SelectedBorderStyleIndex = 0;
+        for (int i = 0; i < SupportedImageBorderStyleValues.Count; ++i)
+        {
+            if (book.BorderStyle == SupportedImageBorderStyleValues[i])
+            {
+                this.SelectedBorderStyleIndex = i;
+                break;
+            }
+        }
+
+        this.SelectedBorderThicknessIndex = 0;
+        for (int i = 0; i < SupportedImageBorderThicknessValues.Count; ++i)
+        {
+            if (book.BorderThickness == SupportedImageBorderThicknessValues[i])
+            {
+                this.SelectedBorderThicknessIndex = i;
+                break;
+            }
+        }
+
+        this.IsBorderThicknessEnabled = book.BorderStyle != ImageBorderStyle.None;
+
         this.ValidateAndMessage();
     }
+
+    partial void OnSelectedBorderStyleIndexChanged(int value)
+    {
+        if (value >= 0 && value < SupportedImageBorderStyleValues.Count)
+        {
+            ImageBorderStyle borderStyle = SupportedImageBorderStyleValues[value];
+            this.IsBorderThicknessEnabled = borderStyle != ImageBorderStyle.None;
+        }
+
+        this.ValidateAndMessage();
+    }
+
 
     // Clicked "Add" button - add new editable to model
     public bool Add()
@@ -209,10 +328,14 @@ public sealed partial class PhotoBookEditViewModel :
         BookFormat bookFormat = SupportedOrientationsValues[this.SelectedOrientationIndex];
         PageBackground pageBackground = SupportedPageColorsValues[this.SelectedPageColorIndex]; 
         BookBinding bookBinding = SupportedBindingsValues[this.SelectedBindingIndex];
+        ImageBorderStyle imageBorderStyle = SupportedImageBorderStyleValues[this.SelectedBorderStyleIndex];
+        ImageBorderThickness imageBorderThickness = SupportedImageBorderThicknessValues[this.SelectedBorderThicknessIndex]; 
+
 
         if (this.model.BookManager.CreateBook(
             friendlyName, description, 
             page, bookFormat, pageBackground, bookBinding,
+            imageBorderStyle, imageBorderThickness, 
             withFrontCover: true,
             withBackCover: false,
             out string message) is null)

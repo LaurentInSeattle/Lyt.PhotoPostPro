@@ -20,6 +20,7 @@
 	Background="Transparent"
 	>
 	<Grid
+		IsVisible="{Binding BookPresent}"
 		>
 		<edit:BookEditView
 			DataContext="{Binding BookEditViewModel}"

@@ -118,6 +118,8 @@ public sealed partial class BookManager
         BookFormat format,
         PageBackground pageBackground,
         BookBinding bookBinding,
+        ImageBorderStyle imageBorderStyle,
+        ImageBorderThickness imageBorderThickness,
         bool withFrontCover,
         bool withBackCover,
         out string message)
@@ -157,6 +159,8 @@ public sealed partial class BookManager
             Format = format,
             DefaultPageBackground = pageBackground,
             BookBinding = bookBinding,
+            BorderStyle = imageBorderStyle,
+            BorderThickness = imageBorderThickness,
             WithFrontCover = withFrontCover,
             WithBackCover = withBackCover,
         };
@@ -209,8 +213,8 @@ public sealed partial class BookManager
                 Directory.Delete(photobookFolderPath, recursive: true);
             }
 
-            this.EndEditBook();
             this.Books.Remove(book);
+            this.EndEditBook();
             new BookListChangedMessage().Publish();
             return true;
         }
