@@ -10,3 +10,4 @@ public sealed record class BookEditTextSlotMessage(Page Page, Slot Slot);
 
 public sealed record class BookStylesEditedMessage();
 
+public sealed record class BookPdfGeneratedMessage(string DocumentPath, string Message);

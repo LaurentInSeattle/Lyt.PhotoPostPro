@@ -109,6 +109,6 @@ public sealed partial class BookManager
 
         this.SaveBook(book);
 
-        book.GeneratePdf(BookResolution.Display);
+        book.GeneratePdfFiles(BookResolution.Display);
     }
 }

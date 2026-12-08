@@ -9,7 +9,8 @@ public partial class BookEditViewModel :
     IRecipient<BookPagesChangedMessage>,
     IRecipient<BookPageEditedMessage>,
     IRecipient<DocPageNavigateMessage>,
-    IRecipient<BookEditTextSlotMessage>
+    IRecipient<BookEditTextSlotMessage>,
+    IRecipient<BookPdfGeneratedMessage>
 {
     public sealed record class PdfThumbnail(int Page, Bitmap Bitmap, int Width, int Height);
 
@@ -115,6 +116,7 @@ public partial class BookEditViewModel :
         this.Subscribe<BookPageEditedMessage>();
         this.Subscribe<DocPageNavigateMessage>();
         this.Subscribe<BookEditTextSlotMessage>();
+        this.Subscribe<BookPdfGeneratedMessage>();
     }
 
     public override void Deactivate()
@@ -138,6 +140,7 @@ public partial class BookEditViewModel :
         this.Unregister<BookPageEditedMessage>();
         this.Unregister<DocPageNavigateMessage>();
         this.Unregister<BookEditTextSlotMessage>();
+        this.Unregister<BookPdfGeneratedMessage>();
     }
 
     public override void OnViewLoaded()
@@ -456,7 +459,7 @@ public partial class BookEditViewModel :
         float ratio = bookHeight / desiredHeight;
         int width = (int)MathF.Round(bookWidth / ratio);
         using MemoryStream stream = new(4 * 1024 * 1024);
-        book.GeneratePdf(BookResolution.Thumbnails, stream);
+        book.GeneratePdfThumbnails(stream);
         stream.Seek(0, SeekOrigin.Begin);
         List<Bitmap> pdfBitmaps = PdfLoader.LoadThumnailImages(stream, width, desiredHeight);
         List<PdfThumbnail> pdfThumbnails = new(pdfBitmaps.Count);
@@ -614,62 +617,42 @@ public partial class BookEditViewModel :
             return;
         }
 
-        string? GeneratePdf(BookResolution bookResolution)
-        {
-            // ! we have a book 
-            var book = this.model.BookManager.CurrentBook!;
-            string? documentPath = book.GeneratePdf(bookResolution);
-            return documentPath;
-        }
 
-        void OnPdfGenerated(string? documentPath)
-        {
-            if (string.IsNullOrWhiteSpace(documentPath))
-            {
-                // failed :( 
-                return;
-            }
-            if (!File.Exists(documentPath))
-            {
-                // failed :( 
-                return;
-            }
-
-            this.IsEditing = false;
-            bool singlePageView = book.Format == BookFormat.Landscape;
-            this.DocumentViewModel.Open(documentPath, singlePageView);
-        }
-
+        // Will generate the PDF documents in a background thread and post a message when done.
         var bookResolution = this.PdfQualityIsDisplay ? BookResolution.Display : BookResolution.Print;
-        int allPagesCount = book.AllPages().Count;
-        if (allPagesCount == 0)
+        this.SpinnerIsActive = true;
+        book.GeneratePdfFiles(bookResolution);
+    }
+
+    public void Receive(BookPdfGeneratedMessage message)
+        => Dispatch.OnUiThread(() => this.ReceiveOnUiThread(message), DispatcherPriority.Background);
+
+    public void ReceiveOnUiThread(BookPdfGeneratedMessage message)
+    {
+        // Error or not, stop the spinner
+        this.SpinnerIsActive = false;
+
+        var book = this.model.BookManager.CurrentBook;
+        if (book is null)
         {
-            // No pages in the book 
             return;
         }
-        else if (allPagesCount <= 6)
-        {
-            // We can generate the PDF in the UI thread
-            string? documentPath = GeneratePdf(bookResolution);
-            OnPdfGenerated(documentPath);
-        }
-        else
-        {
-            // We have a large book, launch the spinner
-            this.SpinnerIsActive = true;
 
-            // Generate the PDF in a background thread 
-            Task.Run(() =>
-            {
-                string? documentPath = GeneratePdf(bookResolution);
-                Schedule.OnUiThread(
-                    60, () =>
-                    {
-                        OnPdfGenerated(documentPath);
-                        this.SpinnerIsActive = false;
-                    }, DispatcherPriority.Background);
-            });
+        string documentPath = message.DocumentPath;
+        if (string.IsNullOrWhiteSpace(documentPath))
+        {
+            // failed :( 
+            return;
         }
+        if (!File.Exists(documentPath))
+        {
+            // failed :( 
+            return;
+        }
+
+        this.IsEditing = false;
+        bool singlePageView = book.Format == BookFormat.Landscape;
+        this.DocumentViewModel.Open(documentPath, singlePageView);
     }
 
     [RelayCommand]

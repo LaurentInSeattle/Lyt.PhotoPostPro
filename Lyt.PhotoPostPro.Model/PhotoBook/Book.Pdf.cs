@@ -6,7 +6,55 @@ using QuestPDF.Infrastructure;
 
 public sealed partial class Book : IEditable
 {
-    public string? GeneratePdf(BookResolution bookResolution, Stream? outputStream = null)
+    public void GeneratePdfThumbnails(Stream? outputStream)
+        => this.GeneratePdf(BookResolution.Thumbnails, outputStream);
+
+    public void GeneratePdfFiles(BookResolution bookResolution)
+    {
+        Task.Run(() =>
+        {
+            try
+            {
+                bool isDisplay = bookResolution == BookResolution.Display;
+                if (isDisplay)
+                {
+                    string displayDocumentPath = this.GeneratePdf(BookResolution.Display);
+                    new BookPdfGeneratedMessage(displayDocumentPath, string.Empty).Publish();
+                }
+
+                bool pageAdded = false;
+                if (this.Pages.Count % 2 != 0)
+                {
+                    // Add a blank page to make the total number of pages even for printing purposes.
+                    // This is a common requirement for physical books to ensure that the back of the
+                    // last page is blank.
+                    this.Pages.Add(new Page());
+                    pageAdded = true;
+                }
+
+                string printDocumentPath = this.GeneratePdf(BookResolution.Print);
+                if (pageAdded)
+                {
+                    // Remove the blank page after generating the print PDF to maintain the original state of the book.
+                    this.Pages.RemoveAt(this.Pages.Count - 1);
+                }
+
+                if (!isDisplay)
+                {
+                    new BookPdfGeneratedMessage(printDocumentPath, string.Empty).Publish();
+                }
+            }
+            catch (Exception ex)
+            {
+                string msg = "Exception thrown when generating PDF document. \n" + ex.ToString();
+                Debug.WriteLine(msg);
+                this.Logger.Error(msg);
+                new BookPdfGeneratedMessage(string.Empty, msg).Publish();
+            }
+        });
+    }
+
+    private string GeneratePdf(BookResolution bookResolution, Stream? outputStream = null)
     {
         try
         {
