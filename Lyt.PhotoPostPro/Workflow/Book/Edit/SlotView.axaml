@@ -59,6 +59,7 @@
 			</TextBlock>
 			<TextBox
 				x:Name="SlotTextBox"
+				KeyDown="OnSlotTextBoxKeyDown"
 				LostFocus="OnSlotTextBoxLostFocus"
 				IsVisible="{Binding IsTextBoxVisible}"
 				IsHitTestVisible="{Binding IsTextBoxVisible}"
