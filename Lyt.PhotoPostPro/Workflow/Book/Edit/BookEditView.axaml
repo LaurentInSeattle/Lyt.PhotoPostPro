@@ -167,6 +167,7 @@
 						<glyphs:GlyphButton
 							Grid.Row="4"
 							IsVisible="{Binding IsPaneOpen, ElementName=SplitViewLeft}"
+							IsDisabled="{Binding ImportSpinnerIsActive}"
 							Style="{StaticResource PanelIconButton}"
 							Layout="IconTextRightSide"
 							Text="Import Any Images"
@@ -176,6 +177,14 @@
 							FontSize="20"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Command="{Binding OnImportAnyImages}"
+							/>
+						<progress:ProgressRing
+							Grid.Row="4"
+							Width="48" Height="48" Margin="24 0 24 0"
+							IsVisible="{Binding ImportSpinnerIsActive}"
+							IsActive="{Binding ImportSpinnerIsActive}"
+							Foreground="{StaticResource OrangePeel_1_100}"
+							HorizontalAlignment="Center" VerticalAlignment="Center"
 							/>
 					</Grid>
 				</SplitView.Pane>

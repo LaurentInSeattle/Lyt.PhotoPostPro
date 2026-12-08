@@ -398,6 +398,33 @@ public sealed partial class BookManager
 
     #region Image Management
 
+    public void  ImportImages( List<string> imagePaths)
+    {
+        Task.Run(() =>
+        {
+            try
+            {
+                int imported = 0;
+                foreach (string imagePath in imagePaths)
+                {
+                    if (this.ImportImage(imagePath))
+                    {
+                        imported++;
+                    }
+                }
+
+                new BookImagesImportedMessage(imported, string.Empty).Publish();
+            }
+            catch (Exception ex)
+            {
+                string msg = "Exception thrown when importing images. \n" + ex.ToString();
+                Debug.WriteLine(msg);
+                this.logger.Error(msg);
+                new BookImagesImportedMessage(0, msg).Publish();
+            }
+        });
+    }
+
     public bool ImportImage(string exportedImagePath, string exportedThumbnailPath = "")
     {
         if (this.CurrentBook is null)

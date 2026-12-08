@@ -10,7 +10,8 @@ public partial class BookEditViewModel :
     IRecipient<BookPageEditedMessage>,
     IRecipient<DocPageNavigateMessage>,
     IRecipient<BookEditTextSlotMessage>,
-    IRecipient<BookPdfGeneratedMessage>
+    IRecipient<BookPdfGeneratedMessage>,
+    IRecipient<BookImagesImportedMessage>
 {
     public sealed record class PdfThumbnail(int Page, Bitmap Bitmap, int Width, int Height);
 
@@ -89,6 +90,9 @@ public partial class BookEditViewModel :
 
     [ObservableProperty]
     public partial StylingPanelViewModel StylingPanelViewModel { get; set; }
+    
+    [ObservableProperty]
+    public partial bool ImportSpinnerIsActive { get; set; }
 
     public BookEditViewModel(PhotoPostProModel model, IToaster toaster)
     {
@@ -97,6 +101,7 @@ public partial class BookEditViewModel :
         this.IsSplitViewLeftOpen = true;
         this.IsSplitViewRightOpen = true;
         this.StylingPanelViewModel = new(this.model);
+        this.ImportSpinnerIsActive = false;
     }
 
     public override void Activate(object? activationParameters)
@@ -117,6 +122,7 @@ public partial class BookEditViewModel :
         this.Subscribe<DocPageNavigateMessage>();
         this.Subscribe<BookEditTextSlotMessage>();
         this.Subscribe<BookPdfGeneratedMessage>();
+        this.Subscribe<BookImagesImportedMessage>();
     }
 
     public override void Deactivate()
@@ -141,6 +147,7 @@ public partial class BookEditViewModel :
         this.Unregister<DocPageNavigateMessage>();
         this.Unregister<BookEditTextSlotMessage>();
         this.Unregister<BookPdfGeneratedMessage>();
+        this.Unregister<BookImagesImportedMessage>();
     }
 
     public override void OnViewLoaded()
@@ -413,8 +420,8 @@ public partial class BookEditViewModel :
             return;
         }
 
-        // Loop through files and check if they are valid 
-        int imported = 0;
+        // Loop through files and check if they are valid, creating a list of valid files to import
+        List<string> validFiles = [with(files.Count)];
         foreach (IStorageFile file in files)
         {
             Uri uri = file.Path;
@@ -429,24 +436,37 @@ public partial class BookEditViewModel :
                 continue;
             }
 
-            // Add the image to the book manager, no thumbnail is needed, the book manager
-            // will generate it
-            var bookMgr = this.model.BookManager;
-            bool success = bookMgr.ImportImage(localPath, exportedThumbnailPath: "");
-            if (success)
-            {
-                imported++;
-            }
+            validFiles.Add(localPath);
         }
 
-        if (imported > 0)
+        if (validFiles.Count == 0)
         {
+            return;
+        }
+
+        this.ImportSpinnerIsActive = true;
+        var bookMgr = this.model.BookManager;
+        bookMgr.ImportImages(validFiles);
+    }
+
+    public void Receive(BookImagesImportedMessage message) 
+        => Dispatch.OnUiThread(() => this.ReceiveOnUiThread(message), DispatcherPriority.Background);
+
+    public void ReceiveOnUiThread(BookImagesImportedMessage message)
+    {
+        this.ImportSpinnerIsActive = false;
+
+        if (message.ImageCount > 0)
+        {
+            // Message end user how many images were imported successfully
+            // Not needed since they're going to appear in the film strip anyway
             this.LoadImageCandidates();
             this.AttachDragableToImages();
         }
-
-        // Message end user how many images were imported successfully
-        // Not needed since they're going to appear in the film strip anyway
+        else
+        {
+            // Message end user that no images were imported
+        }
     }
 
     private void LoadPdfThumbnails()
