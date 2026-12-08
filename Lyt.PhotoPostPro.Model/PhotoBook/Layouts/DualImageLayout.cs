@@ -1,48 +1,89 @@
 ﻿namespace Lyt.PhotoPostPro.Model.PhotoBook.Layouts;
 
-public sealed class DualImageLayout : Layout
+public sealed class LandscapeDualImageLayout : Layout
 {
-    public static void Create(Book book, Page page, Guid bookImageIdTop, Guid bookImageIdBottom)
+    public static void Create(Book book, Page page)
     {
-        var layout = new DualImageLayout();
-        layout.Create(book, page);
+        var layout = new LandscapeDualImageLayout();
+        layout.Build(book, page);
         var slot0 = (ImageSlot)page.Slots[0];
-        slot0.BookImageId = bookImageIdTop;
+        slot0.BookImageId = Guid.Empty;
         var slot1 = (ImageSlot)page.Slots[1];
-        slot1.BookImageId = bookImageIdBottom;
+        slot1.BookImageId = Guid.Empty;
     }
 
-    public DualImageLayout() : base(PageLayout.SingleImage)
+    public LandscapeDualImageLayout() : base(PageLayout.DualImage)
     {
         base.ImageSlots.Add(new SlotPosition(0.08f, 0.08f, 0.52f, 0.4f));
         base.ImageSlots.Add(new SlotPosition(0.4f, 0.42f, 0.52f, 0.4f));
     }
 }
 
-public sealed class DualImageLayoutWithLegend : Layout
+public sealed class LandscapeDualImageLayoutWithLegends : Layout
 {
-    public static void Create(
-        Book book, Page page, 
-        Guid bookImageIdTop, string textTop, 
-        Guid bookImageIdBottom, string textBottom)
+    public static void Create(Book book, Page page, string textLeft, string textRight)
     {
-        var layout = new DualImageLayoutWithLegend();
-        layout.Create(book, page);
+        var layout = new LandscapeDualImageLayoutWithLegends();
+        layout.Build(book, page);
         var slot0 = (ImageSlot)page.Slots[0];
-        slot0.BookImageId = bookImageIdTop;
+        slot0.BookImageId = Guid.Empty;
         var slot1 = (ImageSlot)page.Slots[1];
-        slot1.BookImageId = bookImageIdBottom;
+        slot1.BookImageId = Guid.Empty;
         var slot2 = (TextSlot)page.Slots[2];
-        slot2.Text = textTop;
+        slot2.Text = textLeft;
         var slot3 = (TextSlot)page.Slots[3];
-        slot3.Text = textBottom;
+        slot3.Text = textRight;
     }
 
-    public DualImageLayoutWithLegend() : base(PageLayout.SingleImage)
+    public LandscapeDualImageLayoutWithLegends() : base(PageLayout.DualImageWithLegends)
     {
-        base.ImageSlots.Add(new SlotPosition(0.08f, 0.08f, 0.48f, 0.4f));
-        base.ImageSlots.Add(new SlotPosition(0.48f, 0.52f, 0.48f, 0.4f));
-        base.TextSlots.Add(new SlotPosition(0.6f, 0.08f, 0.3f, 0.3f));
-        base.TextSlots.Add(new SlotPosition(0.08f, 0.52f, 0.3f, 0.3f));
+        base.ImageSlots.Add(new SlotPosition(0.1f, 0.08f, 0.35f, 0.7f));
+        base.ImageSlots.Add(new SlotPosition(0.55f, 0.08f, 0.35f, 0.7f));
+        base.TextSlots.Add(new SlotPosition(0.1f, 0.8f, 0.35f, 0.1f));
+        base.TextSlots.Add(new SlotPosition(0.55f, 0.8f, 0.35f, 0.1f));
+    }
+}
+
+public sealed class PortraitDualImageLayout : Layout
+{
+    public static void Create(Book book, Page page, string textLeft, string textRight)
+    {
+        var layout = new PortraitDualImageLayout();
+        layout.Build(book, page);
+        var slot0 = (ImageSlot)page.Slots[0];
+        slot0.BookImageId = Guid.Empty;
+        var slot1 = (ImageSlot)page.Slots[1];
+        slot1.BookImageId = Guid.Empty;
+    }
+
+    public PortraitDualImageLayout() : base(PageLayout.DualImage)
+    {
+        base.ImageSlots.Add(new SlotPosition(0.1f, 0.07f, 0.8f, 0.44f));
+        base.ImageSlots.Add(new SlotPosition(0.1f, 0.56f, 0.8f, 0.44f));
+    }
+}
+
+public sealed class PortraitDualImageLayoutWithLegends : Layout
+{
+    public static void Create(Book book, Page page, string textLeft, string textRight)
+    {
+        var layout = new PortraitDualImageLayoutWithLegends();
+        layout.Build(book, page);
+        var slot0 = (ImageSlot)page.Slots[0];
+        slot0.BookImageId = Guid.Empty;
+        var slot1 = (ImageSlot)page.Slots[1];
+        slot1.BookImageId = Guid.Empty;
+        var slot2 = (TextSlot)page.Slots[2];
+        slot2.Text = textLeft;
+        var slot3 = (TextSlot)page.Slots[3];
+        slot3.Text = textRight;
+    }
+
+    public PortraitDualImageLayoutWithLegends() : base(PageLayout.DualImageWithLegends)
+    {
+        base.ImageSlots.Add(new SlotPosition(0.1f, 0.07f, 0.8f, 0.34f));
+        base.ImageSlots.Add(new SlotPosition(0.1f, 0.56f, 0.8f, 0.34f));
+        base.TextSlots.Add(new SlotPosition(0.1f, 0.45f, 0.8f, 0.08f));
+        base.TextSlots.Add(new SlotPosition(0.1f, 0.92f, 0.8f, 0.08f));
     }
 }

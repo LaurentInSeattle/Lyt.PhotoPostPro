@@ -300,23 +300,23 @@
 								<!-- Layout-->
 								<ColumnDefinition Width="120" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="32" />
+								<ColumnDefinition Width="24" />
 								<!-- Page Options -->
 								<ColumnDefinition Width="380" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="32" />
+								<ColumnDefinition Width="24" />
 								<!-- Pages Edit-->
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="32" />
+								<ColumnDefinition Width="24" />
+								<!-- Slots  -->
+								<ColumnDefinition Width="210" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="24" />
 								<!-- Slots  -->
 								<ColumnDefinition Width="140" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="32" />
-								<!-- Slots  -->
-								<ColumnDefinition Width="140" />
-								<!-- Spacer -->
-								<ColumnDefinition Width="32" />
+								<ColumnDefinition Width="24" />
 								<!-- Preview-->
 								<ColumnDefinition Width="280" />
 							</Grid.ColumnDefinitions>

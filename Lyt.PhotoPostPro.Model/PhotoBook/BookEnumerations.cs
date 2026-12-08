@@ -49,6 +49,8 @@ public enum PageLayout
     FullPageImage,
     SingleImage,
     SingleImageWithLegend,
+    DualImage,
+    DualImageWithLegends,
 }
 
 // New enum required for serialization 

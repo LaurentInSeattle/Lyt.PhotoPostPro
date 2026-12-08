@@ -8,7 +8,7 @@ public sealed class FullPageImageLayout : Layout
     public static void Create(Book book, Page page, Guid bookImageId)
     {
         var layout = new FullPageImageLayout(); 
-        layout.Create(book, page);
+        layout.Build(book, page);
         var slot = (ImageSlot)page.Slots[0];
         slot.BookImageId = bookImageId;
         slot.ImageStretch = BookImageStretch.Stretch;

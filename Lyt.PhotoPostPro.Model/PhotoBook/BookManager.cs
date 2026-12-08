@@ -672,10 +672,6 @@ public sealed partial class BookManager
 
         SingleImageLayoutWithLegend.Create(this.CurrentBook, page, imageId, "Lorem Ipsum - Dolor sit amet");
 
-        // Later
-        // DualImageLayout.Create(this.CurrentBook, page, imageId, imageId); 
-        // DualImageLayoutWithLegend.Create(this.CurrentBook, page, imageId, "Lorem Ipsum", imageId, "Dolor sit amet");
-
         // Save and Post message 
         new BookPageEditedMessage(page).Publish();
         this.SaveCurrentBook();
@@ -726,8 +722,19 @@ public sealed partial class BookManager
             return;
         }
 
-        // TODO
         // Add two image slots to the current page, with no images assigned yet.
+        if ( this.CurrentBook.Format == BookFormat.Landscape)
+        {
+            LandscapeDualImageLayoutWithLegends.Create(this.CurrentBook, page, "Lorem Ipsum", "Dolor sit amet");
+        }
+        else if (this.CurrentBook.Format == BookFormat.Portrait)
+        {
+            PortraitDualImageLayoutWithLegends.Create(this.CurrentBook, page, "Lorem Ipsum", "Dolor sit amet");
+        }
+        else
+        {
+            return;
+        }
 
         // Save and Post message 
         new BookPageEditedMessage(page).Publish();

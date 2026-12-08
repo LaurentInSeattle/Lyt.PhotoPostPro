@@ -14,7 +14,7 @@ public abstract class Layout
 
     public int TextCount => this.TextSlots.Count;
 
-    public virtual void Create(Book book, Page page)
+    protected void Build(Book book, Page page)
     {
         page.Slots.Clear();
         var pageSize = book.PageSize;

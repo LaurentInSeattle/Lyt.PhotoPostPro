@@ -5,7 +5,7 @@ public sealed class SingleImageLayout : Layout
     public static void Create(Book book, Page page, Guid bookImageId)
     {
         var layout = new SingleImageLayout(); 
-        layout.Create(book, page);
+        layout.Build(book, page);
         var slot = (ImageSlot)page.Slots[0];
         slot.BookImageId = bookImageId;
     }
@@ -19,7 +19,7 @@ public sealed class SingleImageLayoutWithLegend : Layout
     public static void Create(Book book, Page page, Guid bookImageId, string legend)
     {
         var layout = new SingleImageLayoutWithLegend();
-        layout.Create(book, page);
+        layout.Build(book, page);
         var imageSlot = (ImageSlot)page.Slots[0];
         imageSlot.BookImageId = bookImageId;
         var textSlot = (TextSlot)page.Slots[1];
