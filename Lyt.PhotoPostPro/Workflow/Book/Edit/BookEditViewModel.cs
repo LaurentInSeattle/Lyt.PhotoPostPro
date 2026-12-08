@@ -598,6 +598,13 @@ public partial class BookEditViewModel :
     }
 
     [RelayCommand]
+    public void OnAddDualImageSlot()
+    {
+        var bookMgr = this.model.BookManager;
+        bookMgr.AddDualImageSlot(this.SelectedPdfThumbnailIndex);
+    }
+
+    [RelayCommand]
     public void OnAddTextSlot()
     {
         var bookMgr = this.model.BookManager;

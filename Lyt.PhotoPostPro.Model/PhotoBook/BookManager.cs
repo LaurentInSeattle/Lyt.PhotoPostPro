@@ -713,6 +713,28 @@ public sealed partial class BookManager
         this.SaveCurrentBook();
     }
 
+    public void AddDualImageSlot(int pageIndex)
+    {
+        if (this.CurrentBook == null)
+        {
+            throw new InvalidOperationException("No current book to add a slot to.");
+        }
+
+        var page = this.CurrentBook.FromPageIndex(pageIndex);
+        if (page is null)
+        {
+            return;
+        }
+
+        // TODO
+        // Add two image slots to the current page, with no images assigned yet.
+
+        // Save and Post message 
+        new BookPageEditedMessage(page).Publish();
+        this.SaveCurrentBook();
+    }
+
+
     public void AddTextSlot(int pageIndex)
     {
         if (this.CurrentBook == null)

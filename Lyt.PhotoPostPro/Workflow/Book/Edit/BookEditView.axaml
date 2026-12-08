@@ -437,11 +437,20 @@
 									Command="{Binding OnAddImageSlot}"
 									Width="60" Height="44" 
 									Margin="4 0 4 0"
-									ToolTip.Tip="Add IMAGE Slot to current page"
+									ToolTip.Tip="Add IMAGE to current page"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
-									  
+									Layout="IconOnly"
+									GlyphSource="image_multiple"
+									GlyphStrokeThickness="0.1"
+									Command="{Binding OnAddDualImageSlot}"
+									Width="60" Height="44" 
+									Margin="4 0 4 0"
+									ToolTip.Tip="Add TWO IMAGES to current page"
+									/>
+								<glyphs:GlyphButton
+									Style="{StaticResource PanelIconButton}"									  
 									Layout="IconOnly"
 									GlyphSource="text_field"
 									GlyphStrokeThickness="0.1"
@@ -510,7 +519,7 @@
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnPreview}"
 									Width="60" Height="44" 
-									ToolTip.Tip="Preview photo book PDF document"
+									ToolTip.Tip="Generate and preview photo book PDF document"
 									/>
 								<toggle:ToggleSwitch
 									x:Name="PdfQuality"
@@ -531,12 +540,12 @@
 									Command="{Binding OnNavigateToPdf}"
 									Width="60" Height="44" 
 									Margin="0"
-									ToolTip.Tip="Navigate to PDF document"
+									ToolTip.Tip="Navigate to PDF document folder"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="11" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Document Creation"
+								Text="Document Generation"
 								Typography="{StaticResource Medium}"
 								/>
 						</Grid>
