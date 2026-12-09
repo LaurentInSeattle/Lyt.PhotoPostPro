@@ -102,7 +102,9 @@ public static partial class ImageLoader
     {
         try
         {
-            using var fs = new FileStream(imagePath, FileMode.Open);
+            byte[] bytes = File.ReadAllBytes(imagePath);
+            using MemoryStream fs = new(bytes);
+
             if (!HeicImage.CanLoad(fs))
             {
                 // errorMessage = "The source image cannot be loaded with Openize.";
@@ -681,7 +683,9 @@ public static partial class ImageLoader
     {
         try
         {
-            using var fs = new FileStream(imagePath, FileMode.Open);
+            byte[] bytes = File.ReadAllBytes(imagePath);
+            using MemoryStream fs = new(bytes);
+
             if (!HeicImage.CanLoad(fs))
             {
                 // errorMessage = "The source image cannot be loaded with Openize.";
