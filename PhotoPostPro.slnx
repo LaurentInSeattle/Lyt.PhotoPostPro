@@ -48,6 +48,14 @@
       <Platform Project="x64" />
     </Project>
   </Folder>
+  <Folder Name="/Heic/">
+    <Project Path="../Lyt.Heic/Heic.Decoder/Heic.Decoder.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="../Lyt.Heic/IsoBmff/IsoBmff.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
   <Folder Name="/LibRaw/">
     <Project Path="../Lyt.LibRaw/Lyt.LibRaw/Lyt.LibRaw.csproj">
       <Platform Project="x64" />

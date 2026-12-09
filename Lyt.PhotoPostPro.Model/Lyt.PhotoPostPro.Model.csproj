@@ -29,7 +29,6 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Openize.HEIC" Version="26.9.0" />
     <PackageReference Include="QuestPDF" Version="2026.9.2" />
     <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
     <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="3.1.3" />
@@ -37,6 +36,7 @@
 
   <!--  
     <PackageReference Include="Sdcb.LibRaw" Version="0.21.1.7" />
+    <PackageReference Include="Openize.HEIC" Version="26.9.0" />
   -->
   
   <PropertyGroup>
@@ -44,6 +44,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Lyt.Heic\Heic.Decoder\Heic.Decoder.csproj" />
     <ProjectReference Include="..\..\Lyt.LibRaw\Lyt.LibRaw\Lyt.LibRaw.csproj" />
     <ProjectReference Include="..\..\Lyt.Framework\Lyt.Collections\Lyt.Collections.csproj" />
     <ProjectReference Include="..\..\Lyt.Framework\Lyt.Persistence\Lyt.Persistence.csproj" />
