@@ -16,7 +16,7 @@ public sealed record class PdfPage(int PageNumber, Bitmap Page, Bitmap Thumbnail
 public static class PdfLoader
 {
     public static List<Bitmap> LoadThumnailImages(
-        Stream pdfStream, int width, int height, string? pdfPassword = null)
+        MemoryStream pdfStream, int width, int height, string? pdfPassword = null)
     {
         try
         {
@@ -113,7 +113,7 @@ public static class PdfLoader
     // Validate platform compatibility
     // For : Conversion.ToImagesAsync  , Conversion.ToImage 
 
-    private static Bitmap? LoadFirstPage(Stream pdfStream, string? pdfPassword = null)
+    private static Bitmap? LoadFirstPage(MemoryStream pdfStream, string? pdfPassword = null)
     {
         try
         {
@@ -147,7 +147,7 @@ public static class PdfLoader
     //var bitmapPage = new Bitmap(memoryStream);
     #endregion Doc 
 
-    private static async void LoadPages(Stream pdfStream, string? pdfPassword = null)
+    private static async void LoadPages(MemoryStream pdfStream, string? pdfPassword = null)
     {
         try
         {
