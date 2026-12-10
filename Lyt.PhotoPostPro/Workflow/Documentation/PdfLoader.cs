@@ -73,7 +73,6 @@ public static class PdfLoader
             }
 
             byte[] pdfBytes = File.ReadAllBytes(filePath);
-
             Task.Run(() =>
             {
                 MemoryStream memoryStream = new(pdfBytes);

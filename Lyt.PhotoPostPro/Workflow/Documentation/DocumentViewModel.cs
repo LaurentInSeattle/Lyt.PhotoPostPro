@@ -163,11 +163,7 @@ public sealed partial class DocumentViewModel :
         }
     }
 
-    public void Receive(PdfPageInViewMessage message)
-    {
-        Debug.WriteLine(" Page in view: " + message.PageNumber.ToString());
-        this.currentPageIndex = message.PageNumber - 1;
-    }
+    public void Receive(PdfPageInViewMessage message) => this.currentPageIndex = message.PageNumber - 1;
 
     partial void OnSelectedThumbnailIndexChanged(int value)
     {
