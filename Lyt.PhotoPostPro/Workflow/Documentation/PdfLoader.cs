@@ -28,11 +28,11 @@ public static class PdfLoader
             };
 
             List<Bitmap> list = [];
-            var skiaBitmaps = pdfStream.AllImages( leaveOpen: false, password: pdfPassword, renderOptions);
-            foreach (var skiaBitmap in skiaBitmaps)
+            var pdfFrames = pdfStream.AllImages(leaveOpen: false, password: pdfPassword, renderOptions);
+            foreach (var pdfFrame in pdfFrames)
             {
                 // Create an Avalonia bitmap usable as a source for an image control and scale it down
-                var bitmapPage = ToAvaloniaBitmap(skiaBitmap);
+                var bitmapPage = ToAvaloniaBitmap(pdfFrame);
                 list.Add(bitmapPage);
             }
 
@@ -58,7 +58,7 @@ public static class PdfLoader
         return bitmap is not null;
     }
 
-    public static void BeginLoadDocument(string filePath , string? pdfPassword = null)
+    public static void BeginLoadDocument(string filePath, string? pdfPassword = null)
     {
         try
         {
@@ -79,7 +79,7 @@ public static class PdfLoader
                 LoadPages(memoryStream, pdfPassword);
             });
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             Debug.WriteLine(ex);
         }
@@ -152,7 +152,7 @@ public static class PdfLoader
         {
             PDFtoImage.RenderOptions renderOptions = new();
             int pageNumber = 0;
-            var skiaBitmaps = pdfStream.AllImagesAsync( leaveOpen: false, password: pdfPassword, renderOptions);
+            var skiaBitmaps = pdfStream.AllImagesAsync(leaveOpen: false, password: pdfPassword, renderOptions);
             await foreach (var skiaBitmap in skiaBitmaps)
             {
                 // Create an Avalonia bitmap usable as a source for an image control and scale it down
@@ -169,6 +169,25 @@ public static class PdfLoader
         {
             Debug.WriteLine(ex);
             new PdfLoadedStatusMessage(Complete: false, Exception: ex).Publish();
+        }
+    }
+
+    public static Bitmap ToAvaloniaBitmap(PdfFrame pdfFrame)
+    {
+        // Create an Avalonia WriteableBitmap matching the exact dimensions
+        var pixelSize = new PixelSize(pdfFrame.Width, pdfFrame.Height);
+
+        // Match Avalonia's native screen DPI (typically 96)
+        var dpi = new Vector(96, 96);
+
+        unsafe
+        {
+            fixed (byte* p = pdfFrame.Data)
+            {
+                IntPtr ptr = (IntPtr)p;
+                return new Bitmap(
+                    PixelFormat.Bgra8888, AlphaFormat.Opaque, data: ptr, pixelSize, dpi, stride: pdfFrame.Stride);
+            } // Automatically unpinned here
         }
     }
 

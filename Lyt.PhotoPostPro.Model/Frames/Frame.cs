@@ -5,7 +5,7 @@ namespace Lyt.PhotoPostPro.Model.Frames;
 /// and performing basic operations.
 ///                     ==>     IMPORTANT !   Always RGBA 32   <==
 /// </summary>
-public sealed partial class Frame : IDisposable
+public sealed class Frame : IDisposable
 {
     private const int BitsPerPixel = 32;
 
