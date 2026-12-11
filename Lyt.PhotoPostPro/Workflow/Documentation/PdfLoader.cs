@@ -118,12 +118,12 @@ public static class PdfLoader
         {
             // Single image load is synchronous 
             PDFtoImage.RenderOptions renderOptions = new();
-            var skiaBitmap = pdfStream.SingleImage(page: 0, leaveOpen: false, password: pdfPassword, renderOptions);
+            var pdfFrame = pdfStream.SingleImage(page: 0, leaveOpen: false, password: pdfPassword, renderOptions);
 
             // Create an Avalonia bitmap usable as a source for an image control and scale it down
-            var bitmapPage = ToAvaloniaBitmap(skiaBitmap);
+            var bitmapPage = ToAvaloniaBitmap(pdfFrame);
             var bitmapThumbnail = CreateThumbnail(bitmapPage, targetWidth: 1200, targetHeight: 1200);
-            Debug.WriteLine(" Loaded document first page ");
+            // Debug.WriteLine(" Loaded document first page ");
             return bitmapThumbnail;
         }
         catch (Exception ex)
@@ -152,11 +152,11 @@ public static class PdfLoader
         {
             PDFtoImage.RenderOptions renderOptions = new();
             int pageNumber = 0;
-            var skiaBitmaps = pdfStream.AllImagesAsync(leaveOpen: false, password: pdfPassword, renderOptions);
-            await foreach (var skiaBitmap in skiaBitmaps)
+            var pdfFrames = pdfStream.AllImagesAsync(leaveOpen: false, password: pdfPassword, renderOptions);
+            await foreach (var pdfFrame in pdfFrames)
             {
                 // Create an Avalonia bitmap usable as a source for an image control and scale it down
-                var bitmapPage = ToAvaloniaBitmap(skiaBitmap);
+                var bitmapPage = ToAvaloniaBitmap(pdfFrame);
                 var bitmapThumbnail = CreateThumbnail(bitmapPage);
                 ++pageNumber;
                 var page = new PdfPage(pageNumber, bitmapPage, bitmapThumbnail);
@@ -188,25 +188,6 @@ public static class PdfLoader
                     PixelFormat.Bgra8888, AlphaFormat.Opaque, data: ptr, pixelSize, dpi, stride: pdfFrame.Stride);
             } // Automatically unpinned here
         }
-    }
-
-    public static Bitmap ToAvaloniaBitmap(SKBitmap skBitmap)
-    {
-        // Create an Avalonia WriteableBitmap matching the exact dimensions
-        var pixelSize = new PixelSize(skBitmap.Width, skBitmap.Height);
-
-        // Match Avalonia's native screen DPI (typically 96)
-        var dpi = new Vector(96, 96);
-
-        // Ensure the color type and alpha aligns with Avalonia expectations
-        PixelFormat pixelFormat =
-            skBitmap.ColorType == SKColorType.Bgra8888 ? PixelFormat.Bgra8888 : PixelFormat.Rgba8888;
-        AlphaFormat alphaFormat =
-            skBitmap.AlphaType == SKAlphaType.Premul ? AlphaFormat.Premul : AlphaFormat.Opaque;
-
-        return new Bitmap(
-            pixelFormat, alphaFormat, data: skBitmap.GetPixels(),
-            pixelSize, dpi, stride: skBitmap.RowBytes);
     }
 
     public static Bitmap CreateThumbnail(Bitmap originalBitmap, int targetWidth = 400, int targetHeight = 420)

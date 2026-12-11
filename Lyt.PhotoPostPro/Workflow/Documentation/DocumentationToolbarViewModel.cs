@@ -84,6 +84,8 @@ public sealed partial class DocumentationToolbarViewModel :
         // Hackish / Danger !  60 can be not long enough sometimes 
         => Schedule.OnUiThread(90, () =>
             {
-                this.View.IsVisible = message.Complete;
+                bool isComplete = message.Complete;
+                this.View.IsVisible = isComplete;
+                this.View.Opacity = isComplete ? 1.0 : 0.0; 
             }, DispatcherPriority.Background);
 }
