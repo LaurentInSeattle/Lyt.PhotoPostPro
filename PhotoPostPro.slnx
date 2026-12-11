@@ -62,6 +62,7 @@
     </Project>
   </Folder>
   <Folder Name="/Pdf/">
+    <File Path="../Lyt.Pdf/README.md" />
     <Project Path="../Lyt.Pdf/Lyt.PdfToImage/Lyt.PdfToImage.csproj">
       <Platform Project="x64" />
     </Project>

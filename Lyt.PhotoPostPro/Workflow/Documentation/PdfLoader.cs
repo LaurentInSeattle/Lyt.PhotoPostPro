@@ -174,12 +174,11 @@ public static class PdfLoader
 
     public static Bitmap ToAvaloniaBitmap(PdfFrame pdfFrame)
     {
-        // Create an Avalonia WriteableBitmap matching the exact dimensions
+        // Create an Avalonia Bitmap matching the exact dimensions of the provided Pdf Frame
         var pixelSize = new PixelSize(pdfFrame.Width, pdfFrame.Height);
 
         // Match Avalonia's native screen DPI (typically 96)
         var dpi = new Vector(96, 96);
-
         unsafe
         {
             fixed (byte* p = pdfFrame.Data)
