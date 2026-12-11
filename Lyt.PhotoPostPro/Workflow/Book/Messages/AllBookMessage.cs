@@ -11,3 +11,5 @@ public sealed record class BookSafeAreaMessage(bool ShowSafeArea);
 public sealed record class BookTextSlotSelectedMessage(SlotViewModel? TextSlotViewModel);
 
 public sealed record class BookApplyStyleMessage(SlotViewModel TextSlotViewModel, SlotTextStyle TextStyle);
+
+public sealed record class BookBrowsingMessage(bool IsBrowsingPdf = true);

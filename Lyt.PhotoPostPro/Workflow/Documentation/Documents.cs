@@ -31,6 +31,14 @@ public sealed class Documents
             Summary = "How to make the most of your Photo Rebel software.",
             ResourcePath = "UserGuide.pdf",
         },
+#if DEBUG
+        //new Document()
+        //{
+        //    Title = "Test Document",
+        //    Summary = "Should only be visible in DEBUG builds.",
+        //    ResourcePath = "Test.pdf",
+        //},
+#endif // DEBUG
     ];
 #pragma warning restore CA2211 
 }

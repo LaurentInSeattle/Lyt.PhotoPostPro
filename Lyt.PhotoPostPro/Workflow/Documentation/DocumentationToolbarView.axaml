@@ -15,7 +15,7 @@
 	<StackPanel
 		Orientation="Horizontal"
 		HorizontalAlignment="Right"
-		Margin="0 0 160 0"
+		Margin="0 0 120 0"
 		>
 		<glyphs:GlyphButton
 			Style="{StaticResource AppToolbarIconButton}"
@@ -66,6 +66,13 @@
 			Text="{DynamicResource Workflow.Documentation.Last}"
 			Width="72" Margin="4" BackgroundMargin="8"
 			Command="{Binding OnLast}"
+			/>
+		<glyphs:GlyphButton
+			Style="{StaticResource AppToolbarIconButton}"
+			GlyphSource="full_screen_maximize"
+			GlyphStrokeThickness="0.1"
+			Text="{DynamicResource Process.Toolbar.FullScreen}"  
+			Command="{Binding OnFullscreen}"
 			/>
 	</StackPanel>
 </UserControl>

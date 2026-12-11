@@ -60,6 +60,7 @@
 
   <ItemGroup>
     <None Remove="Languages\Lang_hy-AM.lang" />
+    <None Remove="Resources\Documentation\Test.pdf" />
   </ItemGroup>
 
   <ItemGroup>

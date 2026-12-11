@@ -12,12 +12,12 @@
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
 	>	
 	<StackPanel
+		IsVisible="{Binding !IsBrowsingPdf}"
 		Orientation="Horizontal"
 		Margin="0 0 0 0"
 		HorizontalAlignment="Right"
 		Background="Transparent"
 		>
-
 		<glyphs:GlyphButton
 			Style="{StaticResource AppToolbarIconButton}"
 			GlyphSource="full_screen_maximize"

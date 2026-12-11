@@ -123,6 +123,8 @@ public partial class BookEditViewModel :
         this.Subscribe<BookEditTextSlotMessage>();
         this.Subscribe<BookPdfGeneratedMessage>();
         this.Subscribe<BookImagesImportedMessage>();
+
+        new BookBrowsingMessage(IsBrowsingPdf: false).Publish(); 
     }
 
     public override void Deactivate()
@@ -677,6 +679,7 @@ public partial class BookEditViewModel :
             return;
         }
 
+        new BookBrowsingMessage(IsBrowsingPdf: true).Publish(); 
         this.IsEditing = false;
         bool singlePageView = book.Format == BookFormat.Landscape;
         this.DocumentViewModel.Open(documentPath, singlePageView);
@@ -713,6 +716,7 @@ public partial class BookEditViewModel :
     {
         if (message.Navigate == DocPageNavigateMessage.NavigateTo.Close)
         {
+            new BookBrowsingMessage(IsBrowsingPdf: false).Publish();
             this.DocumentViewModel.Close();
             this.IsEditing = true;
         }
