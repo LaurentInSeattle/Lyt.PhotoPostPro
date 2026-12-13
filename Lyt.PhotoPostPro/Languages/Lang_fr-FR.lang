@@ -241,7 +241,7 @@
 
     <system:String x:Key="Tools.Editor.Page">Taille de la page</system:String>
 
-    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Lettre des États-Unis</system:String>
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Lettre US</system:String>
 
     <system:String x:Key="Tools.Editor.BookPage.EuroA4">Euro A4</system:String>
 
@@ -261,25 +261,25 @@
 
     <system:String x:Key="Tools.Editor.Binding.None">Aucune</system:String>
 
-    <system:String x:Key="Tools.Editor.Binding.Left">Gauche</system:String>
+    <system:String x:Key="Tools.Editor.Binding.Left">A Gauche</system:String>
 
-    <system:String x:Key="Tools.Editor.Binding.Top">Haut</system:String>
+    <system:String x:Key="Tools.Editor.Binding.Top">En Haut</system:String>
 
     <system:String x:Key="Workflow.Book.Images">Images</system:String>
 
-    <system:String x:Key="Workflow.Book.AllImages">Tous</system:String>
+    <system:String x:Key="Workflow.Book.AllImages">Toutes</system:String>
 
-    <system:String x:Key="Workflow.Book.SpareImages">Pièces de rechange</system:String>
+    <system:String x:Key="Workflow.Book.SpareImages">Inutilisées</system:String>
 
     <system:String x:Key="Workflow.Book.RemoveFromList">Supprimer de la liste</system:String>
 
-    <system:String x:Key="Workflow.Book.ImportAnyImages">Importer toutes les images</system:String>
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Importer des images</system:String>
 
     <system:String x:Key="Workflow.Book.TextStyles">Styles de texte</system:String>
 
-    <system:String x:Key="Workflow.Book.SinglePage">Page unique</system:String>
+    <system:String x:Key="Workflow.Book.SinglePage">Une Seule Page</system:String>
 
-    <system:String x:Key="Workflow.Book.Opposites">Opposites</system:String>
+    <system:String x:Key="Workflow.Book.Opposites">Pages Opposées</system:String>
 
     <system:String x:Key="Workflow.Book.Layout">Mise en page</system:String>
 
@@ -293,17 +293,17 @@
 
     <system:String x:Key="Workflow.Book.DisplayOptions">Options d'affichage</system:String>
 
-    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Ajouter une nouvelle page AVANT d'être en cours</system:String>
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Ajouter une nouvelle page AVANT celle en cours</system:String>
 
     <system:String x:Key="Workflow.Book.DeleteCurrent">Supprimer la page actuelle</system:String>
 
-    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Ajouter une nouvelle page APRÈS le courant</system:String>
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Ajouter une nouvelle page APRÈS celle en cours</system:String>
 
-    <system:String x:Key="Workflow.Book.AddOneImage">Ajouter une fente d'image</system:String>
+    <system:String x:Key="Workflow.Book.AddOneImage">Ajouter une zone d'image</system:String>
 
-    <system:String x:Key="Workflow.Book.AddTwoImages">Ajouter deux fentes d'image</system:String>
+    <system:String x:Key="Workflow.Book.AddTwoImages">Ajouter deux zones d'image</system:String>
 
-    <system:String x:Key="Workflow.Book.AddText">Ajouter une fente TEXTE.</system:String>
+    <system:String x:Key="Workflow.Book.AddText">Ajouter une zone TEXTE.</system:String>
 
     <system:String x:Key="Workflow.Book.EditText">Modifier le texte</system:String>
 
@@ -311,19 +311,19 @@
 
     <system:String x:Key="Workflow.Book.Edit">Édition</system:String>
 
-    <system:String x:Key="Workflow.Book.Generate">Créer un livre de photos PDF</system:String>
+    <system:String x:Key="Workflow.Book.Generate">Créer un album de photos PDF</system:String>
 
-    <system:String x:Key="Workflow.Book.Display">Affichage - 220 dpi</system:String>
+    <system:String x:Key="Workflow.Book.Display">Affichage: 220 dpi</system:String>
 
-    <system:String x:Key="Workflow.Book.Print">Imprimer - 300 dpi</system:String>
+    <system:String x:Key="Workflow.Book.Print">Impression: 300 dpi</system:String>
 
-    <system:String x:Key="Workflow.Book.Navigate">Naviguez dans le dossier PDF</system:String>
+    <system:String x:Key="Workflow.Book.Navigate">Naviguez vers le dossier contenant l'album photo PDF</system:String>
 
     <system:String x:Key="Workflow.Book.DocumentGeneration">Créer un livre photo</system:String>
 
-    <system:String x:Key="Workflow.Book.Bold">Poêle</system:String>
+    <system:String x:Key="Workflow.Book.Bold">Gras</system:String>
 
-    <system:String x:Key="Workflow.Book.Regular">Régulière</system:String>
+    <system:String x:Key="Workflow.Book.Regular">Normal</system:String>
 
     <system:String x:Key="Workflow.Book.Italic">Italique</system:String>
 

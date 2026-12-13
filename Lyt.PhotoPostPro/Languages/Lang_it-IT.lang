@@ -261,15 +261,15 @@
 
     <system:String x:Key="Tools.Editor.Binding.None">Nessuno</system:String>
 
-    <system:String x:Key="Tools.Editor.Binding.Left">Sinistra</system:String>
+    <system:String x:Key="Tools.Editor.Binding.Left">A Sinistra</system:String>
 
-    <system:String x:Key="Tools.Editor.Binding.Top">Top</system:String>
+    <system:String x:Key="Tools.Editor.Binding.Top">In Cima</system:String>
 
     <system:String x:Key="Workflow.Book.Images">Immagini</system:String>
 
     <system:String x:Key="Workflow.Book.AllImages">Tutti</system:String>
 
-    <system:String x:Key="Workflow.Book.SpareImages">Spare</system:String>
+    <system:String x:Key="Workflow.Book.SpareImages">Di riserva</system:String>
 
     <system:String x:Key="Workflow.Book.RemoveFromList">Rimuovi dalla lista</system:String>
 
@@ -281,47 +281,47 @@
 
     <system:String x:Key="Workflow.Book.Opposites">Di fronte</system:String>
 
-    <system:String x:Key="Workflow.Book.Layout">Telaio</system:String>
+    <system:String x:Key="Workflow.Book.Layout">Impaginazione</system:String>
 
     <system:String x:Key="Workflow.Book.SnapGrid">Griglia a scatto</system:String>
 
     <system:String x:Key="Workflow.Book.Hide">Nascondi</system:String>
 
-    <system:String x:Key="Workflow.Book.Binding">Binding</system:String>
+    <system:String x:Key="Workflow.Book.Binding">Rilegatura</system:String>
 
     <system:String x:Key="Workflow.Book.SafeArea">Area sicura</system:String>
 
     <system:String x:Key="Workflow.Book.DisplayOptions">Opzioni di visualizzazione</system:String>
 
-    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Aggiungi una nuova pagina</system:String>
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Aggiungi una nuova pagina PRIMA di quella corrente</system:String>
 
     <system:String x:Key="Workflow.Book.DeleteCurrent">Cancella la pagina corrente</system:String>
 
-    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Aggiungi una nuova pagina corrente AFTER</system:String>
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Aggiungi una nuova pagina DOPO quella corrente</system:String>
 
-    <system:String x:Key="Workflow.Book.AddOneImage">Aggiungi uno slot immagine</system:String>
+    <system:String x:Key="Workflow.Book.AddOneImage">Aggiungi UN blocco immagine</system:String>
 
-    <system:String x:Key="Workflow.Book.AddTwoImages">Aggiungere slot immagine TWO</system:String>
+    <system:String x:Key="Workflow.Book.AddTwoImages">Aggiungi DUE blocchi immagine</system:String>
 
-    <system:String x:Key="Workflow.Book.AddText">Aggiungi una slot TEXT.</system:String>
+    <system:String x:Key="Workflow.Book.AddText">Aggiungi un blocco TEXT.</system:String>
 
     <system:String x:Key="Workflow.Book.EditText">Modifica del testo</system:String>
 
-    <system:String x:Key="Workflow.Book.DeleteSlot">Elimina l'immagine o il testo selezionati</system:String>
+    <system:String x:Key="Workflow.Book.DeleteSlot">Elimina l'immagine o il testo selezionato</system:String>
 
     <system:String x:Key="Workflow.Book.Edit">Modifica</system:String>
 
     <system:String x:Key="Workflow.Book.Generate">Crea un libro fotografico PDF</system:String>
 
-    <system:String x:Key="Workflow.Book.Display">Display - 220 dpi</system:String>
+    <system:String x:Key="Workflow.Book.Display">Schermo: 220 dpi</system:String>
 
-    <system:String x:Key="Workflow.Book.Print">Stampa - 300 dpi</system:String>
+    <system:String x:Key="Workflow.Book.Print">Stampa: 300 dpi</system:String>
 
-    <system:String x:Key="Workflow.Book.Navigate">Passare alla cartella PDF</system:String>
+    <system:String x:Key="Workflow.Book.Navigate">Passare alla cartella dei libri fotografichi PDF</system:String>
 
     <system:String x:Key="Workflow.Book.DocumentGeneration">Crea un libro fotografico</system:String>
 
-    <system:String x:Key="Workflow.Book.Bold">Bullone</system:String>
+    <system:String x:Key="Workflow.Book.Bold">Grassetto</system:String>
 
     <system:String x:Key="Workflow.Book.Regular">Regolare</system:String>
 
