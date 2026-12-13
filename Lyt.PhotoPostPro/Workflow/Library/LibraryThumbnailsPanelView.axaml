@@ -13,91 +13,140 @@
 	xmlns:stars="using:Lyt.Avalonia.Controls.StarRating"
 	xmlns:toggle="clr-namespace:Lyt.Avalonia.Controls.Toggle;assembly=Lyt.Avalonia.Controls"
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
+	
+	xmlns:controls="clr-namespace:Lyt.PhotoPostPro.Controls"
 	>
 	<Grid
 		Background="Transparent"
 		>
 		<Grid.RowDefinitions>
-			<RowDefinition Height="72" />
+			<RowDefinition Height="Auto" />
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
-		<StackPanel
-			Orientation="Horizontal"
-			Margin="0 0 0 0"
-			HorizontalAlignment="Left"
-			Height="72"
+
+		<!-- Tool bar -->
+		<Grid
+			Grid.Row="0"
+			Background="#80000020"
 			>
-			<Rectangle
-				Fill="#70000020"
-				HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-				/>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="72" /> <!-- controls -->
+				<RowDefinition Height="16" /> <!-- Extended Text Blocks -->
+				<RowDefinition Height="4" /> <!-- Spacer -->
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<!-- Spacer -->
+				<ColumnDefinition Width="12" />
+				<!-- Sort -->
+				<ColumnDefinition Width="180" />
+				<!-- Spacer -->
+				<ColumnDefinition Width="24" />
+				<!-- Filter -->
+				<ColumnDefinition Width="360" />
+				<!-- Spacer -->
+				<ColumnDefinition Width="24" />
+				<!--  Search -->
+				<ColumnDefinition Width="340" />
+				<!-- Spacer -->
+				<ColumnDefinition Width="24" />
+				<!--  -->
+				<ColumnDefinition Width="*" />
+			</Grid.ColumnDefinitions>
 			<toggle:ToggleSwitch
 				x:Name="SortOrderSwitch"
-				Margin="4 0 8 0"
+				Margin="8 0 0 0"
+				Grid.Column="1"
 				Style="{StaticResource StandardToggleSwitch}"
+				Orientation="Vertical"
 				TrueText="{DynamicResource Workflow.Camera.Thumbs.OldestFirst}"
 				FalseText="{DynamicResource Workflow.Camera.Thumbs.RecentOnTop}"
-				Height="30" Width="340"
-				HorizontalAlignment="Center" VerticalAlignment="Center"
+				Height="72" Width="170"
+				HorizontalAlignment="Left" VerticalAlignment="Center"
 				Value="{Binding SortOrder}"
 				/>
-			<toggle:ToggleSwitch
-				x:Name="ShowAllSwitch"
-				IsVisible="{Binding ShowRatingFilter}"
-				Margin="4 0 8 0"
-				Style="{StaticResource StandardToggleSwitch}"
-				TrueText="{DynamicResource Workflow.Library.Thumbs.ShowAll}"
-				FalseText="{DynamicResource Workflow.Library.Thumbs.ShowStarred}"
-				Height="30" Width="340"
-				HorizontalAlignment="Center" VerticalAlignment="Center"
-				Value="{Binding ShowAll}"
+			<controls:ExtendedTextBlock
+				Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="1"
+				Text="Sort"
+				Typography="{StaticResource Medium}"
 				/>
-			<stars:RatingControl
-				IsVisible="{Binding ShowRatingControl}"
-				Margin="4 0 8 0"
-				HorizontalAlignment="Center" VerticalAlignment="Center"
-				RatingValue="{Binding Rating}"
-				IsReadOnly="False"
-				/>
-			<TextBox
-				Margin="12 0 0 0"
-				Height="34" Width="180"
-				VerticalContentAlignment="Center" TextAlignment="Left"
-				VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
-				Text="{Binding KeywordsText, Mode=TwoWay}"
-				IsVisible="{Binding ShowSearchWidgets}"
+			<StackPanel
+				Orientation="Horizontal"
+				Grid.Column="3"
 				>
-				<TextBox.KeyBindings>
-					<KeyBinding Gesture="Enter"  Command="{Binding OnFilter}" />
-				</TextBox.KeyBindings>					
-			</TextBox>
-			<glyphs:GlyphButton
-				Style="{StaticResource SmallPanelIconButton}"
-				IsVisible="{Binding ShowSearchWidgets}"
-				GlyphSource="search"
-				GlyphStrokeThickness="0"
-				Command="{Binding OnFilter}"
-				Width="32" Height="32"
-				VerticalAlignment="Center" HorizontalAlignment="Center"
+				<toggle:ToggleSwitch
+					x:Name="ShowAllSwitch"
+					Orientation="Vertical"
+					Margin="8 0 0 0"
+					IsEnabled="{Binding ShowRatingFilter}"
+					Style="{StaticResource StandardToggleSwitch}"
+					TrueText="{DynamicResource Workflow.Library.Thumbs.ShowAll}"
+					FalseText="{DynamicResource Workflow.Library.Thumbs.ShowStarred}"
+					Height="72" Width="160"
+					HorizontalAlignment="Center" VerticalAlignment="Center"
+					Value="{Binding ShowAll}"
+					/>
+				<stars:RatingControl
+					IsVisible="{Binding ShowRatingControl}"
+					Margin="8 0 0 0"
+					HorizontalAlignment="Center" VerticalAlignment="Center"
+					RatingValue="{Binding Rating}"
+					IsReadOnly="False"
+					/>
+			</StackPanel>
+			<controls:ExtendedTextBlock
+				Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="1"
+				Text="Filter"
+				Typography="{StaticResource Medium}"
 				/>
-			<glyphs:GlyphButton
-				Style="{StaticResource SmallPanelIconButton}"
-				IsVisible="{Binding ShowSearchWidgets}"
-				GlyphSource="dismiss"
-				GlyphStrokeThickness="0"
-				Command="{Binding OnClear}"
-				Width="32" Height="32"
-				VerticalAlignment="Center" HorizontalAlignment="Center"
+			<StackPanel
+				Orientation="Horizontal"
+				Grid.Column="5"
+				>
+				<TextBox
+					Margin="12 0 0 0"
+					Height="34" Width="180"
+					VerticalContentAlignment="Center" TextAlignment="Left"
+					VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+					Text="{Binding KeywordsText, Mode=TwoWay}"
+					IsVisible="{Binding ShowSearchWidgets}"
+					>
+					<TextBox.KeyBindings>
+						<KeyBinding Gesture="Enter"  Command="{Binding OnFilter}" />
+					</TextBox.KeyBindings>					
+				</TextBox>
+				<glyphs:GlyphButton
+					Style="{StaticResource SmallPanelIconButton}"
+					IsVisible="{Binding ShowSearchWidgets}"
+					GlyphSource="search"
+					GlyphStrokeThickness="0"
+					Command="{Binding OnFilter}"
+					Width="32" Height="32"
+					VerticalAlignment="Center" HorizontalAlignment="Center"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource SmallPanelIconButton}"
+					IsVisible="{Binding ShowSearchWidgets}"
+					GlyphSource="dismiss"
+					GlyphStrokeThickness="0"
+					Command="{Binding OnClear}"
+					Width="32" Height="32"
+					VerticalAlignment="Center" HorizontalAlignment="Center"
+					/>
+				<glyphs:SvgIcon
+					IsVisible="{Binding IsFiltered}"
+					Source="image_search"
+					Foreground="{StaticResource FreshGreen_1_100}"
+					StrokeThickness="0.05"
+					Width="32" Height="32"
+					VerticalAlignment="Center" HorizontalAlignment="Center"
+					/>
+			</StackPanel>
+			<controls:ExtendedTextBlock
+				Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="1"
+				Text="Search"
+				Typography="{StaticResource Medium}"
 				/>
-			<glyphs:SvgIcon
-				IsVisible="{Binding IsFiltered}"
-				Source="image_search"
-				Foreground="{StaticResource FreshGreen_1_100}"
-				StrokeThickness="0.05"
-				Width="32" Height="32"
-				VerticalAlignment="Center" HorizontalAlignment="Center"
-				/>
-		</StackPanel>
+			</Grid>
 		<TextBlock
 			Grid.Row="1"
 			Margin="6 20 6 6"
