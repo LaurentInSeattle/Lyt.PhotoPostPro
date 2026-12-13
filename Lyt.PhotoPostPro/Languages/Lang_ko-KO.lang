@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">수출입</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">사진 책</system:String>
+
     <system:String x:Key="Space.Key.Luts">색상표 찾기</system:String>
 
+    <system:String x:Key="Space.Key.Logs">로그 파일</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">이름은 필수입니다.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">유일한 이름은 너무 짧습니다.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">설명이 필요합니다.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">워터마크</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">관련 기사</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">사진 책</system:String>
+
     <system:String x:Key="Tools.Select.Exports">수출입</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">지정된 차원에 크기를 나타냅니다</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">워터 마크 없음</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">No 서명</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">페이지 크기</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">미국 편지</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">유로 A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">페이지 방향</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">팟캐스트</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">포트레이트(Portrait)</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">페이지 색깔</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">한국어</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">백색</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">제품정보</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">이름 *</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">왼쪽</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">이름 *</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">이미지</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">모든 것</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">제품 정보</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">자주 묻는 질문</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">모든 이미지 가져 오기</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">텍스트 스타일</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">단일 페이지</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">관련 기사</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">제품정보</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">스냅 그리드</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">이름 *</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">제품정보</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">안전 구역</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">표시 옵션</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">새로운 페이지를 추가 BEFORE 현재</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">현재 페이지 삭제</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">새 페이지 추가 AFTER 현재</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">ONE 이미지 슬롯 추가</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">TWO 이미지 슬롯 추가</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">TEXT 슬롯 추가.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">본문 바로가기</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">선택된 이미지 또는 텍스트 삭제</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">관련 기사</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">PDF 파일 만들기</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">디스플레이 - 220dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">인쇄 - 300dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">PDF 폴더로 이동</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">사진 책 만들기</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">지원하다</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">(주)</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">인기 카테고리</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">항상 이 글꼴을 사용</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">항상 이 텍스트 색상을 사용</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">이름 *</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO 곡물</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">더 강한 - ISO 곡물</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">글로벌 노출</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">감마 보정, 곱셈 이득 또는 추가 밝기 이동의 세 가지 방법 중 하나 또는 모두를 결합하여 수정할 수 있습니다.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">내보내기 폴더로 이동</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">PhotoBook에 추가</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">오래된 편집 파일 삭제</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">모두 완료되었습니다. 라이브러리로 돌아가기</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">이 장치에 연결</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">금요일</system:String>
 
     <system:String x:Key="Library.Day.Saturday">토요일</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">사진 책</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Photobook에 'As Is' 추가</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">라이브러리에서 제거하시겠습니까?</system:String>
 

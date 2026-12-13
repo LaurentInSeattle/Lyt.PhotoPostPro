@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">Export</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">Fotókönyvek</system:String>
+
     <system:String x:Key="Space.Key.Luts">Színtáblák keresése</system:String>
 
+    <system:String x:Key="Space.Key.Logs">Naplófájlok</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">Egyedi név szükséges.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">Az egyedi név túl rövid.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">Leírás szükséges.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">Vízjelek</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">Könyvtárak</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">Fotókönyvek</system:String>
+
     <system:String x:Key="Tools.Select.Exports">Export</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">Átméretezés meghatározott méretre</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">Nincs vízjel</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">Nincs aláírás</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">Oldalméret</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Amerikai levél</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">Euro A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">Oldalirány</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">Tájkép</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">Portré</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">Oldalszín</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">Fekete</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">Fehér</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">Kötés</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">Nincs</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">Bal</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">Top</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">Képek</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">Valamennyi</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">Tartalék</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">Törlés a listáról</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Képek importálása</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">SzövegStyles</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">Egyetlen oldal</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">Ellentétek</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">Elrendezés</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">Snap rács</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">Elrejtés</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">Kötés</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">Biztonságos terület</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">Megjelenítési beállítások</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Új oldal hozzáadása az aktuális előtt</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Az aktuális oldal törlése</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Új oldal hozzáadása az aktuális után</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">Egy kép hozzáadása</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">Két képnyomat hozzáadása</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">Adjon hozzá egy Szöveg helyet.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">Szöveg szerkesztése</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">A kijelölt kép vagy szöveg törlése</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">Szerkesztés</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">PDF fotóalbum létrehozása</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">Kijelző - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">Print - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">@ info: whatsthis</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Fotókönyv létrehozása</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">Merész</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">Rendszeres</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">Olasz</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">Mindig használja ezt a betűtípust</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Mindig használja ezt a szövegszínt</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">Vissza</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO Grain</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">Erősebb - ISO Grain</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">Globális expozíció</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">Korrekciót végezhet bármelyik vagy mindhárom módszerrel kombinálva: Gamma-korrekció, Multiplikatív erősítés vagy Additív fényerő-eltolás.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">Lépjen a Mappa exportálása elemre</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">A Photosbook hozzáadása</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">Régi szerkesztési fájlok törlése</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">Minden kész, vissza a könyvtárba</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">Csatlakozás ehhez az eszközhöz</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">péntek</system:String>
 
     <system:String x:Key="Library.Day.Saturday">szombat</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">Nincs fényképkönyv</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Az 'As' hozzáadása a Photosbook-hoz</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">Eltávolítja a könyvtárból?</system:String>
 

@@ -95,7 +95,7 @@
 							<TextBlock 
 								Theme="{StaticResource H2}"
 								Foreground="{StaticResource PastelOrchid_0_080}"
-								Text="Images" 
+								Text="{DynamicResource Workflow.Book.Images}" 
 								/>
 						</LayoutTransformControl>
 
@@ -118,8 +118,8 @@
 							IsVisible="{Binding IsPaneOpen, ElementName=SplitViewLeft}"
 							Margin="0"
 							Style="{StaticResource StandardToggleSwitch}"
-							TrueText="All"
-							FalseText="Spare"
+							TrueText="{DynamicResource Workflow.Book.AllImages}"
+							FalseText="{DynamicResource Workflow.Book.SpareImages}"
 							Height="30" Width="200"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Value="{Binding ShowAllImages}"
@@ -156,7 +156,7 @@
 							IsVisible="{Binding IsPaneOpen, ElementName=SplitViewLeft}"
 							Style="{StaticResource PanelIconButton}"
 							Layout="IconTextRightSide"
-							Text="Remove From List"
+							Text="{DynamicResource Workflow.Book.RemoveFromList}"
 							GlyphSource="delete"
 							GlyphStrokeThickness="0.1"
 							Width="242" Height="48" 
@@ -170,7 +170,7 @@
 							IsDisabled="{Binding ImportSpinnerIsActive}"
 							Style="{StaticResource PanelIconButton}"
 							Layout="IconTextRightSide"
-							Text="Import Any Images"
+							Text="{DynamicResource Workflow.Book.ImportAnyImages}"
 							GlyphSource="add_circle"
 							GlyphStrokeThickness="0.1"
 							Width="242" Height="48" 
@@ -224,7 +224,7 @@
 								<TextBlock 
 									Theme="{StaticResource H2}"
 									Foreground="{StaticResource PastelOrchid_0_080}"
-									Text="Text Styles" 
+									Text="{DynamicResource Workflow.Book.TextStyles}"
 									/>
 							</LayoutTransformControl>
 
@@ -297,6 +297,7 @@
 							Grid.Row="1"
 							Background="#40000020"
 							Margin="0 4 0 0"
+							HorizontalAlignment="Center"
 							>
 							<Grid.RowDefinitions>
 								<RowDefinition Height="72" /> <!-- controls -->
@@ -309,25 +310,25 @@
 								<!-- Layout-->
 								<ColumnDefinition Width="120" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="20" />
 								<!-- Page Options -->
 								<ColumnDefinition Width="380" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="20" />
 								<!-- Pages Edit-->
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="20" />
 								<!-- Slots  -->
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="20" />
 								<!-- Slots  -->
 								<ColumnDefinition Width="140" />
 								<!-- Spacer -->
-								<ColumnDefinition Width="24" />
+								<ColumnDefinition Width="20" />
 								<!-- Preview-->
-								<ColumnDefinition Width="280" />
+								<ColumnDefinition Width="340" />
 							</Grid.ColumnDefinitions>
 							<toggle:ToggleSwitch
 								x:Name="ModeSwitch"
@@ -335,14 +336,14 @@
 								Style="{StaticResource StandardToggleSwitch}"
 								Orientation="Vertical"
 								Height="72" Width="120"
-								TrueText="Single Page"
-								FalseText="Opposites"
+								TrueText="{DynamicResource Workflow.Book.SinglePage}"
+								FalseText="{DynamicResource Workflow.Book.Opposites}"
 								HorizontalAlignment="Center" VerticalAlignment="Center"
 								Value="{Binding IsSingleImageMode}"
 								/>
 							<controls:ExtendedTextBlock
 								Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Layout"
+								Text="{DynamicResource Workflow.Book.Layout}"
 								Typography="{StaticResource Medium}"
 								/>
 							<StackPanel
@@ -353,8 +354,8 @@
 									x:Name="ShowGridLinesSwitch"
 									Margin="0"
 									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="Snap Grid"
-									FalseText="Hide"
+									TrueText="{DynamicResource Workflow.Book.SnapGrid}"
+									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
 									Height="72" Width="120"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -365,8 +366,8 @@
 									Margin="8 0 8 0"
 									IsDisabled="{Binding HasNoBinding}"
 									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="Binding"
-									FalseText="Hide"
+									TrueText="{DynamicResource Workflow.Book.Binding}"
+									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
 									Height="72" Width="120"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -376,8 +377,8 @@
 									x:Name="ShowSafeSwitch"
 									Margin="0"
 									Style="{StaticResource StandardToggleSwitch}"
-									TrueText="Safe Area"
-									FalseText="Hide"
+									TrueText="{DynamicResource Workflow.Book.SafeArea}"
+									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
 									Height="72" Width="120"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -386,7 +387,7 @@
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Display Options"
+								Text="{DynamicResource Workflow.Book.DisplayOptions}"
 								Typography="{StaticResource Medium}"
 								/>
 
@@ -403,7 +404,7 @@
 									Command="{Binding OnAddPageBefore}"
 									Width="60" Height="44" 
 									Margin="0"
-									ToolTip.Tip="Add Page BEFORE current"
+									ToolTip.Tip="{DynamicResource Workflow.Book.AddPageBeforeCurrent}"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
@@ -414,7 +415,7 @@
 									CommandParameter="Check"
 									Width="60" Height="44" 
 									Margin="8 0 8 0"
-									ToolTip.Tip="Delete current page"
+									ToolTip.Tip="{DynamicResource Workflow.Book.DeleteCurrent}"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
@@ -424,7 +425,7 @@
 									Command="{Binding OnAddPageAfter}"
 									Width="60" Height="44" 
 									Margin="0"
-									ToolTip.Tip="Add Page AFTER current"
+									ToolTip.Tip="{DynamicResource Workflow.Book.AddPageAfterCurrent}"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
@@ -446,7 +447,7 @@
 									Command="{Binding OnAddImageSlot}"
 									Width="60" Height="44" 
 									Margin="4 0 4 0"
-									ToolTip.Tip="Add IMAGE to current page"
+									ToolTip.Tip="{DynamicResource Workflow.Book.AddOneImage}"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
@@ -456,7 +457,7 @@
 									Command="{Binding OnAddDualImageSlot}"
 									Width="60" Height="44" 
 									Margin="4 0 4 0"
-									ToolTip.Tip="Add TWO IMAGES to current page"
+									ToolTip.Tip="{DynamicResource Workflow.Book.AddTwoImages}"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"									  
@@ -466,7 +467,7 @@
 									Command="{Binding OnAddTextSlot}"
 									Width="60" Height="44" 
 									Margin="4 0 4 0"
-									ToolTip.Tip="Add TEXT Slot to current page"
+									ToolTip.Tip="{DynamicResource Workflow.Book.AddText}"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
@@ -488,7 +489,7 @@
 									Command="{Binding OnEditSlot}"
 									Width="60" Height="44" 
 									Margin="4 0 4 0"
-									ToolTip.Tip="Edit Selected TEXT Slot"
+									ToolTip.Tip="{DynamicResource Workflow.Book.EditText}"
 									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
@@ -499,15 +500,14 @@
 									CommandParameter="Check"
 									Width="60" Height="44" 
 									Margin="4 0 4 0"
-									ToolTip.Tip="Delete selected slot"
+									ToolTip.Tip="{DynamicResource Workflow.Book.DeleteSlot}"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="9" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Edit"
+								Text="{DynamicResource Workflow.Book.Edit}"
 								Typography="{StaticResource Medium}"
 								/>
-
 
 							<StackPanel
 								Grid.Row="0" Grid.Column="11"
@@ -528,16 +528,16 @@
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnPreview}"
 									Width="60" Height="44" 
-									ToolTip.Tip="Generate and preview photo book PDF document"
+									ToolTip.Tip="{DynamicResource Workflow.Book.Generate}"
 									/>
 								<toggle:ToggleSwitch
 									x:Name="PdfQuality"
 									Style="{StaticResource StandardToggleSwitch}"
 									Orientation="Vertical"
-									TrueText="Display"
-									FalseText="Print"
-									Height="72" Width="120"
-									Margin=" 12 0 0 0"
+									TrueText="{DynamicResource Workflow.Book.Display}"
+									FalseText="{DynamicResource Workflow.Book.Print}"
+									Height="72" Width="180"
+									Margin=" 8 0 4 0"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding PdfQualityIsDisplay}"
 									/>
@@ -548,13 +548,12 @@
 									GlyphStrokeThickness="0.1"
 									Command="{Binding OnNavigateToPdf}"
 									Width="60" Height="44" 
-									Margin="0"
-									ToolTip.Tip="Navigate to PDF document folder"
+									ToolTip.Tip="{DynamicResource Workflow.Book.Navigate}"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
 								Grid.Column="11" Grid.ColumnSpan="1" Grid.Row="1"
-								Text="Document Generation"
+								Text="{DynamicResource Workflow.Book.DocumentGeneration}"
 								Typography="{StaticResource Medium}"
 								/>
 						</Grid>

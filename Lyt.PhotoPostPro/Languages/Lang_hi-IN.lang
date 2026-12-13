@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">निर्यात</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">फोटो किताबें</system:String>
+
     <system:String x:Key="Space.Key.Luts">रंगीन टेबल</system:String>
 
+    <system:String x:Key="Space.Key.Logs">लॉग इन करें</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">एक अद्वितीय नाम की आवश्यकता है।.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">अद्वितीय नाम बहुत छोटा है।.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">विवरण की आवश्यकता है।.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">वॉटरमार्क</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">पुस्तकालय</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">फोटो किताबें</system:String>
+
     <system:String x:Key="Tools.Select.Exports">निर्यात</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">निर्दिष्ट आयाम का आकार</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">कोई वॉटरमार्क नहीं</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">कोई हस्ताक्षर नहीं</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">पृष्ठ आकार</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">अमेरिकी पत्र</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">यूरो A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">पृष्ठ अभिविन्यास</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">लैंडस्केप</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">पोर्ट्रेट</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">पृष्ठ रंग</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">काला</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">सफेद</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">बाइंडिंग</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">कोई नहीं</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">बाएं</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">शीर्ष</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">चित्र</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">सब</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">स्पेयर</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">सूची से निकालें</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">किसी भी छवि को आयात करें</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">पाठ शैली</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">एकल पृष्ठ</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">विपक्ष</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">लेआउट</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">स्नैप ग्रिड</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">छुपाना</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">बाइंडिंग</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">सुरक्षित क्षेत्र</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">प्रदर्शन विकल्प</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">एक नया पेज जोड़ें</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">वर्तमान पृष्ठ को हटाएं</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">एक नया पेज जोड़ें</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">एक छवि स्लॉट जोड़ें</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">TWO छवि स्लॉट जोड़ें</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">एक TEXT स्लॉट जोड़ें।.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">पाठ संपादित करें</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">चयनित छवि या पाठ को हटाएं</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">संपादन</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">PDF Book</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">प्रदर्शन - 220 डीपीआई</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">प्रिंट - 300 डीपीआई</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">PDF फ़ोल्डर में नेविगेट करें</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">फोटो बुक बनाएं</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">बोल्ड</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">नियमित</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">इटालिक</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">हमेशा इस फ़ॉन्ट का उपयोग करें</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">हमेशा इस पाठ रंग का प्रयोग करें</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">वापस</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">आईएसओ अनाज</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">मजबूत - आईएसओ अनाज</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">वैश्विक एक्सपोजर</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">आप किसी एक या तीनों संयुक्त तरीकों से सही कर सकते हैं: गामा सुधार, गुणक लाभ या योगात्मक चमक शिफ्ट।</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">निर्यात फ़ोल्डर पर नेविगेट करें</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">फोटोबुक में जोड़ें</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">पुराने संपादन फ़ाइलों को हटा दें</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">सब कुछ हो गया, लाइब्रेरी में वापस</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">इस उपकरण से कनेक्ट करें</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">शुक्रवार</system:String>
 
     <system:String x:Key="Library.Day.Saturday">शनिवार</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">फोटो बुक</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">'As Is' to Photobook</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">लाइब्रेरी से हटाएँ?</system:String>
 

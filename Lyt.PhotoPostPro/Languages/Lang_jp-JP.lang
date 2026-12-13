@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">エクスポート</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">フォトブック</system:String>
+
     <system:String x:Key="Space.Key.Luts">カラーテーブルを見る</system:String>
 
+    <system:String x:Key="Space.Key.Logs">ログファイル</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">ユニークな名前が必要です.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">個性的な名前が短い.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">説明が必要です.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">ウォーターマーク</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">ライブラリ</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">フォトブック</system:String>
+
     <system:String x:Key="Tools.Select.Exports">エクスポート</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">指定された寸法にサイズを変更</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">ウォーターマークなし</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">署名なし</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">ページサイズ</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">米国の手紙</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">ユーロ A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">ページオリエンテーション</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">展示風景</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">ポートレート</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">ページカラー</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">ブラック</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">ホワイト</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">ログイン</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">なし</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">ふりがな</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">トップページ</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">イメージ</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">すべて</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">スペアリング</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">リストから削除</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">インポート 任意の画像</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">テキストスタイル</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">シングルページ</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">オポジット</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">レイアウト</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">スナップグリッド</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">ログイン</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">ログイン</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">安全な区域</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">表示オプション</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">新規ページを追加する BEFORE 現在の</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">現在のページを削除します</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">新しいページを追加する AFTER 現在の</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">ワンイメージスロットを追加</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">TWOイメージスロットを追加</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">TEXT スロットを追加します.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">テキストの編集</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">選択した画像やテキストの削除</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">編集する</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">PDFフォトブックを作成する</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">ディスプレイ - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">プリント - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">PDFフォルダに移動</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">フォトブックを作成する</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">ボールド</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">レギュラー</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">イタリック</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">常にこのフォントを使用する</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">常にこのテキスト色を使用する</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">バックナンバー</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISOの穀物</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">より強い - ISO の穀物</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">露光</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">ガンマ補正、乗算ゲイン、または加算輝度シフトの 3 つの方法のいずれかまたはすべてを組み合わせて補正できます。</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">エクスポートフォルダーに移動します</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">PhotoBookに追加</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">古い編集ファイルを削除します</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">すべて完了、ライブラリに戻る</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">このデバイスに接続する</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">金曜日</system:String>
 
     <system:String x:Key="Library.Day.Saturday">土曜日</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">ノーフォトブック</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">'As'をPhotobookに追加する</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">ライブラリから削除しますか?</system:String>
 

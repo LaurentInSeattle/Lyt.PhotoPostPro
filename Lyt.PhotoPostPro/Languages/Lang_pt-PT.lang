@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">Exportações</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">Livros de fotos</system:String>
+
     <system:String x:Key="Space.Key.Luts">Procurar Tabelas de Cores</system:String>
 
+    <system:String x:Key="Space.Key.Logs">Ficheiros de Registo</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">É necessário um nome único.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">O nome único é muito curto.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">É necessária uma descrição.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">Marcas de água</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">Bibliotecas</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">Livros de fotos</system:String>
+
     <system:String x:Key="Tools.Select.Exports">Exportações</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">Redimensionar para a dimensão especificada</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">Sem Marca de Água</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">Nenhuma Assinatura</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">Tamanho da Página</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Carta dos EUA</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">Euro A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">Orientação da Página</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">Paisagem</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">Retrato</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">Cor da Página</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">Preto</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">Branco</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">Encadernação</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">Nenhum</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">Esquerda</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">Topo</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">Imagens</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">Tudo</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">Sobressalente</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">Remover da Lista</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Importar quaisquer imagens</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">Estilos de Texto</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">Página Única</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">Opostos</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">Disposição</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">Grade de encaixe</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">Ocultar</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">Encadernação</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">Área de Segurança</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">Opções de exibição</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Adicionar uma nova página ANTES do atual</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Apagar a página actual</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Adicionar uma nova página APÓS a actual</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">Adicionar UM espaço de imagem</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">Adicionar DOIS slots de imagens</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">Adicione um espaço TEXT.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">Editar texto</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">Apagar a imagem ou texto seleccionado</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">Edição</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">Criar livro de fotos em PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">Visualização - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">Imprimir - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">Navegar para a pasta PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Criar livro de fotos</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">Negrito</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">Regular</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">Itálico</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">Usar sempre esta fonte</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Usar sempre esta cor de texto</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">Voltar</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">Grão ISO</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">Mais forte - Grão ISO</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">Exposição Global</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">Você pode corrigir com qualquer ou todos os três métodos combinados: correção Gamma, ganho multiplicativo ou Shift Brilho Aditivo.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">Navegar para exportar pasta</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">Adicionar ao Fotolivro</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">Apagar os Ficheiros de Edição Antigos</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">Tudo feito, de volta à biblioteca</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">Ligar a este dispositivo</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">Sexta-feira</system:String>
 
     <system:String x:Key="Library.Day.Saturday">Sábado</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">Nenhum Livro Fotográfico</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Adicionar 'As Is' ao Fotolivro</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">Remover da Biblioteca ?</system:String>
 

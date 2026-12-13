@@ -1,15 +1,11 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
-using Slots = Model.PhotoBook.Slots;
-
-using Typography = Model.PhotoBook.Typography;
-
 public static class TextStyleUtilities
 {
-    public static SolidColorBrush FromTextStyle(Typography.SlotTextStyle textStyle)
+    public static SolidColorBrush FromTextStyle(SlotTextStyle textStyle)
         => new(Color.FromRgb(textStyle.Red, textStyle.Green, textStyle.Blue));
 
-    public static TextAlignment FromTextStyleTextAlignment(Typography.SlotTextStyle textStyle)
+    public static TextAlignment FromTextStyleTextAlignment(SlotTextStyle textStyle)
         => textStyle.TextAlignment switch
         {
             BookTextAlignment.Center => TextAlignment.Center,
@@ -17,7 +13,7 @@ public static class TextStyleUtilities
             _ => TextAlignment.Left,
         };
 
-    public static (FontStyle, FontWeight) FromTextStyleFontStyle(Typography.SlotTextStyle textStyle)
+    public static (FontStyle, FontWeight) FromTextStyleFontStyle(SlotTextStyle textStyle)
     {
         var fontStyle = textStyle.FontStyle switch
         {
@@ -34,7 +30,7 @@ public static class TextStyleUtilities
         return (fontStyle, fontWeight);
     }
 
-    public static Stretch StretchFromImageSlot(Slots.ImageSlot slot)
+    public static Stretch StretchFromImageSlot(ImageSlot slot)
         => slot.ImageStretch switch
         {
             BookImageStretch.Stretch => Stretch.Fill,

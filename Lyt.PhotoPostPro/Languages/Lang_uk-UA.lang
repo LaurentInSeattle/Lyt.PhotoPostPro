@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">Експорт</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">Фото книги</system:String>
+
     <system:String x:Key="Space.Key.Luts">Подивитися кольорові таблиці</system:String>
 
+    <system:String x:Key="Space.Key.Logs">Увійти Файли</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">Обов'язкове ім'я.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">Унікальна назва дуже коротка.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">Опис необхідно.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">Водні знаки</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">Лібра</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">Фото книги</system:String>
+
     <system:String x:Key="Tools.Select.Exports">Експорт</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">Розмір вказаний розмір</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">Немає водяних знаків</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">Немає підпису</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">Розмір сторінки</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Лист США</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">Євро А4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">Орієнтація сторінки</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">Пейзаж</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">Портрети</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">Колір сторінки</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">Чорний</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">Білий</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">Біндінг</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">Ні</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">Увійти</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">Топ</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">Відео</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">Всі</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">Запаси</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">Видалити з списку</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Імпорт будь-яких зображень</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">Текстові стилі</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">Головна</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">Оппозити</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">Прованс</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">Snap Сітка</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">Приват</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">Біндінг</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">Безпечна зона</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">Параметри відображення</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Додати нову сторінку BEFORE</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Видалити поточну сторінку</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Додати нову сторінку</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">Додати ONE зображення слота</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">Додати зображення TWO</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">Додати слот TEXT.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">Редагувати текст</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">Видалити вибране зображення або текст</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">Редагування</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">Створення книги PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">Дисплей - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">Друк - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">Navigate до папки PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Створення фотокниги</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">Золотий</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">Головна</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">Логін</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">Завжди Використовуйте цей шрифт</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Завжди Використовуйте цей текст колір</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">Зареєструватися</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO Зерно</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">Сила - ISO Зерно</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">Глобальна експозиція</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">Ви можете коригувати будь-яким або всіма трьома методами разом: гамма-корекція, мультиплікативне посилення або адитивне зміщення яскравості.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">Перейдіть до папки експорту</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">Додати у PhotoBook</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">Видалити старі редагування файлів</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">Готово, назад до бібліотеки</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">Підключення до цього пристрою</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">П'ятниця</system:String>
 
     <system:String x:Key="Library.Day.Saturday">Субота</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">Немає фотокниги</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Додати 'As Є' в Photobook</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">Видалити з бібліотеки?</system:String>
 

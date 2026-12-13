@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">Износ</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">Снимки</system:String>
+
     <system:String x:Key="Space.Key.Luts">Преглед на цветови таблици</system:String>
 
+    <system:String x:Key="Space.Key.Logs">Файлове за запис</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">Изисква се уникално име.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">Уникалното име е твърде кратко.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">Необходимо е описание.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">Водни знаци</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">Библиотеки</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">Снимки</system:String>
+
     <system:String x:Key="Tools.Select.Exports">Износ</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">Преоразмеряване в определено измерение</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">Няма воден знак</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">Без подпис</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">Размер на страницата</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Писмо от САЩ</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">Евро A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">Ориентация на страницата</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">Пейзаж</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">Портрет</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">Цвят на страницата</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">Черно</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">Бял</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">Подвързване</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">Няма</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">Ляво</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">Горе</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">Снимки</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">Всички</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">Резервно</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">Премахване от списъка</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Импортиране на изображения</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">Текстови стилове</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">Единична страница</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">Против</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">Подреждане</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">Натиснете мрежата</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">Скриване</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">Подвързване</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">Безопасна зона</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">Настройки на дисплея</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Добавяне на нова страница преди текущата</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Изтриване на текущата страница</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Добавяне на нова страница след текущата</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">Добавяне на един слот за изображение</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">Добавяне на две слота за изображения</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">Добавяне на текстов слот.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">Редактиране на текст</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">Изтриване на избрано изображение или текст</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">Редактиране</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">Създаване на PDF снимка</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">Дисплей - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">Печат - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">Навигация в PDF папка</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Създаване на снимка</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">Смело</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">Редовен</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">Italic</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">Винаги използвайте този шрифт</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Винаги използвайте този текстов цвят</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">Назад</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO зърно</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">По-силно - ISO зърно</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">Глобална експозиция</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">Можете да коригирате с който и да е или с трите комбинирани метода: Гама корекция, Мултипликативно усилване или Адитивно изместване на яркостта.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">Отидете до папка за експортиране</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">Добавяне към PhotoBook</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">Изтриване на старите редактиращи файлове</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">Готово, обратно към библиотеката</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">Свързване към това устройство</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">петък</system:String>
 
     <system:String x:Key="Library.Day.Saturday">Събота</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">Няма снимка</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Добавяне "Както е" към Photobook</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">Премахване от библиотеката?</system:String>
 

@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">Εξαγωγές</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">Βιβλία φωτογραφιών</system:String>
+
     <system:String x:Key="Space.Key.Luts">Αναζήτηση χρωματικών πινάκων</system:String>
 
+    <system:String x:Key="Space.Key.Logs">Αρχεία καταγραφής</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">Απαιτείται ένα μοναδικό όνομα.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">Το μοναδικό όνομα είναι πολύ μικρό.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">Απαιτείται περιγραφή.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">Υδατογραφήματα</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">Βιβλιοθήκες</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">Βιβλία φωτογραφιών</system:String>
+
     <system:String x:Key="Tools.Select.Exports">Εξαγωγές</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">Αλλαγή μεγέθους σε καθορισμένη διάσταση</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">Χωρίς υδατογράφημα</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">Χωρίς υπογραφή</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">Μέγεθος σελίδας</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Επιστολή ΗΠΑ</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">Ευρώ A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">Προσανατολισμός σελίδας</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">Τοπίο</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">Πορτραίτο</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">Χρώμα σελίδας</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">Μαύρο</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">Λευκό</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">Σύνδεση</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">Καμία</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">Αριστερά</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">Πάνω</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">Εικόνες</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">Όλα</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">Ανταλλακτικό</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">Αφαίρεση από τη λίστα</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Εισαγωγή οποιασδήποτε εικόνας</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">Στυλ κειμένου</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">Μία σελίδα</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">Αντιθέτων</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">Διάταξη</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">Σύρμα καννάβου</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">Απόκρυψη</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">Σύνδεση</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">Ασφαλής περιοχή</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">Επιλογές εμφάνισης</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Προσθήκη νέας σελίδας ΠΡΙΝ την τρέχουσα</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Διαγραφή τρέχουσας σελίδας</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Προσθήκη νέας σελίδας μετά το τρέχον</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">Προσθήκη μιας υποδοχής εικόνας</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">Προσθήκη δύο υποδοχών εικόνας</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">Προσθέστε μια υποδοχή ΚΕΙΜΕΝΟ.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">Επεξεργασία κειμένου</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">Διαγραφή επιλεγμένης εικόνας ή κειμένου</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">Επεξεργασία</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">Δημιουργία PDF Photo Book</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">Εμφάνιση - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">Εκτύπωση - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">Πλοήγηση σε φάκελο PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Δημιουργία βιβλίου φωτογραφιών</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">Έντονα</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">Κανονική</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">Πλάγιο</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">Χρήση πάντα αυτής της γραμματοσειράς</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Πάντα χρήση αυτού του χρώματος κειμένου</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">Πίσω</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">Κριθάρι ISO</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">Ισχυρότερο - ISO Grain</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">Παγκόσμια Έκθεση</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">Μπορείτε να διορθώσετε με οποιαδήποτε ή και τις τρεις μεθόδους συνδυαστικά: διόρθωση γάμμα, πολλαπλασιαστικό κέρδος ή πρόσθετη μετατόπιση φωτεινότητας.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">Μεταβείτε στον φάκελο Εξαγωγή</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">Προσθήκη στο PhotoBook</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">Διαγραφή παλιών αρχείων επεξεργασίας</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">Όλα έγιναν, Επιστροφή στη Βιβλιοθήκη</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">Σύνδεση σε αυτή τη συσκευή</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">Παρασκευή</system:String>
 
     <system:String x:Key="Library.Day.Saturday">Σάββατο</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">Χωρίς φωτογραφικό βιβλίο</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Προσθήκη 'As Is' στο Photobook</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">Κατάργηση από τη Βιβλιοθήκη;</system:String>
 

@@ -28,6 +28,7 @@
 		<Grid
 			Grid.Row="0"
 			Background="#80000020"
+			HorizontalAlignment="Center"
 			>
 			<Grid.RowDefinitions>
 				<RowDefinition Height="72" /> <!-- controls -->
@@ -48,9 +49,7 @@
 				<!--  Search -->
 				<ColumnDefinition Width="340" />
 				<!-- Spacer -->
-				<ColumnDefinition Width="24" />
-				<!--  -->
-				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="12" />
 			</Grid.ColumnDefinitions>
 			<toggle:ToggleSwitch
 				x:Name="SortOrderSwitch"

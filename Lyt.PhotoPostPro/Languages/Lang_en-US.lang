@@ -190,7 +190,7 @@
 	<system:String x:Key="Tools.Editor.Watermark.None">No Watermark</system:String>
 	<system:String x:Key="Tools.Editor.Signature.None">No Signature</system:String>
 
-	<!-- Book -->
+	<!-- Tools Editor Book -->
 	<system:String x:Key="Tools.Editor.Page">Page Size</system:String>
 	<system:String x:Key="Tools.Editor.BookPage.UsLetter">US Letter</system:String>
 	<system:String x:Key="Tools.Editor.BookPage.EuroA4">Euro A4</system:String>
@@ -204,6 +204,42 @@
 	<system:String x:Key="Tools.Editor.Binding.None">None</system:String>
 	<system:String x:Key="Tools.Editor.Binding.Left">Left</system:String>
 	<system:String x:Key="Tools.Editor.Binding.Top">Top</system:String>
+
+	<!-- Book   -->
+
+	<system:String x:Key="Workflow.Book.Images">Images</system:String>
+	<system:String x:Key="Workflow.Book.AllImages">All</system:String>
+	<system:String x:Key="Workflow.Book.SpareImages">Spare</system:String>
+	<system:String x:Key="Workflow.Book.RemoveFromList">Remove From List</system:String>
+	<system:String x:Key="Workflow.Book.ImportAnyImages">Import Any Images</system:String>
+	<system:String x:Key="Workflow.Book.TextStyles">Text Styles</system:String>
+	<system:String x:Key="Workflow.Book.SinglePage">Single Page</system:String>
+	<system:String x:Key="Workflow.Book.Opposites">Opposites</system:String>
+	<system:String x:Key="Workflow.Book.Layout">Layout</system:String>
+	<system:String x:Key="Workflow.Book.SnapGrid">Snap Grid</system:String>
+	<system:String x:Key="Workflow.Book.Hide">Hide</system:String>
+	<system:String x:Key="Workflow.Book.Binding">Binding</system:String>
+	<system:String x:Key="Workflow.Book.SafeArea">Safe Area</system:String>
+	<system:String x:Key="Workflow.Book.DisplayOptions">Display Options</system:String>
+	<system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Add a new page BEFORE current</system:String>
+	<system:String x:Key="Workflow.Book.DeleteCurrent">Delete current page</system:String>
+	<system:String x:Key="Workflow.Book.AddPageAfterCurrent">Add a new page AFTER current</system:String>
+	<system:String x:Key="Workflow.Book.AddOneImage">Add ONE image slot</system:String>
+	<system:String x:Key="Workflow.Book.AddTwoImages">Add TWO image slots</system:String>
+	<system:String x:Key="Workflow.Book.AddText">Add a TEXT slot.</system:String>
+	<system:String x:Key="Workflow.Book.EditText">Edit text</system:String>
+	<system:String x:Key="Workflow.Book.DeleteSlot">Delete selected image or text</system:String>
+	<system:String x:Key="Workflow.Book.Edit">Editing</system:String>
+	<system:String x:Key="Workflow.Book.Generate">Create PDF Photo Book</system:String>
+	<system:String x:Key="Workflow.Book.Display">Display - 220 dpi</system:String>
+	<system:String x:Key="Workflow.Book.Print">Print - 300 dpi</system:String>
+	<system:String x:Key="Workflow.Book.Navigate">Navigate to PDF folder</system:String>
+	<system:String x:Key="Workflow.Book.DocumentGeneration">Create Photo Book</system:String>
+	<system:String x:Key="Workflow.Book.Bold">Bold</system:String>
+	<system:String x:Key="Workflow.Book.Regular">Regular</system:String>
+	<system:String x:Key="Workflow.Book.Italic">Italic</system:String>
+	<system:String x:Key="Workflow.Book.AlwaysUseThisFont">Always Use This Font</system:String>
+	<system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Always Use This Text Color</system:String>
 	
 	<!-- Documentation -->
 	<system:String x:Key="Workflow.Documentation.Back">Back</system:String>

@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">出口</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">相册</system:String>
+
     <system:String x:Key="Space.Key.Luts">查找颜色表格</system:String>
 
+    <system:String x:Key="Space.Key.Logs">日志文件</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">需要一个独特的名称.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">独有之名相去太短.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">需要说明.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">水印</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">图书馆</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">相册</system:String>
+
     <system:String x:Key="Tools.Select.Exports">出口</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">调整大小到指定的尺寸</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">无水印</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">无签名</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">页面大小</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">美国字母</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">A4欧元</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">页面方向</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">风景</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">外观</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">页面颜色</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">黑色</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">白色</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">装订</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">无</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">左边</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">顶</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">图像</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">全体</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">备件</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">从列表中删除</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">导入任意图像</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">文本样式</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">单页</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">反对者</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">版式</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">坐标网格</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">隐藏</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">装订</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">安全区域</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">显示选项</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">在当前前添加一页</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">删除当前页面</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">添加新的页后当前</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">添加一个图像槽</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">添加两个图像槽</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">添加一个 TEXT 插槽 .</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">编辑文本</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">删除选中的图像或文本</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">编辑</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">创建 PDF 相册</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">显示 - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">打印 - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">导航到 PDF 文件夹</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">创建相册</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">粗体</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">经常</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">斜体</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">总是使用此字体</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">总是使用此文本颜色</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">回来</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO 谷物</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">强度 - ISO 谷物</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">全球曝光</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">您可以结合使用任何或所有三种方法进行校正：伽马校正、乘法增益或加法亮度偏移。</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">导航至导出文件夹</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">添加到相册</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">删除旧编辑文件</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">一切完成，返回图书馆</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">连接到此设备</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">星期五</system:String>
 
     <system:String x:Key="Library.Day.Saturday">周六</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">无相册</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">添加“ as Is” 到相册</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">从库中删除？</system:String>
 

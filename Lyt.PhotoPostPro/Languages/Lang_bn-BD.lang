@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">এক্সপোর্ট করুন</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">ছবির বই</system:String>
+
     <system:String x:Key="Space.Key.Luts">আই. পি. রং দেখুন</system:String>
 
+    <system:String x:Key="Space.Key.Logs">লগ ফাইল</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">একটি অনন্য নাম প্রয়োজন।.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">এই নামটি অত্যন্ত ছোট।.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">একটি বিবরণ আবশ্যক।.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">জলছবি</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">লাইব্রেরি</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">ছবির বই</system:String>
+
     <system:String x:Key="Tools.Select.Exports">এক্সপোর্ট করুন</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">চিহ্নিত মাত্রা পরিবর্তন করো</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">জলছবি</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">কোন স্বাক্ষর পাওয়া যায়নি</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">পৃষ্ঠার আকার</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">মার্কিন চিঠি</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">ইউরো A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">পৃষ্ঠার দিশা</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">ল্যান্ডস্কেপ</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">পোর্ট্রেট</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">পৃষ্ঠার রং</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">কালো</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">সাদা</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">বাইন্ডিং</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">শূণ্য</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">বাঁদিকে</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">উপরে</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">ছবি</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">সকল</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">শিলা</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">তালিকা থেকে সরিয়ে ফেলুন</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">যে কোনো ছবি ইম্পোর্ট করুন</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">লেখার ধরন</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">পৃথক পৃষ্ঠা ( S)</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">বিপরীত দেবতা</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">বিন্যাস</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">গ্রিডের রেখা</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">গোপন</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">বাইন্ডিং</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">নিরাপদ অঞ্চল</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">অপশন প্রদর্শন</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">বর্তমান একটি নতুন পৃষ্ঠা যোগ করুন</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">বর্তমান পৃষ্ঠা মুছে ফেলুন</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">বর্তমান একটি নতুন পৃষ্ঠা যোগ করুন</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">একটি ছবি যোগ করুন</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">দুই ইমেজ যোগ করুন</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">একটিTEXT-র স্লট যোগ করুন।.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">টেক্সট সম্পাদনা</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">নির্বাচিত ছবিটিকে মুদ্রণ করা হবে</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">সম্পাদনা</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">PDF ছবির বই নির্মাণ করুন</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">প্রদর্শন - 220 ডি- পি</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">প্রিন্ট ৩০০ ডি</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">PDF ফোল্ডারে পরিচ্ছেদ করা হবে</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">ছবি তৈরি করো</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">গাঢ়</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">সাধারণ</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">ইতালিয়</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">সর্বদা এই ফন্ট ব্যবহার করা হবে</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">সর্বদা এই রং ব্যবহার করো</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">পূর্ববর্তী</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO ব্লু-টুথ</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">শক্তিশালী - ISO গ্রাস</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">গ্লোবাল এক্সপোজার</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">আপনি যেকোন বা তিনটি পদ্ধতির সমন্বয়ে সংশোধন করতে পারেন: গামা সংশোধন, গুণগত লাভ বা সংযোজন উজ্জ্বলতা শিফট।</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">এক্সপোর্ট ফোল্ডারে নেভিগেট করুন</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">ফটোবই যোগ করুন</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">পুরোনো ফাইল মুছে ফেলুন</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">সব শেষ, লাইব্রেরিতে ফিরে যান</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">চিহ্নিত ডিভাইসের সাথে সংযোগ স্থাপন করুন</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">শুক্রবার</system:String>
 
     <system:String x:Key="Library.Day.Saturday">শনিবার</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">কোনো ছবি উপস্থিত নেই</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">ফটোবইতে যোগ করুন</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">লাইব্রেরি থেকে সরান?</system:String>
 

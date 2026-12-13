@@ -51,14 +51,13 @@ public partial class SlotViewModel :
         }
     }
 
+    private readonly SolidColorBrush selectedBrush;
     public readonly Pages.Page Page;
-    public readonly Slots.Slot Slot;
-
+    public readonly Slot Slot;
     private readonly PhotoPostProModel model;
-    private readonly Slots.ImageSlot? imageSlot;
-    private readonly Slots.TextSlot? textSlot;
+    private readonly ImageSlot? imageSlot;
+    private readonly TextSlot? textSlot;
 
-    private SolidColorBrush selectedBrush;
     private bool isSelected;
     private bool isHighlighted;
 

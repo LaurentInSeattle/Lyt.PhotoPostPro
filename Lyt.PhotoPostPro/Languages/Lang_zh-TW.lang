@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">出口</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">相片相簿</system:String>
+
     <system:String x:Key="Space.Key.Luts">查取顏色表</system:String>
 
+    <system:String x:Key="Space.Key.Logs">紀錄檔</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">需要一個獨有的名字 .</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出所出相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">需要作一描述.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">水印</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">圖書館</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">相片相簿</system:String>
+
     <system:String x:Key="Tools.Select.Exports">出口</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">大小調整到指定的尺寸</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">沒有水印</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">沒有簽名</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">頁面大小</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">US 字母</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">A4歐元</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">頁面方向</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">地平面</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">相向</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">頁面顏色</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">黑色</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">白色</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">有约束力</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">無</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">左</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">上</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">影像</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">全部</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">零用</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">从清單中移除</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">匯入任何影像</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">文字樣式</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">單一頁</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">反對者</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">布局</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">抓取网格</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">隱藏</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">有约束力</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">安全區域</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">顯示選項</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">在目前前新增一頁</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">刪除目前的頁面</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">在相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相關相相關相關相相相相關相相相關相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">新增一映像槽</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">新增兩個影像槽</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">新增 TEXT 槽 .</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">編輯文字</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">刪除所選取的影像或文字</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">編輯</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">建立 PDF 相片簿</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">顯示 - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">打印 - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">导航到 PDF 資料夾</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">建立相片簿</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">粗体</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">定期</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">斜体</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">常使用此字型</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">總是使用此文字顏色</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">后退</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">ISO 谷物</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">強度 - ISO 谷物</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">全球曝光</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">您可以結合任何或所有三種方法進行校正：伽瑪校正、乘法增益或加法亮度偏移。</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">導航至匯出資料夾</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">添加到相簿</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">刪除舊的編輯檔案</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">一切完成，返回圖書館</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">連接到此裝置</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">星期五</system:String>
 
     <system:String x:Key="Library.Day.Saturday">週六</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">沒有相簿</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">在相簿中加入"as Is"</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">從庫中刪除？</system:String>
 

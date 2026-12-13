@@ -1,7 +1,6 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Book.Edit;
 
 using Books = Model.PhotoBook;
-using Pages = Model.PhotoBook.Pages;
 using Slots = Model.PhotoBook.Slots;
 
 public partial class BookEditViewModel :

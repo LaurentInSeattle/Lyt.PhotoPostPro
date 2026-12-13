@@ -117,9 +117,15 @@
 
     <system:String x:Key="Space.Key.Exports">Xuất</system:String>
 
+    <system:String x:Key="Space.Key.PhotoBooks">Name</system:String>
+
     <system:String x:Key="Space.Key.Luts">Tra bảng màu</system:String>
 
+    <system:String x:Key="Space.Key.Logs">Tập tin ghi lưu</system:String>
+
     <system:String x:Key="Tools.Editor.Validation.FriendlyNameRequired">Cần có một tên riêng.</system:String>
+
+    <system:String x:Key="Tools.Editor.Validation.FriendlyNameTooShort">Cái tên độc đáo quá ngắn.</system:String>
 
     <system:String x:Key="Tools.Editor.Validation.DescriptionNameRequired">Cần phải có mô tả.</system:String>
 
@@ -183,6 +189,10 @@
 
     <system:String x:Key="Tools.Select.Watermarks">Thủy ấn</system:String>
 
+    <system:String x:Key="Tools.Select.Libraries">Thư viện</system:String>
+
+    <system:String x:Key="Tools.Select.PhotoBooks">Name</system:String>
+
     <system:String x:Key="Tools.Select.Exports">Xuất</system:String>
 
     <system:String x:Key="Tools.Editor.ResizeDimensionPrompt">Xoá( delete)</system:String>
@@ -228,6 +238,98 @@
     <system:String x:Key="Tools.Editor.Watermark.None">Không thủy ấn</system:String>
 
     <system:String x:Key="Tools.Editor.Signature.None">Không có chữ ký</system:String>
+
+    <system:String x:Key="Tools.Editor.Page">Cỡ trang</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.UsLetter">Thư Mỹ</system:String>
+
+    <system:String x:Key="Tools.Editor.BookPage.EuroA4">Euro A4</system:String>
+
+    <system:String x:Key="Tools.Editor.Orientation">Hướng trang</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Landscape">Nằm ngang</system:String>
+
+    <system:String x:Key="Tools.Editor.BookFormat.Portrait">Thẳng đứng</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor">Màu trang</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.Black">Đen</system:String>
+
+    <system:String x:Key="Tools.Editor.PageColor.White">Trắng</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding">Đóng</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.None">Không có</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Left">Trái</system:String>
+
+    <system:String x:Key="Tools.Editor.Binding.Top">Trên</system:String>
+
+    <system:String x:Key="Workflow.Book.Images">Ảnh</system:String>
+
+    <system:String x:Key="Workflow.Book.AllImages">Tất cả</system:String>
+
+    <system:String x:Key="Workflow.Book.SpareImages">Thừa</system:String>
+
+    <system:String x:Key="Workflow.Book.RemoveFromList">Bỏ ra danh sách</system:String>
+
+    <system:String x:Key="Workflow.Book.ImportAnyImages">Nhập bất kỳ ảnh nào</system:String>
+
+    <system:String x:Key="Workflow.Book.TextStyles">Kiểu dáng Văn bản</system:String>
+
+    <system:String x:Key="Workflow.Book.SinglePage">Trang đơn</system:String>
+
+    <system:String x:Key="Workflow.Book.Opposites">Đối diện</system:String>
+
+    <system:String x:Key="Workflow.Book.Layout">Bố trí</system:String>
+
+    <system:String x:Key="Workflow.Book.SnapGrid">Lưới</system:String>
+
+    <system:String x:Key="Workflow.Book.Hide">Ẩn</system:String>
+
+    <system:String x:Key="Workflow.Book.Binding">Đóng</system:String>
+
+    <system:String x:Key="Workflow.Book.SafeArea">Vùng an toàn</system:String>
+
+    <system:String x:Key="Workflow.Book.DisplayOptions">Tùy chọn Hiển thị</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Thêm một trang mới trước hiện tại</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Xoá trang hiện tại</system:String>
+
+    <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Thêm một trang mới sau hiện thời</system:String>
+
+    <system:String x:Key="Workflow.Book.AddOneImage">Thêm một khe ảnh</system:String>
+
+    <system:String x:Key="Workflow.Book.AddTwoImages">Thêm 2 khe ảnh</system:String>
+
+    <system:String x:Key="Workflow.Book.AddText">Thêm một khe TEXT.</system:String>
+
+    <system:String x:Key="Workflow.Book.EditText">Sửa văn bản</system:String>
+
+    <system:String x:Key="Workflow.Book.DeleteSlot">Xoá ảnh hay văn bản đã chọn</system:String>
+
+    <system:String x:Key="Workflow.Book.Edit">Sửa</system:String>
+
+    <system:String x:Key="Workflow.Book.Generate">Tạo sách ảnh chụp PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.Display">Hiển thị - 220 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Print">In ấn - 300 dpi</system:String>
+
+    <system:String x:Key="Workflow.Book.Navigate">Chuyển tới thư mục PDF</system:String>
+
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Tạo sách ảnh chụp</system:String>
+
+    <system:String x:Key="Workflow.Book.Bold">Đậm</system:String>
+
+    <system:String x:Key="Workflow.Book.Regular">Chuẩn</system:String>
+
+    <system:String x:Key="Workflow.Book.Italic">Chữ viết tắt</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisFont">Luôn luôn dùng phông chữ này</system:String>
+
+    <system:String x:Key="Workflow.Book.AlwaysUseThisTextColor">Luôn luôn dùng màu chữ</system:String>
 
     <system:String x:Key="Workflow.Documentation.Back">Lùi</system:String>
 
@@ -515,6 +617,8 @@
 
     <system:String x:Key="Workflow.Denoise.IsoGrain">Name</system:String>
 
+    <system:String x:Key="Workflow.Denoise.StrongerIsoGrain">Nặng hơn - Hạt ISO</system:String>
+
     <system:String x:Key="Workflow.Exposure.Title">Lộ sáng toàn cục</system:String>
 
     <system:String x:Key="Workflow.Exposure.Correction">Bạn có thể sửa chữa với bất kỳ hoặc cả ba phương pháp kết hợp: sửa gamma, đa nhân hay chuyển độ sáng bổ sung.</system:String>
@@ -705,6 +809,10 @@
 
     <system:String x:Key="Workflow.Export.Navigate">Chuyển tới thư mục xuất</system:String>
 
+    <system:String x:Key="Workflow.Export.AddToPhotoBook">Thêm vào Sổ tay ảnh chụp</system:String>
+
+    <system:String x:Key="Workflow.Export.Cleanup">Xoá tập tin sửa lỗi cũ</system:String>
+
     <system:String x:Key="Workflow.Export.Finish">Tất cả đã xong, trở lại thư viện</system:String>
 
     <system:String x:Key="Workflow.Camera.SelectDevice">Kết nối tới thiết bị này</system:String>
@@ -838,6 +946,10 @@
     <system:String x:Key="Library.Day.Friday">Thứ Sáu</system:String>
 
     <system:String x:Key="Library.Day.Saturday">Thứ Bảy</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook.NoBook">Không có sách ảnh chụp</system:String>
+
+    <system:String x:Key="Library.AddToPhotobook">Thêm 'As' vào Sổ ảnh</system:String>
 
     <system:String x:Key="Dialog.ConfirmRemove.Title">Bỏ ra khỏi thư viện?</system:String>
 
