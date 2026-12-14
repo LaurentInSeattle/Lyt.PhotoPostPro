@@ -11,7 +11,7 @@ Photo Rebel is a **complete** software solution for the Digital Photography enth
 - 'Pro' Exports: file formats, borders, watermarks, signatures
 - Photo Book Designer and PDF Generator
 
-<p align="left"><img src="..\Screenshots\Screenshot_Library_JP - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Library_JP - Small.png" height="500"/>
 
 Photo Rebel will: 
 
@@ -45,27 +45,27 @@ Photo Rebel will:
 
 The main screen of the library: 
 
-<p align="left"><img src="..\Screenshots\Screenshot_Library_JP - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Library_JP - Small.png" height="500"/>
 
 Importing images into your library: 
 
-<p align="left"><img src="..\Screenshots\Screenshot_Import_EN - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Import_EN - Small.png" height="500"/>
 
 Editing Tools - Composition: 
 
-<p align="left"><img src="..\Screenshots\Screenshot_Composition_IT - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Composition_IT - Small.png" height="500"/>
 
 Editing Tools - Color Grading with *.cube LUT's: 
 
-<p align="left"><img src="..\Screenshots\Screenshot_Grading_FR - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Grading_FR - Small.png" height="500"/>
 
 Export Tool: 
 
-<p align="left"><img src="..\Screenshots\Screenshot_Export_EN - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Export_EN - Small.png" height="500"/>
 
 Gallery 
 
-<p align="left"><img src="..\Screenshots\Screenshot_Gallery_ZH - Small.png" height="500"/>
+<p align="left"><img src=".\Screenshots\Screenshot_Gallery_ZH - Small.png" height="500"/>
 
 # Editing Tools ~ Your workflow 
 
@@ -204,8 +204,8 @@ Bengali, Bulgarian, Chinese (Simplified), Chinese (Traditional), German, Greek, 
 
 Blend Luminance and Color images 
 
-<p align="left"><img src="..\Screenshots\BW.jpg" height="500"/>
+<p align="left"><img src=".\Screenshots\BW.jpg" height="500"/>
 
 Use a specialized *.cube Lookup Table 
 
-<p align="left"><img src="..\Screenshots\LutBW.jpg" height="500"/>
+<p align="left"><img src=".\Screenshots\LutBW.jpg" height="500"/>
