@@ -8,7 +8,7 @@ public partial class App : ApplicationBase
     public const string AssemblyName = "Lyt.PhotoPostPro";
     public const string AssetsFolder = "Assets";
 
-    public const string Version = "Giulia"; 
+    public const string Version = "Illaria"; 
 
     public App(
         IMtpService mtpService,
