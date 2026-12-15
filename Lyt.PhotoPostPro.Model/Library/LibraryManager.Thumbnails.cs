@@ -31,8 +31,10 @@ public sealed partial class LibraryManager
         this.imageLoadedCount = 0;
         this.errorLoadingCount = 0;
 
-        if (this.CapturedFolderTree is null)
+        if (this.CapturedFolderTree.IsEmpty)
         {
+            new LibraryLoadedMessage(ImageCount: 0, ErrorCount: 0).Publish();
+            this.IsLoading = false;
             return;
         }
 

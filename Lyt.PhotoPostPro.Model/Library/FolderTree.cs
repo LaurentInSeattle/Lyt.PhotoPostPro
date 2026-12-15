@@ -115,6 +115,8 @@ public sealed class FolderTree
         return tree;
     }
 
+    public bool IsEmpty => this.FileCount() == 0; 
+
     public int FileCount()
     {
         int fileCount = 0;
@@ -134,6 +136,12 @@ public sealed class FolderTree
 
     public void Sort()
     {
+        if (this.IsEmpty)
+        {
+            // Nothing to do 
+            return;
+        }
+
         var sortedYears =
             (from year in this.YearFolders orderby year.Year ascending select year).ToList();
         this.YearFolders = sortedYears;

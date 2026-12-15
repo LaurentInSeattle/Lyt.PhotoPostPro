@@ -887,6 +887,12 @@
 
     <system:String x:Key="Workflow.Library.Thumbs.ShowStarred">তারা</system:String>
 
+    <system:String x:Key="Workflow.Library.Thumbs.Search">অনুসন্ধান</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Sort">ক্রমবিন্যাস</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Filter">ফিল্টার</system:String>
+
     <system:String x:Key="Workflow.Library.Thumbnail.File">ফাইল:</system:String>
 
     <system:String x:Key="Library.RateAndCull">এই সেটটি রেট করুন এবং কাটুন</system:String>

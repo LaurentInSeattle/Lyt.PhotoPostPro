@@ -86,7 +86,7 @@
 	<system:String x:Key="Help.Camera">Download photos and images from your DSLR camera, your iPhone or Android smartphone, or any portable media device such as a memory card or zip drive. &#xD;&#xA;&#xD;&#xA;You will be able to sort and select the image files you want to keep.</system:String>
 	<system:String x:Key="Help.Import">Load photos and images from your hard drive or external or network drives. &#xD;&#xA;&#xD;&#xA;You will be able to sort and select the files you want to keep</system:String>
 	<system:String x:Key="Help.Library">Once you have imported your photos, you can start to organize them and edit them in the library.</system:String>
-	<system:String x:Key="Help.PhotoBook">Create and edit photo books with ease. &#xD;&#xA;&#xD;&#xA;This feature is not yet implemented.</system:String>
+	<system:String x:Key="Help.PhotoBook">Create and edit photo books with ease.</system:String>
 	<system:String x:Key="Help.Gallery">View your best photos in the gallery. &#xD;&#xA;&#xD;&#xA;You will be able to browse and use your images as wallpapers and even create slide shows.</system:String>
 	<system:String x:Key="Help.Settings">Customize your experience with various settings. &#xD;&#xA;&#xD;&#xA;This feature is not yet implemented.</system:String>
 	<system:String x:Key="Help.Tools">Statistics about for your photo projects. &#xD;&#xA;&#xD;&#xA;Define and configure your photo export formats, watermarks, signatures, etc..</system:String>
@@ -587,6 +587,9 @@
 
 	<system:String x:Key="Workflow.Library.Thumbs.ShowAll">Show All</system:String>
 	<system:String x:Key="Workflow.Library.Thumbs.ShowStarred">With Stars</system:String>
+	<system:String x:Key="Workflow.Library.Thumbs.Search">Search</system:String>
+	<system:String x:Key="Workflow.Library.Thumbs.Sort">Sort</system:String>
+	<system:String x:Key="Workflow.Library.Thumbs.Filter">Filter</system:String>
 
 	<system:String x:Key="Workflow.Library.Thumbnail.File">File:</system:String>
 	<system:String x:Key="Library.RateAndCull">Rate and Cull this Set</system:String>

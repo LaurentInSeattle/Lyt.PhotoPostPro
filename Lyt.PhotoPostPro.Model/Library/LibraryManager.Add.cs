@@ -7,7 +7,7 @@ public sealed partial class LibraryManager
 {
     public bool IsAlreadyInLibrary(Metadata metadata, out Metadata? existingMetadata)
     {
-        existingMetadata = null; 
+        existingMetadata = null;
 
         try
         {
@@ -72,12 +72,6 @@ public sealed partial class LibraryManager
 
     public bool AddDownloadedFiles(List<Metadata> files)
     {
-        if ((this.CapturedFolderTree is null) ||
-            (this.UnratedFolderTree is null))
-        {
-            throw new Exception("Library Manager is not initialized.");
-        }
-
         int errors = 0;
         List<Exception> exceptions = [];
 
@@ -180,24 +174,12 @@ public sealed partial class LibraryManager
 
     public void SortTrees()
     {
-        if ((this.CapturedFolderTree is null) ||
-            (this.UnratedFolderTree is null))
-        {
-            throw new Exception("Library Manager is not initialized.");
-        }
-
         this.CapturedFolderTree.Sort();
         this.UnratedFolderTree.Sort();
     }
 
     public bool AddDroppedFile(LoadedImage loadedImage, bool doSort = true)
     {
-        if ((this.CapturedFolderTree is null) ||
-            (this.UnratedFolderTree is null))
-        {
-            throw new Exception("Library Manager is not initialized.");
-        }
-
         try
         {
             if (!loadedImage.IsPreLoaded)
@@ -264,12 +246,6 @@ public sealed partial class LibraryManager
     private bool AddFileFinalSteps(
         Metadata metadata, string imageFilePath, string imageFileFolder, byte[] thumbnailImageBytes)
     {
-        if ((this.CapturedFolderTree is null) ||
-            (this.UnratedFolderTree is null))
-        {
-            throw new Exception("Library Manager is not initialized.");
-        }
-
         try
         {
             // Verify main image file 
@@ -410,12 +386,35 @@ public sealed partial class LibraryManager
     {
         try
         {
-            var folderTree = FolderTree.GenerateFromFilesOnDisk(this.libraryFolderPath);
-            this.CapturedFolderTree = folderTree;
+            // On first run we need to wait until the folders have been successfully created 
+            bool noLibraryFolderPath = true;
+            int retries = 5;
+            while (retries > 0 && noLibraryFolderPath)
+            {
+                if (Directory.Exists(this.libraryFolderPath))
+                {
+                    noLibraryFolderPath = false;
+                    break;
+                }
+
+                Task.Delay(100).Wait();
+                --retries;
+            }
+
+            if (noLibraryFolderPath)
+            {
+                throw new Exception("No Library Folder Path");
+            }
+            else
+            {
+                var folderTree = FolderTree.GenerateFromFilesOnDisk(this.libraryFolderPath);
+                this.CapturedFolderTree = folderTree;
+            }
         }
         catch (Exception ex)
         {
             Debug.WriteLine(ex);
+            this.logger.Error("GenerateFolderTree Exception: \n" + ex.ToString());
             if (Debugger.IsAttached) { Debugger.Break(); }
         }
     }

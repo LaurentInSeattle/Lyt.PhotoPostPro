@@ -9,7 +9,7 @@
 
     <system:String x:Key="Toast.Error">Errore</system:String>
 
-    <system:String x:Key="Shell.AppName">Foto Ribello - Post-Produzione Fotografica</system:String>
+    <system:String x:Key="Shell.AppName">Foto Ribelle - Post-Produzione Fotografica</system:String>
 
     <system:String x:Key="Shell.About">Altro su...</system:String>
 
@@ -23,9 +23,9 @@
 
     <system:String x:Key="Shell.Ready">Pronto.</system:String>
 
-    <system:String x:Key="Shell.Greetings">Benvenuti a Foto Ribello !</system:String>
+    <system:String x:Key="Shell.Greetings">Benvenuti a Foto Ribelle !</system:String>
 
-    <system:String x:Key="Shell.CanClose.Title">Exit Photo Rebel?</system:String>
+    <system:String x:Key="Shell.CanClose.Title">Esci Foto Ribelle?</system:String>
 
     <system:String x:Key="Shell.CanClose.Message">Tutte le tue modifiche sono state salvate.</system:String>
 
@@ -53,7 +53,7 @@
 
     <system:String x:Key="Shell.Import">Importare</system:String>
 
-    <system:String x:Key="Shell.PhotoBook">Foto del libro</system:String>
+    <system:String x:Key="Shell.PhotoBook">Fotolibro</system:String>
 
     <system:String x:Key="Shell.Settings">Impostazioni</system:String>
 
@@ -73,7 +73,7 @@
 
     <system:String x:Key="DragDrop.DropZone">Zona trascina e Rilascia</system:String>
 
-    <system:String x:Key="Help.GetStarted">Inizia con Photo Rebel...</system:String>
+    <system:String x:Key="Help.GetStarted">Inizia con Foto Ribelle...</system:String>
 
     <system:String x:Key="Help.Documentation">Sempre una buona idea di dare un'occhiata alla documentazione andare ottenere un rapido inizio! Photo Rebel viene fornito con la sua documentazione incorporata. &#xD;&#xA;&#xD;&#xA;Date un'occhiata al documento "Editing" se siete nuovi per modificare le foto.</system:String>
 
@@ -83,7 +83,7 @@
 
     <system:String x:Key="Help.Library">Una volta che hai importato le tue foto, puoi iniziare a organizzarle e modificarle nella libreria.</system:String>
 
-    <system:String x:Key="Help.PhotoBook">Creare e modificare libri fotografici con facilità. &#xD;&#xA;&#xD;&#xA;Questa funzionalità non è ancora implementata.</system:String>
+    <system:String x:Key="Help.PhotoBook">Creare e modificare fotolibri con facilità.</system:String>
 
     <system:String x:Key="Help.Gallery">Visualizza le tue migliori foto nella galleria. &#xD;&#xA;&#xD;&#xA;Sarete in grado di navigare e utilizzare le immagini come sfondi e anche creare spettacoli diapositiva.</system:String>
 
@@ -117,7 +117,7 @@
 
     <system:String x:Key="Space.Key.Exports">Esportazioni</system:String>
 
-    <system:String x:Key="Space.Key.PhotoBooks">Libri fotografici</system:String>
+    <system:String x:Key="Space.Key.PhotoBooks">Fotolibri</system:String>
 
     <system:String x:Key="Space.Key.Luts">File 'LUT'</system:String>
 
@@ -257,9 +257,9 @@
 
     <system:String x:Key="Tools.Editor.PageColor.White">Bianco</system:String>
 
-    <system:String x:Key="Tools.Editor.Binding">Binding</system:String>
+    <system:String x:Key="Tools.Editor.Binding">Rilegatura</system:String>
 
-    <system:String x:Key="Tools.Editor.Binding.None">Nessuno</system:String>
+    <system:String x:Key="Tools.Editor.Binding.None">Nessuna</system:String>
 
     <system:String x:Key="Tools.Editor.Binding.Left">A Sinistra</system:String>
 
@@ -283,7 +283,7 @@
 
     <system:String x:Key="Workflow.Book.Layout">Impaginazione</system:String>
 
-    <system:String x:Key="Workflow.Book.SnapGrid">Griglia a scatto</system:String>
+    <system:String x:Key="Workflow.Book.SnapGrid">Snap Griglia</system:String>
 
     <system:String x:Key="Workflow.Book.Hide">Nascondi</system:String>
 
@@ -886,6 +886,12 @@
     <system:String x:Key="Workflow.Library.Thumbs.ShowAll">Mostra tutto</system:String>
 
     <system:String x:Key="Workflow.Library.Thumbs.ShowStarred">Con le stelle</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Search">Cercare</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Sort">Ordinare</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Filter">Filtrare</system:String>
 
     <system:String x:Key="Workflow.Library.Thumbnail.File">File:</system:String>
 

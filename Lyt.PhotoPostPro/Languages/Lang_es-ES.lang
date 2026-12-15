@@ -887,6 +887,12 @@
 
     <system:String x:Key="Workflow.Library.Thumbs.ShowStarred">Con estrellas</system:String>
 
+    <system:String x:Key="Workflow.Library.Thumbs.Search">Búsqueda</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Sort">#</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Filter">Filtro</system:String>
+
     <system:String x:Key="Workflow.Library.Thumbnail.File">Archivo:</system:String>
 
     <system:String x:Key="Library.RateAndCull">Califica y selecciona este conjunto</system:String>

@@ -205,7 +205,6 @@ public sealed partial class ShellViewModel
         Setup<GalleryViewModel, GalleryView, GalleryToolbarViewModel, GalleryToolbarView>(
             ActivatedView.Gallery, view.GalleryButton);
         SetupNoToolbar<ImportViewModel, ImportView>(ActivatedView.Import, view.ImportButton);
-        SetupNoToolbar<SettingsViewModel, SettingsView>(ActivatedView.Settings, view.SettingsButton);
         SetupNoToolbar<ToolsViewModel, ToolsView>(ActivatedView.Tools, view.ToolsButton);
         Setup<DocumentationViewModel, DocumentationView, DocumentationToolbarViewModel, DocumentationToolbarView>(
             ActivatedView.Documentation, view.DocumentationButton);
@@ -275,9 +274,6 @@ public sealed partial class ShellViewModel
 
     [RelayCommand]
     public void OnImport() => this.viewSelector?.SelectView(ActivatedView.Import);
-
-    [RelayCommand]
-    public void OnSettings() => this.viewSelector?.SelectView(ActivatedView.Settings);
 
     [RelayCommand]
     public void OnDocumentation() => this.viewSelector?.SelectView(ActivatedView.Documentation);

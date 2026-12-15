@@ -253,7 +253,6 @@
 		<Grid
 			Grid.Row="5" Grid.Column="3" 
 			ShowGridLines="False"
-			Opacity="0.4"
 			>
 			<Grid.ColumnDefinitions >
 				<ColumnDefinition Width="10"/>
@@ -348,7 +347,7 @@
 				/>
 		</Grid>
 
-		<!-- Settings -->
+		<!-- Settings 
 		<Grid
 			Grid.Row="7" Grid.Column="1" 
 			Opacity="0.4"
@@ -398,10 +397,10 @@
 				Command="{Binding OnSettings}"
 				/>
 		</Grid>
-
+		-->
 		<!-- Tools -->
 		<Grid
-			Grid.Row="7" Grid.Column="3" 
+			Grid.Row="7" Grid.Column="1" 
 			ShowGridLines="False"
 			>
 			<Grid.ColumnDefinitions >

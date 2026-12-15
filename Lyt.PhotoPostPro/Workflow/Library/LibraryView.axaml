@@ -45,11 +45,13 @@
 			/>
 
 		<controls:VSelectorControl
+			IsVisible="{Binding !LibraryIsEmpty}"
 			Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" 
 			Margin="0 0 0 0"
 			SelectorButtons="{Binding Options}"
 			/>
 		<controls:HSelectorControl
+			IsVisible="{Binding !LibraryIsEmpty}"
 			Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="3"
 			SelectorButtons="{Binding Years}"
 			/> 
@@ -58,14 +60,18 @@
 			SelectorButtons="{Binding Months}"
 			/> 
 		<controls:HSelectorControl
+			IsVisible="{Binding !LibraryIsEmpty}"
 			Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3"
 			SelectorButtons="{Binding Days}"
 			/> 
-
-		<vm:LibraryThumbnailsPanelView
+		<Grid
+			IsVisible="{Binding !LibraryIsEmpty}"
 			Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
-			DataContext="{Binding LibraryThumbnailsPanelViewModel}"
-			/>
+			> 
+			<vm:LibraryThumbnailsPanelView
+				DataContext="{Binding LibraryThumbnailsPanelViewModel}"
+				/>
+		</Grid>
 		<TextBlock
 			Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
 			IsVisible="{Binding IsCullTextVisible}"

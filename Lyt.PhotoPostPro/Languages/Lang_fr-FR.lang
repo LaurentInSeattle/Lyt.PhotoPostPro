@@ -83,7 +83,7 @@
 
     <system:String x:Key="Help.Library">Une fois que vous avez importé vos photos, vous pouvez commencer à les organiser et à les éditer dans la bibliothèque.</system:String>
 
-    <system:String x:Key="Help.PhotoBook">Créez et modifiez facilement des albums photo. &#xD;&#xA;&#xD;&#xA;Cette fonctionnalité n'est pas encore implémentée.</system:String>
+    <system:String x:Key="Help.PhotoBook">Créez et modifiez facilement des albums photo.</system:String>
 
     <system:String x:Key="Help.Gallery">Visualisez vos meilleures photos dans la galerie. &#xD;&#xA;&#xD;&#xA;Vous pourrez parcourir et utiliser vos images comme fonds d'écran et même créer des diaporamas.</system:String>
 
@@ -886,6 +886,12 @@
     <system:String x:Key="Workflow.Library.Thumbs.ShowAll">Afficher tout</system:String>
 
     <system:String x:Key="Workflow.Library.Thumbs.ShowStarred">Avec les étoiles</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Search">Rechercher</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Sort">Trier</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Filter">Filtrer</system:String>
 
     <system:String x:Key="Workflow.Library.Thumbnail.File">Fichier:</system:String>
 

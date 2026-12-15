@@ -11,13 +11,6 @@ public sealed partial class LibraryManager
             throw new Exception("Library Manager is not initialized.");
         }
 
-        if ((this.CapturedFolderTree is null) ||
-            (this.UnratedFolderTree is null) ||
-            (this.EditedFolderTree is null))
-        {
-            throw new Exception("Library Manager is not initialized.");
-        }
-
         try
         {
             string? sourceFolder =

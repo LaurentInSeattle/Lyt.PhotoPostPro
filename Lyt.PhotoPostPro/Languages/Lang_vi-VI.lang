@@ -887,6 +887,12 @@
 
     <system:String x:Key="Workflow.Library.Thumbs.ShowStarred">Với các ngôi sao</system:String>
 
+    <system:String x:Key="Workflow.Library.Thumbs.Search">Tìm kiếm</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Sort">Sắp xếp</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Filter">Lọc</system:String>
+
     <system:String x:Key="Workflow.Library.Thumbnail.File">Tập tin:</system:String>
 
     <system:String x:Key="Library.RateAndCull">Tốc độ và Giá trị thiết lập này</system:String>

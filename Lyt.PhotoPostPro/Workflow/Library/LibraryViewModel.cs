@@ -167,6 +167,19 @@ public sealed partial class LibraryViewModel :
                 }
             }, DispatcherPriority.Background);
         }
+        else
+        {
+            if( this.LibraryIsEmpty && !this.libraryMgr.CapturedFolderTree.IsEmpty)
+            {
+                this.LibraryIsEmpty = false;
+                // Need to schedule so that ? 
+                Schedule.OnUiThread(80, () =>
+                {
+                    var option = this.Options[0];
+                    option.Select();
+                }, DispatcherPriority.Background);
+            }
+        }
 
         var book = this.model.BookManager.CurrentBook;
         this.HasNoPhotobook = book == null;
@@ -287,7 +300,7 @@ public sealed partial class LibraryViewModel :
         }
 
         var folderTree = this.libraryMgr.CapturedFolderTree;
-        if (folderTree is null)
+        if (folderTree.IsEmpty)
         {
             return;
         }
@@ -473,14 +486,13 @@ public sealed partial class LibraryViewModel :
 
     private void LoadImages()
     {
+        this.LibraryIsEmpty = this.libraryMgr.LoadedThumbnails.Count == 0;
+
         if (this.selectedYear is null)
         {
             Debug.WriteLine(" No selection");
             return;
         }
-
-
-        this.LibraryIsEmpty = this.libraryMgr.LoadedThumbnails.Count == 0;
 
         void AddFiles(HashSet<string> files)
         {

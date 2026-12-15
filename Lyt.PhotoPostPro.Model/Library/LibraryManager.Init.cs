@@ -41,6 +41,10 @@ public sealed partial class LibraryManager
 
         this.lockObject = new Lock();
 
+        this.CapturedFolderTree = new();
+        this.UnratedFolderTree = new();
+        this.EditedFolderTree = new();
+
         // Setup the library folder path based on the selection in the model's LibraryFolders collection.
         this.SetupLibraryFolderPath();
 
@@ -112,11 +116,11 @@ public sealed partial class LibraryManager
     // files for the images 
     public Dictionary<string, HashSet<string>> KeywordsIndex { get; private set; }
 
-    public FolderTree? CapturedFolderTree { get; private set; }
+    public FolderTree CapturedFolderTree { get; private set; }
 
-    public FolderTree? UnratedFolderTree { get; private set; }
+    public FolderTree UnratedFolderTree { get; private set; }
 
-    public FolderTree? EditedFolderTree { get; private set; }
+    public FolderTree EditedFolderTree { get; private set; }
 
     public bool IsLoading { get; private set; }
 
@@ -128,9 +132,9 @@ public sealed partial class LibraryManager
         this.LoadedThumbnails.Clear();
         this.KeywordsIndex.Clear();
         this.LoadedHdImages.Clear();
-        this.CapturedFolderTree = null;
-        this.UnratedFolderTree = null;
-        this.EditedFolderTree = null;
+        this.CapturedFolderTree = new();
+        this.UnratedFolderTree = new();
+        this.EditedFolderTree = new();
         new LibraryClearedMessage().Publish();
 
         // May delay a bit to allow the UI to update and show loading status
@@ -171,6 +175,10 @@ public sealed partial class LibraryManager
         }
 
         this.libraryFolderPath = libraryFolders.SelectedLibraryFolderPath;
+        if (!Directory.Exists(this.libraryFolderPath))
+        {
+            Directory.CreateDirectory(this.libraryFolderPath);
+        }
     }
 
     private void LoadLibrary(bool isInitialLoad = true)
@@ -193,14 +201,11 @@ public sealed partial class LibraryManager
             }
 
             this.GenerateFolderTree();
-            if (this.CapturedFolderTree is not null)
+            int fileCount = this.CapturedFolderTree.FileCount();
+            if (fileCount > fileCountTrigger)
             {
-                int fileCount = this.CapturedFolderTree.FileCount();
-                if (fileCount > fileCountTrigger)
-                {
-                    new LibraryLoadingMessage(fileCount).Publish();
-                    Task.Delay(300).Wait();
-                }
+                new LibraryLoadingMessage(fileCount).Publish();
+                Task.Delay(300).Wait();
             }
 
 #if DEBUG 

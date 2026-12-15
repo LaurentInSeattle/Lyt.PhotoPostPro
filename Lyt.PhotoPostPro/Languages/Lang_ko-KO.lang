@@ -887,6 +887,12 @@
 
     <system:String x:Key="Workflow.Library.Thumbs.ShowStarred">별들</system:String>
 
+    <system:String x:Key="Workflow.Library.Thumbs.Search">제품정보</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Sort">제품정보</system:String>
+
+    <system:String x:Key="Workflow.Library.Thumbs.Filter">제품정보</system:String>
+
     <system:String x:Key="Workflow.Library.Thumbnail.File">파일:</system:String>
 
     <system:String x:Key="Library.RateAndCull">이 세트 평가 및 선별</system:String>
