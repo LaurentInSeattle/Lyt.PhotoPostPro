@@ -9,11 +9,8 @@ F: Federica - Open Beta - Spotlight - First Run - Bug fixes - No Store - Ava 12.
 G: Giulia - Open Beta - Bug fixes - Photo Book - No Store - Ava 12.2.1  - .Net 11 - Released: December 13th
 I: Illaria - Open Beta --- Hot Fix --- Ava 12.2.1  - .Net 11 - Released: December 14th
 
+L: Lucia - Bug fixes - No Store - Ava 12.2.2  - .Net 11 - Planned: Late December
 
-K: Karina - Bug fixes - No Store - Ava 12.2.3 ?  - .Net 11 - Planned: Late December
-
-
-L: Lucia
 M: Martina
 N: Nina
 O: Oksana
