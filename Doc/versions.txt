@@ -7,10 +7,12 @@ D: Donatella - Open Beta - Bug fixes (Camera) - No Setup - No Store - Ava 12.1.4
 E: Emilia - Open Beta - Navigation - Touch Up - Bug fixes - No Store - Ava 12.1.4 - Released: October 21st
 F: Federica - Open Beta - Spotlight - First Run - Bug fixes - No Store - Ava 12.1.5 - Released: November 6th
 G: Giulia - Open Beta - Bug fixes - Photo Book - No Store - Ava 12.2.1  - .Net 11 - Released: December 13th
+I: Illaria - Open Beta --- Hot Fix --- Ava 12.2.1  - .Net 11 - Released: December 14th
 
-I: Illaria - Open Beta - Hot Fix 
 
-K: Karina - Bug fixes - No Store - Ava 12.2.3 - .Net 11 - Planned: Late December
+K: Karina - Bug fixes - No Store - Ava 12.2.3 ?  - .Net 11 - Planned: Late December
+
+
 L: Lucia
 M: Martina
 N: Nina
