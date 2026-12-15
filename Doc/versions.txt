@@ -13,7 +13,7 @@ L: Lucia - Bug fixes - No Store - Ava 12.2.2  - .Net 11 - Planned: Late December
 
 M: Martina
 N: Nina
-O: Oksana
+O: Ornella
 P: Paola
 R: Rosa
 S: Sabrina
