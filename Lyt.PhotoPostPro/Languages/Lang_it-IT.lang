@@ -71,7 +71,7 @@
 
     <system:String x:Key="Imaging.NowProcessing">Elaborazione in corso: </system:String>
 
-    <system:String x:Key="DragDrop.DropZone">Area di trascinamento (Drag &amp; Drop)</system:String>
+    <system:String x:Key="DragDrop.DropZone">Area di trascinamento (Drag and Drop)</system:String>
 
     <system:String x:Key="Help.GetStarted">Inizia con Photo Rebel...</system:String>
 
