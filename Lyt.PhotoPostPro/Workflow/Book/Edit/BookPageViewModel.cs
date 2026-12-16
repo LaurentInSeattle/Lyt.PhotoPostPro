@@ -192,19 +192,40 @@ public partial class BookPageViewModel :
         }
     }
 
-    public void CreateSlots()
+    private void CreateSlots()
     {
         if (this.Page is null)
         {
             return;
         }
 
-        foreach (var slot in this.Page.Slots)
+        // Ensure images slots are below text slots 
+        List<SlotViewModel> slotViewModels = []; 
+
+        void CreateSlot (Slot slot)
         {
             var slotViewModel = new SlotViewModel(this.model, this.Page, slot);
             slotViewModel.CreateViewAndBind();
-            this.Slots.Add(slotViewModel);
+            slotViewModels.Add(slotViewModel);
         }
+
+        foreach (var slot in this.Page.Slots)
+        {
+            if ( slot is ImageSlot)
+            {
+                CreateSlot (slot);
+            }
+        }
+
+        foreach (var slot in this.Page.Slots)
+        {
+            if (slot is TextSlot)
+            {
+                CreateSlot(slot);
+            }
+        }
+
+        this.Slots = [with(slotViewModels)]; 
     }
 
     public bool CanDrop(Point point, object dropped)

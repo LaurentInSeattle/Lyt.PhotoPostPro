@@ -4,7 +4,6 @@ using Lyt.Avalonia.Controls;
 
 using Books = Model.PhotoBook;
 using Pages = Model.PhotoBook.Pages;
-using Slots = Model.PhotoBook.Slots;
 
 using static TextStyleUtilities;
 
@@ -75,7 +74,7 @@ public partial class SlotViewModel :
 
     [ObservableProperty]
     public partial IImmutableSolidColorBrush WarningBrush { get; set; } = Brushes.DarkOrange;
-
+    
     [ObservableProperty]
     public partial double Dx { get; set; }
 
@@ -122,7 +121,7 @@ public partial class SlotViewModel :
     [ObservableProperty]
     public partial Stretch ImageStretch { get; set; }
 
-    public SlotViewModel(PhotoPostProModel model, Pages.Page page, Slots.Slot slot)
+    public SlotViewModel(PhotoPostProModel model, Pages.Page page, Slot slot)
     {
         this.model = model;
         this.Page = page;
@@ -146,7 +145,7 @@ public partial class SlotViewModel :
         // To enforce property changed ?
         this.ClearPosition();
         this.SetPosition(this.Slot.Position);
-        if (slot is Slots.ImageSlot imageSlot)
+        if (slot is ImageSlot imageSlot)
         {
             this.IsTextBlockVisible = false;
             this.IsTextBoxVisible = false;
@@ -154,7 +153,7 @@ public partial class SlotViewModel :
             this.imageSlot = imageSlot;
             this.SetImage();
         }
-        else if (slot is Slots.TextSlot textSlot)
+        else if (slot is TextSlot textSlot)
         {
             this.IsTextBlockVisible = true;
             this.IsTextBoxVisible = false;
