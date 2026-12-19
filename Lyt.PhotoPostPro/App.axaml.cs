@@ -87,7 +87,6 @@ public partial class App : ApplicationBase
                 _ = services.AddSingleton<BookViewModel>();
                 _ = services.AddSingleton<BookToolbarViewModel>();
                 _ = services.AddSingleton<BookEditViewModel>();
-                _ = services.AddSingleton<BookManageViewModel>();
 
                 _ = services.AddSingleton<ImportViewModel>();
                 _ = services.AddSingleton<FileImportViewModel>();

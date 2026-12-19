@@ -121,7 +121,6 @@ global using Lyt.PhotoPostPro.Utilities;
 
 global using Lyt.PhotoPostPro.Workflow.Book;
 global using Lyt.PhotoPostPro.Workflow.Book.Edit;
-global using Lyt.PhotoPostPro.Workflow.Book.Manage;
 global using Lyt.PhotoPostPro.Workflow.Book.Messages;
 global using Lyt.PhotoPostPro.Workflow.Camera;
 global using Lyt.PhotoPostPro.Workflow.Culling;

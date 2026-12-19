@@ -65,7 +65,7 @@
 					<Grid>
 						<Grid.RowDefinitions>
 							<RowDefinition Height="44" />
-							<RowDefinition Height="44" />
+							<RowDefinition Height="74" />
 							<RowDefinition Height="*" />
 							<RowDefinition Height="58" />
 							<RowDefinition Height="58" />
@@ -116,11 +116,11 @@
 							x:Name="ShowSwitch"
 							Grid.Row="1"
 							IsVisible="{Binding IsPaneOpen, ElementName=SplitViewLeft}"
-							Margin="0"
+							Orientation="Vertical"
 							Style="{StaticResource StandardToggleSwitch}"
 							TrueText="{DynamicResource Workflow.Book.AllImages}"
 							FalseText="{DynamicResource Workflow.Book.SpareImages}"
-							Height="30" Width="200"
+							Height="72" Width="230"
 							HorizontalAlignment="Center" VerticalAlignment="Center"
 							Value="{Binding ShowAllImages}"
 							/>
@@ -308,11 +308,11 @@
 								<!-- Spacer -->
 								<ColumnDefinition Width="8" />
 								<!-- Layout-->
-								<ColumnDefinition Width="120" />
+								<ColumnDefinition Width="160" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
 								<!-- Page Options -->
-								<ColumnDefinition Width="380" />
+								<ColumnDefinition Width="500" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
 								<!-- Pages Edit-->
@@ -328,14 +328,14 @@
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
 								<!-- Preview-->
-								<ColumnDefinition Width="340" />
+								<ColumnDefinition Width="360" />
 							</Grid.ColumnDefinitions>
 							<toggle:ToggleSwitch
 								x:Name="ModeSwitch"
 								Grid.Row="0" Grid.Column="1"
 								Style="{StaticResource StandardToggleSwitch}"
 								Orientation="Vertical"
-								Height="72" Width="120"
+								Height="72" Width="160"
 								TrueText="{DynamicResource Workflow.Book.SinglePage}"
 								FalseText="{DynamicResource Workflow.Book.Opposites}"
 								HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -357,7 +357,7 @@
 									TrueText="{DynamicResource Workflow.Book.SnapGrid}"
 									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
-									Height="72" Width="120"
+									Height="72" Width="160"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowGridLines}"
 									/>
@@ -369,7 +369,7 @@
 									TrueText="{DynamicResource Workflow.Book.Binding}"
 									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
-									Height="72" Width="120"
+									Height="72" Width="160"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowBindingArea}"
 									/>
@@ -380,7 +380,7 @@
 									TrueText="{DynamicResource Workflow.Book.SafeArea}"
 									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
-									Height="72" Width="120"
+									Height="72" Width="160"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowSafeArea}"
 									/>
@@ -536,7 +536,7 @@
 									Orientation="Vertical"
 									TrueText="{DynamicResource Workflow.Book.Display}"
 									FalseText="{DynamicResource Workflow.Book.Print}"
-									Height="72" Width="180"
+									Height="72" Width="200"
 									Margin=" 8 0 4 0"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding PdfQualityIsDisplay}"
