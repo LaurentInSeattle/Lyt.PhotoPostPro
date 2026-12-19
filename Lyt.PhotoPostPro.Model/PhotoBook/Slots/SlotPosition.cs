@@ -2,6 +2,8 @@
 
 public sealed class SlotPosition
 {
+    public const float MinDxy = 40.0f; 
+
     public SlotPosition() { /* for serialization */ } 
 
     public float X { get; set; }
@@ -26,5 +28,21 @@ public sealed class SlotPosition
             (int)MathF.Round(this.X),
             (int)MathF.Round(this.Y),
             (int)MathF.Round(this.Dx),
-            (int)MathF.Round(this.Dy)); 
+            (int)MathF.Round(this.Dy));
+
+    internal bool Validate( float width , float height)
+    {
+        if (( this.X < 0.0f ) || (this.Y < 0.0f) || (this.Dx < MinDxy) || (this.Dy < MinDxy))
+        {
+            return false; 
+        }
+
+        if ((this.X + this.Dx > width) || (this.Y + this.Dy > height))
+        {
+            return false;
+        }
+
+        return true; 
+    }
+
 }

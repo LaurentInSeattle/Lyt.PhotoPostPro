@@ -8,7 +8,6 @@ public class ExportStep(ProcessWorkflow processWorkflow) :
     public const string ExportTag = "EXP_";
 
     private string currentDirectoryExport = string.Empty;
-    private string exportedThumbnailPath = string.Empty;
     private string exportedImagePath = string.Empty;
 
     public override bool ShouldShowHistograms => false;
@@ -69,8 +68,7 @@ public class ExportStep(ProcessWorkflow processWorkflow) :
 
         PhotoPostProModel model = this.ProcessWorkflow.Model;
 
-        // Clear export paths used for photo book addition 
-        this.exportedThumbnailPath = string.Empty;
+        // Clear export path used for photo book addition 
         this.exportedImagePath = string.Empty;
 
         // Create new subdirectory for exported images
@@ -199,8 +197,8 @@ public class ExportStep(ProcessWorkflow processWorkflow) :
 
                         Color padColor =
                             imageExport.BorderStyle == ImageBorderStyle.BlackThinWhiteBorder ?
-                                Color.White:
-                                Color.Black; 
+                                Color.White :
+                                Color.Black;
                         imageWithBorders.Mutate(x => x.Resize(
                         new ResizeOptions
                         {
@@ -314,11 +312,10 @@ public class ExportStep(ProcessWorkflow processWorkflow) :
             string libraryFolderPath = libraryManager.LibraryFolderPath;
             string targetFolder = metadataFolders.CreateDirectoryPathIfNeeded(libraryFolderPath);
             string? imageLibraryFolderPath =
-                System.IO.Path.GetDirectoryName(metadata.FullPath) ??
+                Path.GetDirectoryName(metadata.FullPath) ??
                 throw new Exception("No source folder for: " + metadata.FullPath);
             string thumbnailPath = ExportImage(ImageExport.ImageThumbnailAfterEdit, imageLibraryFolderPath);
             libraryManager.UpdateThumbnailCache(metadata, thumbnailPath);
-            this.exportedThumbnailPath = thumbnailPath;
 
             // Save Editing parameters and copy them to the current export folder
             // for convenience / inspection / debug / whatever
@@ -382,19 +379,16 @@ public class ExportStep(ProcessWorkflow processWorkflow) :
     internal bool AddToPhotoBook()
     {
         var bookManager = this.ProcessWorkflow.Model.BookManager;
-        if (string.IsNullOrWhiteSpace(this.exportedImagePath) || 
-            string.IsNullOrWhiteSpace(this.exportedThumbnailPath)||
-            bookManager.CurrentBook is null)
+        if (string.IsNullOrWhiteSpace(this.exportedImagePath) || bookManager.CurrentBook is null)
         {
             return false;
         }
 
-        if( bookManager.ImportImage(this.exportedImagePath, this.exportedThumbnailPath))
+        if (bookManager.ImportImage(this.exportedImagePath))
         {
             // Clear export paths used for addition so that the images are not added twice or more
-            this.exportedThumbnailPath = string.Empty;
             this.exportedImagePath = string.Empty;
-            return true; 
+            return true;
         }
 
         return false;

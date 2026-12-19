@@ -227,7 +227,7 @@ public sealed partial class BookManager
 
     public Book? GetBook(string friendlyName) => this.Books.FirstOrDefault(b => b.FriendlyName == friendlyName);
 
-    public bool SelectBook(string friendlyName)
+    public bool SelectBookIfAny(string friendlyName)
     {
         var maybeBook = this.GetBook(friendlyName);
         if (maybeBook is not Book book)
@@ -369,7 +369,10 @@ public sealed partial class BookManager
                         book.MaybeLogger = this.logger;
                         book.BookManager = this;
                         book.UpdateAllPageSides();
-                        this.Books.Add(book);
+                        if (book.Validate())
+                        {
+                            this.Books.Add(book);
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -398,7 +401,7 @@ public sealed partial class BookManager
 
     #region Image Management
 
-    public void  ImportImages( List<string> imagePaths)
+    public void ImportImages(List<string> imagePaths)
     {
         Task.Run(() =>
         {
@@ -425,17 +428,15 @@ public sealed partial class BookManager
         });
     }
 
-    public bool ImportImage(string exportedImagePath, string exportedThumbnailPath = "")
+    public bool ImportImage(string exportedImagePath)
     {
         if (this.CurrentBook is null)
         {
             return false;
         }
 
-        var bookImage = this.CurrentBook.ImportImage(
-            PhotobooksFolderPath,
-            exportedImagePath, exportedThumbnailPath,
-            out string message);
+        var bookImage = 
+            this.CurrentBook.ImportImage(PhotobooksFolderPath, exportedImagePath, out string message);
         if (bookImage is null)
         {
             Debug.WriteLine(message);
@@ -483,12 +484,19 @@ public sealed partial class BookManager
         return true;
     }
 
+    private void FixThumbnailsSizes()
+    {
+        // TODO ! 
+    }
+
     private bool LoadAllImageCandidates()
     {
         if (this.CurrentBook is null)
         {
             return false;
         }
+
+        this.model.Profiler.StartTiming(); 
 
         this.CurrentBookThumbnails.Clear();
 
@@ -518,6 +526,7 @@ public sealed partial class BookManager
             }
         });
 
+        this.model.Profiler.EndTiming( " " + this.CurrentBookThumbnails.Count.ToString() + " Image thumbnails loaded.");
         return true;
     }
 
@@ -750,7 +759,7 @@ public sealed partial class BookManager
         }
 
         // Add two image slots to the current page, with no images assigned yet.
-        if ( this.CurrentBook.Format == BookFormat.Landscape)
+        if (this.CurrentBook.Format == BookFormat.Landscape)
         {
             LandscapeDualImageLayoutWithLegends.Create(this.CurrentBook, page, "Lorem Ipsum", "Dolor sit amet");
         }
@@ -840,6 +849,13 @@ public sealed partial class BookManager
         if (this.CurrentBook == null)
         {
             throw new InvalidOperationException("No current book to move a slot from.");
+        }
+
+        var pageSize = this.CurrentBook.PageSize; 
+        if ( ! newPosition.Validate(pageSize.Width, pageSize.Height))
+        {
+            if ( Debugger.IsAttached) { Debugger.Break();  }
+            return false ; 
         }
 
         slotToMove.Position = newPosition;

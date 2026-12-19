@@ -71,7 +71,12 @@ public sealed partial class PhotoPostProModel : ModelBase
         await this.Load();
 
         this.BookManager = new BookManager(this, this.FileManager, base.Logger);
-        this.BookManager.SelectBook(this.PhotoBook); 
+        if (this.BookManager.SelectBookIfAny(this.PhotoBook))
+        {
+            Debug.WriteLine(" Photobook : " + this.PhotoBook);
+            this.Logger.Info(" Photobook : " + this.PhotoBook);
+        }
+
         this.CameraManager = new CameraManager(this, base.Logger);
         this.LutsManager = new LutsManager(this, base.Logger);
         this.LibraryManager = new(this, FileManager, dispatcher, base.Logger);

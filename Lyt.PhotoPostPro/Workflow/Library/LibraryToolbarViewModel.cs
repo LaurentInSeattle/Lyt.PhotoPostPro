@@ -136,7 +136,7 @@ public sealed partial class LibraryToolbarViewModel :
         Schedule.OnUiThread(50,
             () =>
             {
-                this.model.BookManager.SelectBook(this.AvailablePhotoBooks[value]);
+                this.model.BookManager.SelectBookIfAny(this.AvailablePhotoBooks[value]);
             }, DispatcherPriority.Background);
     }
 }

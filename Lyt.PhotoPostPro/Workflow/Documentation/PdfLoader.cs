@@ -22,7 +22,7 @@ public static class PdfLoader
         {
             PDFtoImage.RenderOptions renderOptions = new()
             {
-                Dpi = 96,
+                Dpi = 72,
                 Width = width,
                 Height = height,
             };

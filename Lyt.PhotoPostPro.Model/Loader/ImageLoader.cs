@@ -8,6 +8,7 @@ public static partial class ImageLoader
     public const int ThumbnailQuality = 80;
     public const int HdImageQuality = 90;
     public const int ThumbnailLargestDimension = 420;
+    public const int BookThumbnailLargestDimension = 220;
     public const int HdWidth = 1920;
     public const int HdHeight = 1080;
 
@@ -931,5 +932,26 @@ public static partial class ImageLoader
         return new Size(newWidth, newHeight);
     }
 
-    #endregion Thumnails
+    public static Size BookThumbnailSize(int width, int height)
+    {
+        int newWidth;
+        int newHeight;
+        float thumbRatio;
+        if (width > height)
+        {
+            newWidth = BookThumbnailLargestDimension;
+            thumbRatio = width / (float)ThumbnailLargestDimension;
+            newHeight = (int)(0.5f + height / thumbRatio);
+        }
+        else
+        {
+            newHeight = BookThumbnailLargestDimension;
+            thumbRatio = height / (float)ThumbnailLargestDimension;
+            newWidth = (int)(0.5f + width / thumbRatio);
+        }
+
+        return new Size(newWidth, newHeight);
+    }
+
+    #endregion Thumbnails
 }

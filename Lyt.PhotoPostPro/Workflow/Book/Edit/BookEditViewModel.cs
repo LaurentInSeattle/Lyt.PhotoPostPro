@@ -230,34 +230,36 @@ public partial class BookEditViewModel :
         this.DoublePageMode = false;
         this.DoublePages.Clear();
         this.SinglePages.Clear();
+        List<BookPageViewModel> list = [with(book.Pages.Count+4)]; 
         if (book.WithFrontCover)
         {
             // ! We have a front cover 
             var frontCoverFront = new BookPageViewModel(this.model, book.FrontCover!.FrontPage);
-            this.SinglePages.Add(frontCoverFront);
+            list.Add(frontCoverFront);
 
             // ! We have a front cover 
             var frontCoverBack = new BookPageViewModel(this.model, book.FrontCover!.BackPage);
-            this.SinglePages.Add(frontCoverBack);
+            list.Add(frontCoverBack);
         }
 
         for (int pageIndex = 0; pageIndex < book.Pages.Count; ++pageIndex)
         {
             var page = new BookPageViewModel(this.model, book.Pages[pageIndex]);
-            this.SinglePages.Add(page);
+            list.Add(page);
         }
 
         if (book.WithBackCover)
         {
             // ! We have a back cover 
             var backCoverFront = new BookPageViewModel(this.model, book.BackCover!.FrontPage);
-            this.SinglePages.Add(backCoverFront);
+            list.Add(backCoverFront);
 
             // ! We have a back cover 
             var backCoverBack = new BookPageViewModel(this.model, book.BackCover!.BackPage);
-            this.SinglePages.Add(backCoverBack);
+            list.Add(backCoverBack);
         }
 
+        this.SinglePages = new(list); 
         this.SinglePagesIndex = -1;
         this.SinglePagesIndex = 0;
     }
@@ -275,26 +277,27 @@ public partial class BookEditViewModel :
         this.DoublePageMode = true;
         this.DoublePages.Clear();
         this.SinglePages.Clear();
+        List<BookDoublePageViewModel> list = [with(book.Pages.Count / 2 + 4)];
         if (book.WithFrontCover)
         {
             // ! We have a front cover 
             var frontCoverFront = new BookPageViewModel(this.model, book.FrontCover!.FrontPage);
             var dummy = new BookPageViewModel(this.model, null);
             var firstDoublePage = new BookDoublePageViewModel(dummy, frontCoverFront, pageWidth, pageHeight);
-            this.DoublePages.Add(firstDoublePage);
+            list.Add(firstDoublePage);
 
             // ! We have a front cover 
             var frontCoverBack = new BookPageViewModel(this.model, book.FrontCover!.BackPage);
             var firstPage = new BookPageViewModel(this.model, book.Pages[0]);
             var secondDoublePage = new BookDoublePageViewModel(frontCoverBack, firstPage, pageWidth, pageHeight);
-            this.DoublePages.Add(secondDoublePage);
+            list.Add(secondDoublePage);
         }
         else
         {
             var dummy = new BookPageViewModel(this.model, null);
             var firstPage = new BookPageViewModel(this.model, book.Pages[0]);
             var firstDoublePage = new BookDoublePageViewModel(dummy, firstPage, pageWidth, pageHeight);
-            this.DoublePages.Add(firstDoublePage);
+            list.Add(firstDoublePage);
         }
 
         for (int pageIndex = 1; pageIndex < book.Pages.Count - 1; pageIndex += 2)
@@ -302,7 +305,7 @@ public partial class BookEditViewModel :
             var leftPage = new BookPageViewModel(this.model, book.Pages[pageIndex]);
             var rightPage = new BookPageViewModel(this.model, book.Pages[pageIndex + 1]);
             var doublePage = new BookDoublePageViewModel(leftPage, rightPage, pageWidth, pageHeight);
-            this.DoublePages.Add(doublePage);
+            list.Add(doublePage);
         }
 
         if (book.WithBackCover)
@@ -311,22 +314,23 @@ public partial class BookEditViewModel :
             var backCoverFront = new BookPageViewModel(this.model, book.BackCover!.FrontPage);
             var lastPage = new BookPageViewModel(this.model, book.Pages[^1]);
             var beforeLastDoublePage = new BookDoublePageViewModel(lastPage, backCoverFront, pageWidth, pageHeight);
-            this.DoublePages.Add(beforeLastDoublePage);
+            list.Add(beforeLastDoublePage);
 
             // ! We have a back cover 
             var backCoverBack = new BookPageViewModel(this.model, book.BackCover!.BackPage);
             var dummy = new BookPageViewModel(this.model, null);
             var lastDoublePage = new BookDoublePageViewModel(backCoverBack, dummy, pageWidth, pageHeight);
-            this.DoublePages.Add(lastDoublePage);
+            list.Add(lastDoublePage);
         }
         else
         {
             var lastPage = new BookPageViewModel(this.model, book.Pages[^1]);
             var dummy = new BookPageViewModel(this.model, null);
             var lastDoublePage = new BookDoublePageViewModel(lastPage, dummy, pageWidth, pageHeight);
-            this.DoublePages.Add(lastDoublePage);
+            list.Add(lastDoublePage);
         }
 
+        this.DoublePages = new(list); 
         this.DoublePagesIndex = -1;
         this.DoublePagesIndex = 0;
     }
@@ -472,6 +476,7 @@ public partial class BookEditViewModel :
 
     private void LoadPdfThumbnails()
     {
+        this.Profiler.StartTiming(); 
         // ! We have a book
         Books.Book book = this.model.BookManager.CurrentBook!;
         float bookWidth = book.PageWidth;
@@ -481,6 +486,9 @@ public partial class BookEditViewModel :
         int width = (int)MathF.Round(bookWidth / ratio);
         using MemoryStream stream = new(4 * 1024 * 1024);
         book.GeneratePdfThumbnails(stream);
+        this.Profiler.EndTiming(" Pdf Thumbnails Doc Generated");
+
+        this.Profiler.StartTiming();
         stream.Seek(0, SeekOrigin.Begin);
         List<Bitmap> pdfBitmaps = PdfLoader.LoadThumnailImages(stream, width, desiredHeight);
         List<PdfThumbnail> pdfThumbnails = new(pdfBitmaps.Count);
@@ -490,6 +498,8 @@ public partial class BookEditViewModel :
         }
 
         this.PdfThumbnails = new(pdfThumbnails);
+
+        this.Profiler.EndTiming(" Pdf Thumbnails Bitmaps Created");
     }
 
     [RelayCommand]

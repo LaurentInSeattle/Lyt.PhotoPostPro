@@ -84,6 +84,12 @@ public sealed class ImageSlot : Slot
             }
 
             byte[] imageBytes = File.ReadAllBytes(imageFileName);
+            if (bookResolution == BookResolution.Thumbnails)
+            {
+                string msg = " Image not found in cache: " + imageFileName;
+                Debug.WriteLine(msg);
+            } 
+
             return imageBytes;
         }
         catch (Exception ex)

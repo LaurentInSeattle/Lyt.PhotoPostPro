@@ -7,6 +7,24 @@ using QuestPDF.Infrastructure;
 
 public sealed partial class Book : IEditable
 {
+    public bool AlreadyHasImage(string imagePath)
+    {
+        if (string.IsNullOrWhiteSpace(imagePath))
+        {
+            return false;
+        }
+
+        foreach (var candidate in this.ImageCandidates.Values)
+        {
+            if (candidate.SourcePath == imagePath)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public int PageIndexFromPage(Page targetPage)
     {
         int pageIndex = -1;
@@ -129,7 +147,7 @@ public sealed partial class Book : IEditable
         return this.Pages[pageNumber];
     }
 
-    public void InitializePages()
+    internal void InitializePages()
     {
         if (this.WithFrontCover)
         {
@@ -155,29 +173,41 @@ public sealed partial class Book : IEditable
         }
     }
 
-    public bool AlreadyHasImage(string imagePath)
+    internal bool Validate()
     {
-        if (string.IsNullOrWhiteSpace(imagePath))
+        List<Tuple<Page, Slot>> toRemove = [];
+        var pageSize = this.PageSize;
+        foreach (var page in this.AllPages())
         {
-            return false;
-        }
-
-        foreach (var candidate in this.ImageCandidates.Values)
-        {
-            if (candidate.SourcePath == imagePath)
+            foreach (var slot in page.Slots)
             {
-                return true;
+                SlotPosition position = slot.Position;
+                bool isValid = position.Validate(pageSize.Width, pageSize.Height);
+                if (!isValid)
+                {
+                    toRemove.Add(new(page, slot));
+                }
             }
         }
 
-        return false;
+        foreach (Tuple<Page, Slot> tuple in toRemove)
+        {
+            var (page, slot) = tuple;
+            page.Slots.Remove(slot);
+            if ( Debugger.IsAttached ) { Debugger.Break(); }
+            string msg = "Book contained an invalid slot, removed.";
+            Debug.WriteLine(msg); 
+            this.Logger.Warning(msg); 
+        }
+
+        return true;
     }
 
-    public BookImage? ImportImage(string booksPath, string imagePath, string thumbailPath, out string message)
+    internal BookImage? ImportImage(string booksPath, string imagePath, out string message)
     {
         message = string.Empty;
 
-        if(this.AlreadyHasImage(imagePath))
+        if (this.AlreadyHasImage(imagePath))
         {
             message = "Workflow.Book.AlreadyImported";
             return null;
@@ -250,7 +280,7 @@ public sealed partial class Book : IEditable
             }
 
             // Step 2 - Process original 
-            if ( this.BorderStyle == ImageBorderStyle.None)
+            if (this.BorderStyle == ImageBorderStyle.None)
             {
                 // No border: just copy or reencode the original image
                 if (ImageLoader.HasJpgExtension(imagePath))
@@ -318,11 +348,15 @@ public sealed partial class Book : IEditable
             void Clone(string targetPath, bool isHd)
             {
                 // Create with cloning 
+                SixLabors.ImageSharp.Size size =
+                    isHd ?
+                        ImageLoader.ThumbnailSize(image.Width, image.Height, isHd) :
+                        ImageLoader.BookThumbnailSize(image.Width, image.Height); 
                 var clone = image.Clone();
                 clone.Mutate(x => x.Resize(
                     new ResizeOptions
                     {
-                        Size = ImageLoader.ThumbnailSize(image.Width, image.Height, isHd),
+                        Size = size,
                         Mode = ResizeMode.Max, // Constrains dimensions while keeping aspect ratio
                         Sampler = KnownResamplers.Lanczos3 // High quality downsampling filter
                     }));
@@ -344,16 +378,8 @@ public sealed partial class Book : IEditable
                 bookImage.MediumResPath = highResImageFilePath;
             }
 
-            // Step 4 - Create thumbnail if needed, or just copy provided 
-            if (string.IsNullOrWhiteSpace(thumbailPath))
-            {
-                Clone(lowResImageFilePath, isHd: false);
-            }
-            else
-            {
-                // Provided: just copy
-                File.Copy(thumbailPath, lowResImageFilePath);
-            }
+            // Step 4 - Always create thumbnail from master
+            Clone(lowResImageFilePath, isHd: false);
 
             bookImage.LowResPath = lowResImageFilePath;
 
@@ -380,7 +406,7 @@ public sealed partial class Book : IEditable
         }
     }
 
-    public void UpdateIncludedImages()
+    internal void UpdateIncludedImages()
     {
         this.IncludedImages.Clear();
         foreach (var page in this.AllPages())
@@ -395,7 +421,7 @@ public sealed partial class Book : IEditable
         }
     }
 
-    public List<Page> AllPages()
+    internal List<Page> AllPages()
     {
         List<Page> pages = [with(this.Pages.Count + 4)];
         if (this.WithFrontCover)
@@ -417,7 +443,7 @@ public sealed partial class Book : IEditable
         return pages;
     }
 
-    public void UpdateAllPageSides()
+    internal void UpdateAllPageSides()
     {
         if (this.WithFrontCover)
         {
@@ -426,11 +452,11 @@ public sealed partial class Book : IEditable
             this.FrontCover.BackPage.IsFront = false;
         }
 
-        for ( int index = 0; index <  this.Pages.Count; ++ index )
+        for (int index = 0; index < this.Pages.Count; ++index)
         {
             var page = this.Pages[index];
             bool isEvenPage = index % 2 == 0;
-            page.IsFront = isEvenPage; 
+            page.IsFront = isEvenPage;
         }
 
         if (this.WithBackCover)
@@ -442,7 +468,7 @@ public sealed partial class Book : IEditable
     }
 
     // When creating a new book, copy the built-in text styles into the book's text styles collection.
-    public void CreateTextStyles(PageBackground pageBackground)
+    internal void CreateTextStyles(PageBackground pageBackground)
     {
         void AddSlotTextStyle(SlotTextStyle style)
         {
@@ -461,11 +487,12 @@ public sealed partial class Book : IEditable
             this.TextStyles.Add(style);
         }
 
-        AddSlotTextStyle(SlotTextStyle.Title);             
+        AddSlotTextStyle(SlotTextStyle.Title);
         AddSlotTextStyle(SlotTextStyle.Header_1);
         AddSlotTextStyle(SlotTextStyle.Header_2);
         AddSlotTextStyle(SlotTextStyle.LargeBodyText);
         AddSlotTextStyle(SlotTextStyle.MediumBodyText);
         AddSlotTextStyle(SlotTextStyle.SmallBodyText);
     }
+
 }

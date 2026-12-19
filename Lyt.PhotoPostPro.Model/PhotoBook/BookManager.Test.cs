@@ -43,9 +43,9 @@ public sealed partial class BookManager
         }
 
         BookImage? Import(string imagePath) 
-            => book.ImportImage(this.PhotobooksFolderPath, imagePath, string.Empty, out message);
+            => book.ImportImage(this.PhotobooksFolderPath, imagePath, out message);
 
-        List<Guid> guids = new(); 
+        List<Guid> guids = []; 
         foreach (string path in ImagePaths)
         {
             var bookImage = Import(path);
