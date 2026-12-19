@@ -22,9 +22,20 @@ public sealed class SingleImageLayoutWithLegend : Layout
         layout.Build(book, page);
         var imageSlot = (ImageSlot)page.Slots[0];
         imageSlot.BookImageId = bookImageId;
+
+        SlotTextStyle styleToUse = SlotTextStyle.LargeBodyText;
+        foreach ( var customStyle in book.TextStyles)
+        {
+            if ( customStyle.FriendlyName == styleToUse.FriendlyName)
+            {
+                styleToUse = customStyle;
+                break; 
+            }
+        }
+
         var textSlot = (TextSlot)page.Slots[1];
         textSlot.Text = legend;
-        textSlot.Style = SlotTextStyle.LargeBodyText; 
+        textSlot.Style = styleToUse; 
         textSlot.Style.TextAlignment = BookTextAlignment.Center;
         textSlot.AdjustColor(book); 
     }

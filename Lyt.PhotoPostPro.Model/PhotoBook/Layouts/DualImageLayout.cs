@@ -29,10 +29,23 @@ public sealed class LandscapeDualImageLayoutWithLegends : Layout
         slot0.BookImageId = Guid.Empty;
         var slot1 = (ImageSlot)page.Slots[1];
         slot1.BookImageId = Guid.Empty;
+
+        SlotTextStyle styleToUse = SlotTextStyle.LargeBodyText;
+        foreach (var customStyle in book.TextStyles)
+        {
+            if (customStyle.FriendlyName == styleToUse.FriendlyName)
+            {
+                styleToUse = customStyle;
+                break;
+            }
+        }
+
         var slot2 = (TextSlot)page.Slots[2];
         slot2.Text = textLeft;
+        slot2.Style = styleToUse;
         var slot3 = (TextSlot)page.Slots[3];
         slot3.Text = textRight;
+        slot3.Style = styleToUse;
     }
 
     public LandscapeDualImageLayoutWithLegends() : base(PageLayout.DualImageWithLegends)
@@ -73,10 +86,23 @@ public sealed class PortraitDualImageLayoutWithLegends : Layout
         slot0.BookImageId = Guid.Empty;
         var slot1 = (ImageSlot)page.Slots[1];
         slot1.BookImageId = Guid.Empty;
+
+        SlotTextStyle styleToUse = SlotTextStyle.LargeBodyText;
+        foreach (var customStyle in book.TextStyles)
+        {
+            if (customStyle.FriendlyName == styleToUse.FriendlyName)
+            {
+                styleToUse = customStyle;
+                break;
+            }
+        }
+
         var slot2 = (TextSlot)page.Slots[2];
         slot2.Text = textLeft;
+        slot2.Style = styleToUse;
         var slot3 = (TextSlot)page.Slots[3];
         slot3.Text = textRight;
+        slot3.Style = styleToUse;
     }
 
     public PortraitDualImageLayoutWithLegends() : base(PageLayout.DualImageWithLegends)

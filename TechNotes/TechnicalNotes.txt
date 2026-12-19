@@ -1568,3 +1568,27 @@ public static class HalationExtensions
     }
 }
 
+------------------- 
+
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
+
+using Image<Rgba32> image = Image.Load<Rgba32>("input.png");
+
+// 1. Clone the image to create the glow/bloom pass
+using Image<Rgba32> bloomLayer = image.Clone(ctx => ctx
+    // Isolate bright areas by crushing shadows and boosting highlights
+    .Brightness(0.85f)
+    .Contrast(1.8f)
+    // Spread the light
+    .GaussianBlur(15f));
+
+// 2. Blend the blurred highlights back onto the original image
+image.Mutate(ctx => ctx.DrawImage(
+    bloomLayer,
+    PixelColorBlendingMode.Screen, // Use PixelColorBlendingMode.Add for stronger neon glow
+    opacity: 0.75f));
+
+image.Save("output_bloom.png");
+
