@@ -34,11 +34,14 @@ internal static partial class ImagingAlgorithms
 
     internal static bool Vignette(this Image<RgbaHalf> image, float vignetteAmount)
     {
-        vignetteAmount /= 2.0f;
-        var color = Color.ParseHex("#D8000000", ColorHexFormat.Argb);
+        vignetteAmount /= 1.8f;
+        vignetteAmount = MathF.Sqrt(vignetteAmount);
+        int  alpha = (int) (60.0f + vignetteAmount * 140.0f);
+        string hexColor = string.Format("#{0:X2}000000", alpha); 
+        var color = Color.ParseHex(hexColor, ColorHexFormat.Argb);
         float amount = (1.0f - vignetteAmount);
-        float radiusX = image.Width * amount / 1.8f;
-        float radiusY = image.Height * amount / 1.8f;
+        float radiusX = image.Width * amount ;
+        float radiusY = image.Height * amount; 
         image.Mutate(x => x.Vignette(
             color, radiusX, radiusY, rectangle: new Rectangle(0, 0, image.Width, image.Height)));
         return true;
