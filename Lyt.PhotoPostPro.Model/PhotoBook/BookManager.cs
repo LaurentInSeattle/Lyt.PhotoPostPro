@@ -247,7 +247,13 @@ public sealed partial class BookManager
         this.model.PhotoBook = book.FriendlyName;
         this.model.Save();
         this.LoadAllImageCandidates();
+
+#if ADJUST_DATA
         this.FixImageCandidatesDimensions();
+        this.FixThumbnailsSizes(); 
+        this.model.Save();
+#endif
+
         book.UpdateIncludedImages();
         new BookListChangedMessage().Publish();
     }
@@ -397,7 +403,7 @@ public sealed partial class BookManager
         }
     }
 
-    #endregion Entire Book Management
+#endregion Entire Book Management
 
     #region Image Management
 
@@ -448,6 +454,8 @@ public sealed partial class BookManager
         return this.SaveCurrentBook();
     }
 
+#if ADJUST_DATA
+
     private bool FixImageCandidatesDimensions()
     {
         if (this.CurrentBook is null)
@@ -486,8 +494,51 @@ public sealed partial class BookManager
 
     private void FixThumbnailsSizes()
     {
-        // TODO ! 
+        if (this.CurrentBook is null)
+        {
+            return;
+        }
+
+        var images = this.CurrentBook.ImageCandidates;
+        Parallel.ForEach(images.Keys, imageId =>
+        {
+            var bookImage = images[imageId];
+            string hiResPath = bookImage.HighResPath;
+            string loResPath = bookImage.LowResPath;
+            byte[]? imageBytes = null;
+            try
+            {
+                imageBytes = File.ReadAllBytes(loResPath);
+                //string savedPath = loResPath.Replace(".jpg", "_copy.jpg"); 
+                //File.Copy(loResPath, savedPath);
+                var image = SixLabors.ImageSharp.Image.Load<Rgb24>(hiResPath);
+                SixLabors.ImageSharp.Size size =
+                        ImageLoader.BookThumbnailSize(image.Width, image.Height);
+                var clone = image.Clone();
+                clone.Mutate(x => x.Resize(
+                    new ResizeOptions
+                    {
+                        Size = size,
+                        Mode = ResizeMode.Max, // Constrains dimensions while keeping aspect ratio
+                        Sampler = KnownResamplers.Lanczos3 // High quality downsampling filter
+                    }));
+
+                var saveMemoryStream = new MemoryStream();
+                int quality = ImageLoader.ThumbnailQuality;
+                clone.SaveAsJpeg(saveMemoryStream, new JpegEncoder() { Quality = quality });
+                byte[] jpgEncoded = saveMemoryStream.ToArray();
+                File.WriteAllBytes(loResPath, jpgEncoded);
+            }
+            catch (Exception ex)
+            {
+                // Swallow
+                Debug.WriteLine(ex.Message);
+                this.logger.Error("Failed to load image: " + loResPath + "\n" + ex.Message);
+            }
+        });
     }
+
+#endif
 
     private bool LoadAllImageCandidates()
     {
@@ -576,7 +627,7 @@ public sealed partial class BookManager
         return true;
     }
 
-    #endregion Image Management
+#endregion Image Management
 
     #region Page Management
 
