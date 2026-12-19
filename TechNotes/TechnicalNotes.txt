@@ -1496,3 +1496,75 @@ public class ColorAccurateWhiteBalance
         };
     }
 }
+-----------
+
+
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
+
+public static class HalationExtensions
+{
+    /// <summary>
+    /// Applies a film halation effect to the image.
+    /// </summary>
+    /// <param name="source">The source image.</param>
+    /// <param name="threshold">Luminance cutoff (0.0 to 1.0) for highlights. Default is 0.85.</param>
+    /// <param name="blurRadius">Spread of the red glow. Default is 15f.</param>
+    /// <param name="intensity">Opacity of the halation glow (0.0 to 1.0). Default is 0.75.</param>
+    public static void ApplyHalation(
+        this Image<Rgba32> source, 
+        float threshold = 0.85f, 
+        float blurRadius = 15f, 
+        float intensity = 0.75f)
+    {
+        // 1. Clone the original image to create the highlight/glow mask
+        using Image<Rgba32> glowLayer = source.Clone();
+
+        // 2. Isolate highlights and tint them red-orange
+        glowLayer.ProcessPixelRows(accessor =>
+        {
+            for (int y = 0; y < accessor.Height; y++)
+            {
+                Span<Rgba32> pixelRow = accessor.GetRowSpan(y);
+
+                for (int x = 0; x < pixelRow.Length; x++)
+                {
+                    ref Rgba32 pixel = ref pixelRow[x];
+
+                    // Calculate relative luminance (0.0 to 1.0)
+                    float luminance = (0.2126f * pixel.R + 0.7152f * pixel.G + 0.0722f * pixel.B) / 255f;
+
+                    if (luminance > threshold)
+                    {
+                        // Smoothly scale the intensity above the threshold
+                        float factor = (luminance - threshold) / (1f - threshold);
+
+                        // Tint towards red-orange (heavy Red, slight Green, no Blue)
+                        pixel.R = (byte)Math.Clamp(255 * factor, 0, 255);
+                        pixel.G = (byte)Math.Clamp(65 * factor, 0, 255); // Adds warm orange core
+                        pixel.B = 0;
+                    }
+                    else
+                    {
+                        // Black out non-highlight areas so they disappear in Screen blend mode
+                        pixel.R = 0;
+                        pixel.G = 0;
+                        pixel.B = 0;
+                    }
+                }
+            }
+        });
+
+        // 3. Apply Gaussian blur to spread the light
+        glowLayer.Mutate(ctx => ctx.GaussianBlur(blurRadius));
+
+        // 4. Blend the glow back onto the original image using Screen mode
+        source.Mutate(ctx => ctx.DrawImage(
+            glowLayer, 
+            PixelColorBlendingMode.Screen, 
+            PixelAlphaCompositionMode.SrcOver, 
+            intensity));
+    }
+}
+
