@@ -70,6 +70,7 @@ public sealed partial class LibraryThumbnailsPanelViewModel :
             {
                 this.ShowAll = true;
                 this.ShowRatingFilter = false;
+                this.ShowRatingControl = false; 
                 this.ShowSearchWidgets = false;
             }
             else

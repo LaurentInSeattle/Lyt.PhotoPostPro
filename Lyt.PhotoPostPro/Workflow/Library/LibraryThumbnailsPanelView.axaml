@@ -76,7 +76,7 @@
 					x:Name="ShowAllSwitch"
 					Orientation="Vertical"
 					Margin="8 0 0 0"
-					IsEnabled="{Binding ShowRatingFilter}"
+					IsVisible="{Binding ShowRatingFilter}"
 					Style="{StaticResource StandardToggleSwitch}"
 					TrueText="{DynamicResource Workflow.Library.Thumbs.ShowAll}"
 					FalseText="{DynamicResource Workflow.Library.Thumbs.ShowStarred}"
@@ -94,6 +94,7 @@
 			</StackPanel>
 			<controls:ExtendedTextBlock
 				Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="1"
+				IsVisible="{Binding ShowRatingFilter}"
 				Text="{DynamicResource Workflow.Library.Thumbs.Filter}"
 				Typography="{StaticResource Medium}"
 				/>
@@ -142,6 +143,7 @@
 			</StackPanel>
 			<controls:ExtendedTextBlock
 				Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="1"
+				IsVisible="{Binding ShowSearchWidgets}"
 				Text="{DynamicResource Workflow.Library.Thumbs.Search}"
 				Typography="{StaticResource Medium}"
 				/>
