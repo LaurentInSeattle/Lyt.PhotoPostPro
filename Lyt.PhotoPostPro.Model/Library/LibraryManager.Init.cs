@@ -1,7 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Model.Library;
 
-using Lyt.Framework.Interfaces.Dispatching;
-
 // To avoid namespace conflicts for 'Path' 
 using System.IO;
 
@@ -143,21 +141,37 @@ public sealed partial class LibraryManager
 
     public void ReloadLibrary(string newLibraryFolderName)
     {
+        bool fallbackToDefault = false;
         if (string.IsNullOrWhiteSpace(newLibraryFolderName))
         {
-            throw new ArgumentException("Library folder name cannot be null or whitespace.", nameof(newLibraryFolderName));
+            fallbackToDefault = true;
+            string msg1 = "Library folder name cannot be null or whitespace: " + nameof(newLibraryFolderName);
+            Debug.WriteLine(msg1);
+            this.logger.Warning(msg1);
         }
 
         var folders = this.model.LibraryFolders;
         if (!folders.IsValid(newLibraryFolderName))
         {
-            throw new ArgumentException($"Library folder name '{newLibraryFolderName}' is not valid.", nameof(newLibraryFolderName));
+            fallbackToDefault = true;
+            string msg2 = string.Format("Library folder name '{0}' is not valid.", nameof(newLibraryFolderName));
+            Debug.WriteLine(msg2);
+            this.logger.Warning(msg2);
         }
 
         // Change library folder and saves for subsequent runs
-        folders.SelectedLibraryFolderName = newLibraryFolderName;
+        if (fallbackToDefault)
+        {
+            // TODO: Message user
+            folders.SelectedLibraryFolderName = LibraryFolder.DefaultLibraryFolderName;
+        }
+        else
+        {
+            folders.SelectedLibraryFolderName = newLibraryFolderName;
+        }
+
         this.SetupLibraryFolderPath();
-        this.model.Save(); 
+        this.model.Save();
 
         // And finally reload here 
         this.IsLoading = true;
@@ -172,6 +186,7 @@ public sealed partial class LibraryManager
         {
             // Invalid : fallback to default 
             libraryFolders.SelectedLibraryFolderName = LibraryFolder.DefaultLibraryFolderName;
+            this.model.Save();
         }
 
         this.libraryFolderPath = libraryFolders.SelectedLibraryFolderPath;
