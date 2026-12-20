@@ -31,5 +31,6 @@ public sealed class LibraryFolder : IEditable
 
     public string Description { get; set; } = string.Empty;
 
-    public bool IsDefault => this.FriendlyName == LibraryFolder.DefaultLibraryFolderName; 
+    public bool IsDefault =>
+        this.FriendlyName.Equals(DefaultLibraryFolderName, StringComparison.InvariantCultureIgnoreCase); 
 }

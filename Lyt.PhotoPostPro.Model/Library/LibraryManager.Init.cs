@@ -150,8 +150,8 @@ public sealed partial class LibraryManager
             this.logger.Warning(msg1);
         }
 
-        var folders = this.model.LibraryFolders;
-        if (!folders.IsValid(newLibraryFolderName))
+        var libraryFolders = this.model.LibraryFolders;
+        if (!libraryFolders.IsValid(newLibraryFolderName))
         {
             fallbackToDefault = true;
             string msg2 = string.Format("Library folder name '{0}' is not valid.", nameof(newLibraryFolderName));
@@ -163,11 +163,14 @@ public sealed partial class LibraryManager
         if (fallbackToDefault)
         {
             // TODO: Message user
-            folders.SelectedLibraryFolderName = LibraryFolder.DefaultLibraryFolderName;
+            libraryFolders.SelectedLibraryFolderName = LibraryFolder.DefaultLibraryFolderName;
+
+            // Remove this library folder from the collection 
+            libraryFolders.RemoveFailedLibraryFolder(newLibraryFolderName); 
         }
         else
         {
-            folders.SelectedLibraryFolderName = newLibraryFolderName;
+            libraryFolders.SelectedLibraryFolderName = newLibraryFolderName;
         }
 
         this.SetupLibraryFolderPath();
@@ -182,9 +185,11 @@ public sealed partial class LibraryManager
     {
         // Setup the library folder path based on the selection in the model's LibraryFolders collection.
         var libraryFolders = this.model.LibraryFolders;
-        if (!libraryFolders.IsValid(libraryFolders.SelectedLibraryFolderName))
+        string selectedLibraryFolder = libraryFolders.SelectedLibraryFolderName; 
+        if (!libraryFolders.IsValid(selectedLibraryFolder))
         {
-            // Invalid : fallback to default 
+            // Invalid : fallback to default and Remove this failed library folder from the collection 
+            libraryFolders.RemoveFailedLibraryFolder(selectedLibraryFolder);
             libraryFolders.SelectedLibraryFolderName = LibraryFolder.DefaultLibraryFolderName;
             this.model.Save();
         }

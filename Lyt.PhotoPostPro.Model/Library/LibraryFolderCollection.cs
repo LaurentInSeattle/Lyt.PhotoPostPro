@@ -131,6 +131,33 @@ public sealed class LibraryFolderCollection
         }
     }
 
+    public bool RemoveFailedLibraryFolder(string friendlyName)
+    {
+        try
+        {
+            var libraryFolder = this.FromFriendlyName(friendlyName);
+            if (libraryFolder is null)
+            {
+                // Cannot delete non existing
+                return false;
+            }
+
+            if (libraryFolder.IsDefault )
+            {
+                // Cannot delete the default library folder
+                return false;
+            }
+
+            this.AvailableLibraryFolders.Remove(libraryFolder);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine("Exception in RemoveFailedLibraryFolder: " + ex.ToString());
+            return false;
+        }
+    }
+
     public bool DeleteLibraryFolder(string friendlyName)
     {
         try
