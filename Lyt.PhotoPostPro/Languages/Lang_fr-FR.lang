@@ -283,7 +283,7 @@
 
     <system:String x:Key="Workflow.Book.Layout">Mise en page</system:String>
 
-    <system:String x:Key="Workflow.Book.SnapGrid">Déclencher la grille</system:String>
+    <system:String x:Key="Workflow.Book.SnapGrid">Grille magnétique</system:String>
 
     <system:String x:Key="Workflow.Book.Hide">Masquer</system:String>
 
@@ -295,7 +295,7 @@
 
     <system:String x:Key="Workflow.Book.AddPageBeforeCurrent">Ajouter une nouvelle page AVANT celle en cours</system:String>
 
-    <system:String x:Key="Workflow.Book.DeleteCurrent">Supprimer la page actuelle</system:String>
+    <system:String x:Key="Workflow.Book.DeleteCurrent">Supprimer la page en cours</system:String>
 
     <system:String x:Key="Workflow.Book.AddPageAfterCurrent">Ajouter une nouvelle page APRÈS celle en cours</system:String>
 
@@ -311,7 +311,7 @@
 
     <system:String x:Key="Workflow.Book.Edit">Édition</system:String>
 
-    <system:String x:Key="Workflow.Book.Generate">Créer un album de photos PDF</system:String>
+    <system:String x:Key="Workflow.Book.Generate">Créer l'album photo en PDF</system:String>
 
     <system:String x:Key="Workflow.Book.Display">Affichage: 220 dpi</system:String>
 
@@ -319,7 +319,7 @@
 
     <system:String x:Key="Workflow.Book.Navigate">Naviguez vers le dossier contenant l'album photo PDF</system:String>
 
-    <system:String x:Key="Workflow.Book.DocumentGeneration">Créer un livre photo</system:String>
+    <system:String x:Key="Workflow.Book.DocumentGeneration">Créer l'album photo</system:String>
 
     <system:String x:Key="Workflow.Book.Bold">Gras</system:String>
 

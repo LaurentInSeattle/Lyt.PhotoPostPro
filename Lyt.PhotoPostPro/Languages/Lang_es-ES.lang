@@ -277,13 +277,13 @@
 
     <system:String x:Key="Workflow.Book.TextStyles">Estilos de texto</system:String>
 
-    <system:String x:Key="Workflow.Book.SinglePage">Página</system:String>
+    <system:String x:Key="Workflow.Book.SinglePage">Página única</system:String>
 
-    <system:String x:Key="Workflow.Book.Opposites">Páginas enfrentadas</system:String>
+    <system:String x:Key="Workflow.Book.Opposites">Enfrentadas</system:String>
 
     <system:String x:Key="Workflow.Book.Layout">Diseño</system:String>
 
-    <system:String x:Key="Workflow.Book.SnapGrid">Ajustar a la cuadrícula</system:String>
+    <system:String x:Key="Workflow.Book.SnapGrid">Cuadrícula</system:String>
 
     <system:String x:Key="Workflow.Book.Hide">Ocultar</system:String>
 

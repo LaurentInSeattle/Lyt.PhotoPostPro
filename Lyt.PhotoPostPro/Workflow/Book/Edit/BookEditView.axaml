@@ -307,19 +307,25 @@
 							<Grid.ColumnDefinitions>
 								<!-- Spacer -->
 								<ColumnDefinition Width="8" />
-								<!-- Layout-->
-								<ColumnDefinition Width="160" />
+								<!-- Expand 1 -->
+								<ColumnDefinition Width="{Binding ExpandGridLength}" />
+								<!-- Layout 2 -->
+								<ColumnDefinition Width="{Binding LayoutGridLength}" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="{Binding SpacerGridLength}" />
+								<!-- Page Options 4 -->
+								<ColumnDefinition Width="{Binding PageOptionsGridLength}" />
+								<!-- Spacer -->
+								<ColumnDefinition Width="{Binding SpacerGridLength}" />
+								<!-- Collapse 6 -->
+								<ColumnDefinition Width="{Binding CollapseGridLength}" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
-								<!-- Page Options -->
-								<ColumnDefinition Width="500" />
-								<!-- Spacer -->
-								<ColumnDefinition Width="20" />
-								<!-- Pages Edit-->
+								<!-- Pages Edit 8 -->
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
-								<!-- Slots  -->
+								<!-- Slots  10 -->
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
@@ -330,34 +336,53 @@
 								<!-- Preview-->
 								<ColumnDefinition Width="360" />
 							</Grid.ColumnDefinitions>
+							<glyphs:GlyphButton
+								Grid.Row="0" Grid.Column="1"
+								IsVisible="{Binding !IsToolbarExpanded}"
+								Style="{StaticResource PanelIconButton}"
+								Layout="IconOnly"
+								GlyphSource="chevron_right"
+								GlyphStrokeThickness="0.1"
+								Command="{Binding OnExpand}"
+								Width="60" Height="44" 
+								Margin="0"
+								/>
+							<controls:ExtendedTextBlock
+								Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="1"
+								Text=" + "
+								Typography="{StaticResource Medium}"
+								/>
 							<toggle:ToggleSwitch
 								x:Name="ModeSwitch"
-								Grid.Row="0" Grid.Column="1"
+								IsVisible="{Binding IsToolbarExpanded}"
+								Grid.Row="0" Grid.Column="2"
 								Style="{StaticResource StandardToggleSwitch}"
 								Orientation="Vertical"
-								Height="72" Width="160"
+								Height="72" Width="180"
 								TrueText="{DynamicResource Workflow.Book.SinglePage}"
 								FalseText="{DynamicResource Workflow.Book.Opposites}"
 								HorizontalAlignment="Center" VerticalAlignment="Center"
 								Value="{Binding IsSingleImageMode}"
 								/>
 							<controls:ExtendedTextBlock
-								Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="2" Grid.ColumnSpan="1" Grid.Row="1"
+								IsVisible="{Binding IsToolbarExpanded}"
 								Text="{DynamicResource Workflow.Book.Layout}"
 								Typography="{StaticResource Medium}"
 								/>
 							<StackPanel
-								Grid.Row="0" Grid.Column="3"
+								Grid.Row="0" Grid.Column="4"
 								Orientation="Horizontal"
+								IsVisible="{Binding IsToolbarExpanded}"
 								> 
 								<toggle:ToggleSwitch
 									x:Name="ShowGridLinesSwitch"
-									Margin="0"
+									Margin="8"
 									Style="{StaticResource StandardToggleSwitch}"
 									TrueText="{DynamicResource Workflow.Book.SnapGrid}"
 									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
-									Height="72" Width="160"
+									Height="72" Width="180"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowGridLines}"
 									/>
@@ -369,7 +394,7 @@
 									TrueText="{DynamicResource Workflow.Book.Binding}"
 									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
-									Height="72" Width="160"
+									Height="72" Width="180"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowBindingArea}"
 									/>
@@ -380,20 +405,40 @@
 									TrueText="{DynamicResource Workflow.Book.SafeArea}"
 									FalseText="{DynamicResource Workflow.Book.Hide}"
 									Orientation="Vertical"
-									Height="72" Width="160"
+									Height="72" Width="180"
 									HorizontalAlignment="Center" VerticalAlignment="Center"
 									Value="{Binding ShowSafeArea}"
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="4" Grid.ColumnSpan="1" Grid.Row="1"
+								IsVisible="{Binding IsToolbarExpanded}"
 								Text="{DynamicResource Workflow.Book.DisplayOptions}"
+								Typography="{StaticResource Medium}"
+								/>
+
+							<!-- Collapse --> 
+							<glyphs:GlyphButton
+								Grid.Column="6" 
+								IsVisible="{Binding IsToolbarExpanded}"
+								Style="{StaticResource PanelIconButton}"
+								Layout="IconOnly"
+								GlyphSource="chevron_left"
+								GlyphStrokeThickness="0.1"
+								Command="{Binding OnCollapse}"
+								Width="60" Height="44" 
+								Margin="0"
+								/>
+							<controls:ExtendedTextBlock
+								Grid.Column="6" Grid.ColumnSpan="1" Grid.Row="1"
+								IsVisible="{Binding IsToolbarExpanded}"
+								Text=" - "
 								Typography="{StaticResource Medium}"
 								/>
 
 							<!-- Pages --> 
 							<StackPanel
-								Grid.Row="0" Grid.Column="5"
+								Grid.Row="0" Grid.Column="8"
 								Orientation="Horizontal"
 								>
 								<glyphs:GlyphButton
@@ -429,14 +474,14 @@
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="8" Grid.ColumnSpan="1" Grid.Row="1"
 								Text="Pages"
 								Typography="{StaticResource Medium}"
 								/>
 
 							<!-- Add Slots --> 
 							<StackPanel
-								Grid.Row="0" Grid.Column="7"
+								Grid.Row="0" Grid.Column="10"
 								Orientation="Horizontal"
 								>
 								<glyphs:GlyphButton
@@ -471,14 +516,14 @@
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="7" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="10" Grid.ColumnSpan="1" Grid.Row="1"
 								Text="Add"
 								Typography="{StaticResource Medium}"
 								/>
 
 							<!-- Edit Slots --> 
 							<StackPanel
-								Grid.Row="0" Grid.Column="9"
+								Grid.Row="0" Grid.Column="12"
 								Orientation="Horizontal"
 								>
 								<glyphs:GlyphButton
@@ -504,13 +549,13 @@
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="9" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="12" Grid.ColumnSpan="1" Grid.Row="1"
 								Text="{DynamicResource Workflow.Book.Edit}"
 								Typography="{StaticResource Medium}"
 								/>
 
 							<StackPanel
-								Grid.Row="0" Grid.Column="11"
+								Grid.Row="0" Grid.Column="14"
 								Orientation="Horizontal"
 								>
 								<progress:ProgressRing
@@ -552,7 +597,7 @@
 									/>
 							</StackPanel>
 							<controls:ExtendedTextBlock
-								Grid.Column="11" Grid.ColumnSpan="1" Grid.Row="1"
+								Grid.Column="14" Grid.ColumnSpan="1" Grid.Row="1"
 								Text="{DynamicResource Workflow.Book.DocumentGeneration}"
 								Typography="{StaticResource Medium}"
 								/>

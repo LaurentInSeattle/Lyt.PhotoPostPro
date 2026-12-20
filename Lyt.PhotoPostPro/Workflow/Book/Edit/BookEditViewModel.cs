@@ -17,6 +17,8 @@ public partial class BookEditViewModel :
     private readonly PhotoPostProModel model;
     private readonly IToaster toaster;
 
+    private bool isToolbarExpanded ; 
+
     [ObservableProperty]
     public partial bool DocumentIsOpened { get; set; }
 
@@ -93,6 +95,25 @@ public partial class BookEditViewModel :
     [ObservableProperty]
     public partial bool ImportSpinnerIsActive { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsToolbarExpanded { get; set; }
+
+    [ObservableProperty]
+    public partial GridLength ExpandGridLength { get; set; }
+
+    [ObservableProperty]
+    public partial GridLength LayoutGridLength { get; set; }
+
+    [ObservableProperty]
+    public partial GridLength SpacerGridLength { get; set; }
+
+    [ObservableProperty]
+    public partial GridLength PageOptionsGridLength { get; set; }
+
+    [ObservableProperty]
+    public partial GridLength CollapseGridLength { get; set; }
+
+
     public BookEditViewModel(PhotoPostProModel model, IToaster toaster)
     {
         this.model = model;
@@ -110,6 +131,7 @@ public partial class BookEditViewModel :
         this.LoadBook();
         this.LoadImageCandidates();
         this.StylingPanelViewModel.UpdateStylesList();
+        this.OnExpand(); 
 
         // We are potentially about to launch heavy stuff, so clean up while we still can
         // We have about at least one second for Drag and drop to happen 
@@ -602,6 +624,28 @@ public partial class BookEditViewModel :
                 }
             }
         }
+    }
+
+    [RelayCommand]
+    public void OnExpand() => this.ExpandToolbar(expand: true); 
+
+    [RelayCommand]
+    public void OnCollapse() => this.ExpandToolbar(expand: false); 
+
+    private void ExpandToolbar(bool expand)
+    {
+        this.IsToolbarExpanded = expand;
+        var zeroGridLength = new GridLength(0.0, GridUnitType.Pixel);
+        var buttonGridLength = new GridLength(72.0, GridUnitType.Pixel);
+        var spacerGridLength = new GridLength(20.0, GridUnitType.Pixel);
+        var layoutGridLength = new GridLength(180.0, GridUnitType.Pixel);
+        var pageOptionsGridLength = new GridLength(570.0, GridUnitType.Pixel);
+
+        this.ExpandGridLength = !expand ? buttonGridLength : zeroGridLength;
+        this.CollapseGridLength = expand ? buttonGridLength : zeroGridLength;
+        this.LayoutGridLength = expand ? layoutGridLength : zeroGridLength;
+        this.SpacerGridLength = expand ? spacerGridLength : zeroGridLength;
+        this.PageOptionsGridLength = expand ? pageOptionsGridLength : zeroGridLength; 
     }
 
     [RelayCommand]
