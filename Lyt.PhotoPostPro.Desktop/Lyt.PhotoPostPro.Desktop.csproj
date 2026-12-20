@@ -9,6 +9,11 @@
     <ApplicationIcon>ppp.ico</ApplicationIcon>
     <PublishAot>true</PublishAot>
     <Platforms>x64</Platforms>
+
+    <!-- Enable IL Trimming -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>link</TrimMode>
+  
   </PropertyGroup>
 
   <ItemGroup>
