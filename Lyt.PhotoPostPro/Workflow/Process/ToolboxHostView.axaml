@@ -18,7 +18,6 @@
 			Opacity="0.3"
 			/>
 		<Grid
-			Margin="6 2 6 2"
 			> 
 			<Grid.RowDefinitions>
 				<RowDefinition Height="{StaticResource Size.Title}" /> <!-- Title --> 
@@ -28,19 +27,25 @@
 			</Grid.RowDefinitions>
 			<TextBlock
 				Grid.Row="0" 
+				Margin="6 2 6 2"
 				Text="{Binding Title}"
 				Theme="{StaticResource H2}"
 				TextAlignment="Left" HorizontalAlignment="Left" VerticalAlignment="Center"
 				/>
 
 			<!-- Content Grid --> 
-			<Grid x:Name="ContentGrid" Grid.Row="1" /> 
+			<Grid 
+				x:Name="ContentGrid" 
+				Grid.Row="1" 
+				Margin="6 2 6 2"
+				/> 
 
 			<!-- Workflow Buttons Grid --> 
 			<Grid
 				Grid.Row="3" 
 				HorizontalAlignment="Stretch"
 				Height="{StaticResource Dbl.WfNav}"
+				Margin="4 2 4 2"
 				>
 				<Grid.ColumnDefinitions> 
 					<ColumnDefinition Width="*" />
@@ -50,6 +55,8 @@
 				<glyphs:GlyphButton
 					Grid.Column="0"
 					Style="{StaticResource ControlIconButton}"
+					Margin="0 0 4 0"
+					Width="130"
 					IsDisabled="{Binding BackIsDisabled}"
 					GlyphSource="chevron_left"
 					Text="{DynamicResource Workflow.Back}"
@@ -58,6 +65,8 @@
 				<glyphs:GlyphButton
 					Grid.Column="1"
 					Style="{StaticResource ControlIconButton}"
+					Margin="0"
+					Width="130"
 					IsDisabled="{Binding ResetIsDisabled}"
 					GlyphSource="arrow_undo"
 					Text="{DynamicResource Workflow.Reset}"
@@ -66,6 +75,8 @@
 				<glyphs:GlyphButton
 					Grid.Column="2"
 					Style="{StaticResource ControlIconButton}"
+					Margin="4 0 0 0"
+					Width="130"
 					IsDisabled="{Binding NextIsDisabled}"
 					Layout="IconTextLeftSide"
 					GlyphSource="chevron_right"
