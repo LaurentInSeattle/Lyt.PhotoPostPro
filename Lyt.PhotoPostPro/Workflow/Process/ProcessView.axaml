@@ -9,7 +9,6 @@
 	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 	mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 
-	xmlns:controls="clr-namespace:Lyt.PhotoPostPro.Controls"
 	xmlns:hist="clr-namespace:Lyt.PhotoPostPro.Panes.HistogramPane"
 	xmlns:meta="using:Lyt.PhotoPostPro.Panes.MetadataPane"
 
@@ -51,10 +50,18 @@
 			Fill="#60000020"
 			Grid.Column="1" Grid.Row="0" Grid.RowSpan="999"
 			/>
+		<hist:HistogramView
+			x:Name="Histograms"
+			Grid.Column="1" Grid.Row="0" Grid.RowSpan="999"
+			VerticalAlignment="Bottom" HorizontalAlignment="Stretch"
+			DataContext="{Binding HistogramViewModel}"
+			Margin="0 0 0 4"
+			/>
 		<StackPanel
 			Orientation="Vertical"
 			Grid.Column="1" Grid.Row="0" Grid.RowSpan="999"
 			VerticalAlignment="Top" HorizontalAlignment="Stretch"
+			ZIndex="999"
 			> 
 			<vm:ToolboxHostView
 				x:Name="ToolboxHostView"
@@ -65,17 +72,6 @@
 				IsVisible="True"
 				DataContext="{Binding MetadataViewModel}"
 				Margin="4 12 4 0"
-				/>
-		</StackPanel>
-		<StackPanel
-			Orientation="Vertical"
-			Grid.Column="1" Grid.Row="0" Grid.RowSpan="999"
-			VerticalAlignment="Bottom" HorizontalAlignment="Stretch"
-			>
-			<hist:HistogramView
-				x:Name="Histograms"
-				DataContext="{Binding HistogramViewModel}"
-				Margin="0 0 0 4"
 				/>
 		</StackPanel>
 	</Grid>

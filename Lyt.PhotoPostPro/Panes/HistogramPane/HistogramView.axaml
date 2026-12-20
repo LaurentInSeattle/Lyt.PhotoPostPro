@@ -19,23 +19,23 @@
 		> 
 		<controls:HistogramImageControl
 			x:Name="HistogramImageControlRed"
-			Margin="2"
+			Margin="0 0 1 0"
 			IsVisible="{Binding HistogramIsVisible}"
 			/>
 		<controls:HistogramImageControl
 			x:Name="HistogramImageControlGreen"
-			Margin="2"
+			Margin="0 2 1 0"
 			IsVisible="{Binding HistogramIsVisible}"
 			/>
 		<controls:HistogramImageControl
 			x:Name="HistogramImageControlBlue"
-			Margin="2"
+			Margin="0 2 1 0"
 			IsVisible="{Binding HistogramIsVisible}"
 			/>
 		<!-- This one stays always visible --> 
 		<controls:HistogramImageControl
 			x:Name="HistogramImageControlLuminosity"
-			Margin="2"
+			Margin="0 2 1 0"
 			/>
 	</StackPanel>
 </UserControl>

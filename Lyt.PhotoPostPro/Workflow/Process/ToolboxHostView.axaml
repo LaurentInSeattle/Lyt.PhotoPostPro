@@ -11,7 +11,9 @@
 
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
 	>
-	<Grid >
+	<Grid 
+		Background="#C0000020"
+		>
 		<Rectangle 
 			Stroke="{StaticResource LightAqua_1_100}"
 			StrokeThickness="1"
