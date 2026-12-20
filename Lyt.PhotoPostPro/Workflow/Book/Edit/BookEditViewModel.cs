@@ -17,8 +17,6 @@ public partial class BookEditViewModel :
     private readonly PhotoPostProModel model;
     private readonly IToaster toaster;
 
-    private bool isToolbarExpanded ; 
-
     [ObservableProperty]
     public partial bool DocumentIsOpened { get; set; }
 
