@@ -36,6 +36,12 @@ public sealed partial class PhotoPostProModel : ModelBase
             return false;
         }
 
+        if ( existing.IsDefault)
+        {
+            message = "Tools.Editor.Validation.CantDeleteDefaultLibrary";
+            return false;
+        }
+
         try
         {
             this.LibraryFolders.AvailableLibraryFolders.Remove(existing);

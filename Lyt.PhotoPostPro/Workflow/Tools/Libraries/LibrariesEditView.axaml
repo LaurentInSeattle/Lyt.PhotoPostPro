@@ -102,7 +102,7 @@
 			Margin="0"
 			/>
 		<TextBlock
-			Grid.Row="12"  Grid.Column="1" Grid.ColumnSpan="2" 
+			Grid.Row="5"  Grid.Column="1" Grid.ColumnSpan="2" 
 			Text="{Binding ValidationMessage}"
 			Theme="{StaticResource ValidationError}"
 			TextAlignment="Center"
