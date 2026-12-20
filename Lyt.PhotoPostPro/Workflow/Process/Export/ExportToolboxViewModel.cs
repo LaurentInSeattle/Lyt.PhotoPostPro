@@ -18,6 +18,9 @@ public sealed partial class ExportToolboxViewModel : ToolboxViewModel<ExportTool
 
     [ObservableProperty]
     public partial int Rating { get; set; }
+    
+    [ObservableProperty]
+    public partial bool NothingExportedYet { get; set; }
 
     [ObservableProperty]
     public partial bool IsExporting { get; set; }
@@ -39,6 +42,7 @@ public sealed partial class ExportToolboxViewModel : ToolboxViewModel<ExportTool
         base.Activate(activationParameters);
 
         this.hasExported = false;
+        this.NothingExportedYet = true; 
         this.IsNavigateButtonDisabled = true;
         this.IsAddToPhotoBookButtonDisabled = true; 
         With.Flag(ref this.isInitializing, () =>
@@ -87,6 +91,7 @@ public sealed partial class ExportToolboxViewModel : ToolboxViewModel<ExportTool
                     this.SpinWait(start: false);
                     this.IsExporting = false;
                     this.hasExported = true;
+                    this.NothingExportedYet = false; 
                     this.IsNavigateButtonDisabled = false;
                     var photobook = this.model.BookManager.CurrentBook; 
                     if ( photobook is null)

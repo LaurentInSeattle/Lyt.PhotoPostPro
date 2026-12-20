@@ -64,6 +64,14 @@
 			Width="380" Height="44"
 			HorizontalAlignment="Center" VerticalAlignment="Stretch"
 	    	/>
+		<TextBlock
+			Grid.Row="7" 
+			IsVisible="{Binding NothingExportedYet}"
+			Text="Nothing Exported Yet!"
+			Theme="{StaticResource VeryLarge}"
+			Foreground="{StaticResource OrangePeel_1_100}"
+			TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"
+			/>
 		<shared:SpinView
 			Grid.Row="4" Grid.RowSpan="6"
 			DataContext="{Binding SpinViewModel}"
