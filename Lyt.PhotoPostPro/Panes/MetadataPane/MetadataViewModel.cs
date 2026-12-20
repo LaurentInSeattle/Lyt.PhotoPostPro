@@ -150,18 +150,16 @@ public sealed partial class MetadataViewModel :
         this.FullPath = metadata.FullPath.Replace(sep, sepSpace);
         var localDT = metadata.FileDateUTC.ToLocalTime();
 
+        (string date, string time) = this.Localizer.DateTimeStrings(localDT); 
         string fileCreatedFmt = this.Localize("Metadata.FileCreatedFmt");
-        this.FileDateTime =
-            string.Format(fileCreatedFmt, localDT.ToLongDateString(), localDT.ToLongTimeString());
-
+        this.FileDateTime = string.Format(fileCreatedFmt, date, time);
         this.HasExif = metadata.HasExifMetadata;
         if (this.HasExif)
         {
             this.MakeModel = metadata.Make + " " + metadata.Model;
-
+            (date, time) = this.Localizer.DateTimeStrings(metadata.Captured);
             string fileCapturedFmt = this.Localize("Metadata.FileCapturedFmt");
-            this.Captured =
-                string.Format(fileCapturedFmt, metadata.Captured.ToLongDateString(), metadata.Captured.ToLongTimeString());
+            this.Captured =string.Format(fileCapturedFmt, date, time);
             string aperture = this.Localize("Metadata.Aperture");
             this.Aperture = aperture + " " + metadata.Aperture;
             string isoSpeed = this.Localize("Metadata.ISOSpeed");

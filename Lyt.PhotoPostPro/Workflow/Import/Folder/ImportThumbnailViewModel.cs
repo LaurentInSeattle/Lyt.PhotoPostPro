@@ -85,30 +85,16 @@ public sealed partial class ImportThumbnailViewModel :
 
         if (this.Metadata.HasExifMetadata)
         {
-            var captured = this.Metadata.Captured;
-            this.Details = captured.ToLongDateString() + " " + captured.ToShortTimeString();
+            (string date, string time) = this.Localizer.DateTimeStrings(this.Metadata.Captured);
+            this.Details = date + " " + time;
         }
     }
 
     //internal void ShowDeselected(Model.GameObjects.Game game)
     //{
-    //    if (this.Game == game)
-    //    {
-    //        return;
-    //    }
-
-    //    if (this.IsBound)
-    //    {
-    //        this.View.Deselect();
-    //    }
     //}
 
     //internal void ShowSelected()
     //{
-    //    if (this.IsBound)
-    //    {
-    //        this.View.Select();
-    //    }
     //}
 }
-

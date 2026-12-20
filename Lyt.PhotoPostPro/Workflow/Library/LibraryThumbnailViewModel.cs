@@ -86,15 +86,14 @@ public sealed partial class LibraryThumbnailViewModel :
 
         if (this.Metadata.HasExifMetadata)
         {
-            var captured = this.Metadata.Captured;
-            this.Details = captured.ToLongDateString() + " " + captured.ToShortTimeString();
+            (string date, string time) = this.Localizer.DateTimeStrings(this.Metadata.Captured); 
+            this.Details = date + " " + time;
         }
         else
         {
-            var fileDate = this.Metadata.FileDateUTC;
+            (string date, string time) = this.Localizer.DateTimeStrings(this.Metadata.FileDateUTC);
             string fileLabel = this.Localize("Workflow.Library.Thumbnail.File");
-            this.Details =
-                string.Format("{0} {1} {2}", fileLabel, fileDate.ToLongDateString(), fileDate.ToShortTimeString());
+            this.Details = string.Format("{0} {1} {2}", fileLabel, date, time);
         }
     }
 
@@ -107,24 +106,9 @@ public sealed partial class LibraryThumbnailViewModel :
 
     //internal void ShowDeselected(Model.GameObjects.Game game)
     //{
-    //    if (this.Game == game)
-    //    {
-    //        return;
-    //    }
-
-    //    if (this.IsBound)
-    //    {
-    //        this.View.Deselect();
-    //    }
     //}
 
     //internal void ShowSelected()
     //{
-    //    if (this.IsBound)
-    //    {
-    //        this.View.Select();
-    //    }
     //}
-
 }
-
