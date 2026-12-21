@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro.Shell;
 
+using Lyt.Avalonia.Mvvm.Notifying;
+
 public sealed partial class ShellViewModel
     : ViewModel<ShellView>,
     IRecipient<ToolbarCommandMessage>,
@@ -7,6 +9,7 @@ public sealed partial class ShellViewModel
 {
     private readonly PhotoPostProModel model;
     private readonly Fullscreen fullscreen;
+    private readonly INotify notifier;
     private readonly IToaster toaster;
     private readonly IAnimationService animationService;
     private readonly IDialogService dialogService;
@@ -14,15 +17,21 @@ public sealed partial class ShellViewModel
     private ViewSelector<ActivatedView>? viewSelector;
     private bool isFirstActivation;
 
+    [ObservableProperty]
+    public partial NotificationsPanelViewModel NotificationsPanelViewModel { get; set; }
+
     public ShellViewModel(
         PhotoPostProModel photoPostProModel,
-        IToaster toaster, IAnimationService animationService, IDialogService dialogService)
+        INotify notifier, IToaster toaster, IAnimationService animationService, IDialogService dialogService)
     {
         this.model = photoPostProModel;
         this.model.CameraManager.Initialize(App.MtpService);
+        this.notifier = notifier; 
         this.toaster = toaster;
         this.animationService = animationService;
         this.dialogService = dialogService;
+
+        this.NotificationsPanelViewModel = new(); 
 
         this.fullscreen = new Fullscreen(App.MainWindow);
         this.MouseMonitor = new Mouse();
@@ -123,6 +132,8 @@ public sealed partial class ShellViewModel
         HotKeys.Instance.Set(this.View);
 
         this.Logger.Debug("OnViewLoaded complete");
+
+        this.notifier.Notify("Ready!", "Ready!"); 
 
         // #if LYT_DEBUG
         //Schedule.OnUiThread(

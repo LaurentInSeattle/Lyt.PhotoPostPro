@@ -66,6 +66,7 @@ global using Lyt.Framework.Interfaces.Localizing;
 global using Lyt.Framework.Interfaces.Logging;
 global using Lyt.Framework.Interfaces.Messaging;
 global using Lyt.Framework.Interfaces.Modeling;
+global using Lyt.Framework.Interfaces.Notifying;
 global using Lyt.Framework.Interfaces.Profiling;
 global using Lyt.Framework.Interfaces.Randomizing;
 global using Lyt.Framework.Interfaces.Dispatching;

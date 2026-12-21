@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro;
 
+using Lyt.Avalonia.Mvvm.Notifying;
+
 public partial class App : ApplicationBase
 {
     public const string Organization = "Lyt";
@@ -199,6 +201,7 @@ public partial class App : ApplicationBase
                 _ = services.AddSingleton<IDispatch, Dispatch>();
                 _ = services.AddSingleton<IProfiler, Profiler>();
                 _ = services.AddSingleton<IToaster, Toaster>();
+                _ = services.AddSingleton<INotify, Notifyer>();
                 _ = services.AddSingleton<IRandomizer, Randomizer>();
 
                 registeredServices = services; 
