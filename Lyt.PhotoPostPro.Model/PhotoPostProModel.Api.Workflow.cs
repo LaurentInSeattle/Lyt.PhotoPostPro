@@ -107,6 +107,7 @@ public sealed partial class PhotoPostProModel : ModelBase
                     this.FileUidString,
                     new ProcessParameters());
             this.CurrentWorkflow = workflow;
+            this.UpdateUnratedFolderTree(metadata);
             this.UpdateEditedFolderTree(metadata);
             return true;
         }
@@ -143,6 +144,7 @@ public sealed partial class PhotoPostProModel : ModelBase
             }
 
             this.CurrentWorkflow = processWorkflow;
+            this.UpdateUnratedFolderTree(metadata);
             this.UpdateEditedFolderTree(metadata);
             return true;
         }
@@ -151,6 +153,17 @@ public sealed partial class PhotoPostProModel : ModelBase
             Debug.WriteLine(ex);
             return false;
         }
+    }
+
+    private void UpdateUnratedFolderTree(Metadata metadata)
+    {
+        var folderTree = this.LibraryManager.UnratedFolderTree;
+        if (folderTree is null)
+        {
+            return;
+        }
+
+        folderTree.UpdateForUnrated(metadata);
     }
 
     private void UpdateEditedFolderTree(Metadata metadata)

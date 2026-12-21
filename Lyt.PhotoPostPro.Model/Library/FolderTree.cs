@@ -294,6 +294,12 @@ public sealed class FolderTree
         this.Cleanup(); 
     }
 
+    internal void UpdateForUnrated(Metadata metadata)
+    {
+        string filePath = metadata.MetadataFullPath();
+        this.Remove(filePath);
+    }
+
     internal void UpdateForEdits(Metadata metadata)
     {
         string filePath = metadata.MetadataFullPath();

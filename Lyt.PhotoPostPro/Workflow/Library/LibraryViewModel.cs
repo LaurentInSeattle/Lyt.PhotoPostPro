@@ -593,6 +593,11 @@ public sealed partial class LibraryViewModel :
         }
 
         var metadata = this.selectedLibraryThumbnailViewModel.Metadata;
+        if ( this.selectedViewing == Viewing.Unrated)
+        {
+            this.LibraryThumbnailsPanelViewModel.Remove(this.selectedLibraryThumbnailViewModel);
+        }
+
         this.ProcessLibraryImage(metadata);
     }
 
