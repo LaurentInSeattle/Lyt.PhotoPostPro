@@ -86,6 +86,7 @@
     <File Path="TechNotes/TechnicalNotes.txt" />
   </Folder>
   <Folder Name="/Tools/">
+    <File Path="Tools/DEBUG_PppLanguages.json" />
     <File Path="Tools/Lyt.Translator.Cli.exe" />
     <File Path="Tools/PppLanguages.json" />
     <File Path="Tools/prebuild.bat" />
