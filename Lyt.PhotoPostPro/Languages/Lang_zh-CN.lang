@@ -9,6 +9,8 @@
 
     <system:String x:Key="Toast.Error">错误</system:String>
 
+    <system:String x:Key="Shell.ShortAppName">相片叛乱</system:String>
+
     <system:String x:Key="Shell.AppName">Photo Rebel - 照片后期处理</system:String>
 
     <system:String x:Key="Shell.About">关于...</system:String>

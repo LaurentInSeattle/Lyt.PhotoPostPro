@@ -9,6 +9,8 @@
 
     <system:String x:Key="Toast.Error">Erro</system:String>
 
+    <system:String x:Key="Shell.ShortAppName">Foto Rebelde</system:String>
+
     <system:String x:Key="Shell.AppName">Photo Rebel - Processamento de Postagem de Fotos</system:String>
 
     <system:String x:Key="Shell.About">Sobre...</system:String>

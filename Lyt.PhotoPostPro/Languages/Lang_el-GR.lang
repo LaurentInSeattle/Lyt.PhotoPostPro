@@ -9,6 +9,8 @@
 
     <system:String x:Key="Toast.Error">Σφάλμα</system:String>
 
+    <system:String x:Key="Shell.ShortAppName">Επανάληψη φωτογραφιών</system:String>
+
     <system:String x:Key="Shell.AppName">Photo Rebel - Επεξεργασία ανάρτησης φωτογραφιών</system:String>
 
     <system:String x:Key="Shell.About">Για...</system:String>
