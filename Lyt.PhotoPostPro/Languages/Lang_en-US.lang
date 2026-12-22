@@ -38,6 +38,7 @@
 	<system:String x:Key="Toast.Error">Error</system:String>
 
 	<!-- Shell -->
+	<system:String x:Key="Shell.ShortAppName">Photo Rebel</system:String>
 	<system:String x:Key="Shell.AppName">Photo Rebel - Photo Post Processing</system:String>
 	<system:String x:Key="Shell.About">About...</system:String>
 	<system:String x:Key="Shell.Play">Play</system:String>

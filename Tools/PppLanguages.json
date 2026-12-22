@@ -6,6 +6,7 @@
     "FolderPath": "..\\Lyt.PhotoPostPro\\Languages",
     "SourceFile": "Lang_en-US.lang",
     "TargetFileFormat": "Lang_{0}.lang",
+    "VerifiedTargetFileFormat": "Lang_{0}_Verified.lang",
     "SourceLanguageCultureKey": "en-US",
     "TargetLanguagesCultureKeys": [
         "pt-PT",
