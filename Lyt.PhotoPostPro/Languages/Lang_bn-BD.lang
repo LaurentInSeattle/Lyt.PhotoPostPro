@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">পরবর্তী</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">প্রচ্ছদ</system:String>
+
+    <system:String x:Key="Workflow.Process.After">পরে</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">নিষ্ক্রিয়</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">সোজা করুন</system:String>

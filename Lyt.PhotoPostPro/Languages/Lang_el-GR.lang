@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">Επόμενος</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">Πριν</system:String>
+
+    <system:String x:Key="Workflow.Process.After">Μετά</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">Προσανατολισμός</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">Ίσιωμα</system:String>

@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">ต่อไป</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">ก่อน</system:String>
+
+    <system:String x:Key="Workflow.Process.After">หลัง</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">เอเชีย</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">ตรง</system:String>

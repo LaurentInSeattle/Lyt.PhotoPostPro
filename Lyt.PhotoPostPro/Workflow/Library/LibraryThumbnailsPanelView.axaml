@@ -34,6 +34,7 @@
 				<RowDefinition Height="72" /> <!-- controls -->
 				<RowDefinition Height="16" /> <!-- Extended Text Blocks -->
 				<RowDefinition Height="4" /> <!-- Spacer -->
+				<RowDefinition Height="4" /> <!-- Spacer -->
 			</Grid.RowDefinitions>
 			<Grid.ColumnDefinitions>
 				<!-- Spacer -->

@@ -1,6 +1,7 @@
 <!-- No Compiled  Bindings --> 
 <UserControl 
 	x:Class="Lyt.PhotoPostPro.Workflow.Process.Shared.BeforeAfterView"
+	xmlns:vm="clr-namespace:Lyt.PhotoPostPro.Workflow.Process"
 
 	xmlns="https://github.com/avaloniaui"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -9,7 +10,6 @@
 	mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 
 	xmlns:images="clr-namespace:Lyt.Avalonia.Controls.Images;assembly=Lyt.Avalonia.Controls"
-	xmlns:vm="clr-namespace:Lyt.PhotoPostPro.Workflow.Process"
 	>
 	<Grid> 
 		<Grid		
@@ -38,6 +38,14 @@
 				ConstrainZoomOutToFitLevel="True"
 				SelectionMode="None"
 				/>
+			<TextBlock
+				Grid.Column="1" Grid.Row="1"
+				Theme="{StaticResource Large}"
+				Text="{DynamicResource Workflow.Process.Before}"
+				HorizontalAlignment="Left" VerticalAlignment="Top"
+				Margin="24"
+				Opacity="0.8"
+				/>
 			<GridSplitter
 				x:Name="VerticalSplitter"
 				Classes="wide"
@@ -60,6 +68,14 @@
 				AutoZoomToFit="True"
 				ConstrainZoomOutToFitLevel="True"
 				SelectionMode="None"
+				/>
+			<TextBlock
+				Grid.Column="3" Grid.Row="1"
+				Theme="{StaticResource Large}"
+				Text="{DynamicResource Workflow.Process.After}"
+				HorizontalAlignment="Right" VerticalAlignment="Top"
+				Margin="24"
+				Opacity="0.8"
 				/>
 		</Grid>
 		<Grid		
@@ -88,6 +104,14 @@
 				ConstrainZoomOutToFitLevel="True"
 				SelectionMode="None"
 				/>
+			<TextBlock
+				Grid.Column="1" Grid.Row="1"
+				Theme="{StaticResource Large}"
+				Text="{DynamicResource Workflow.Process.Before}"
+				HorizontalAlignment="Left" VerticalAlignment="Top"
+				Opacity="0.8"
+				Margin="24"
+				/>
 			<GridSplitter
 				x:Name="HorizontalSplitter"
 				Classes="thick"
@@ -110,6 +134,14 @@
 				AutoZoomToFit="True"
 				ConstrainZoomOutToFitLevel="True"
 				SelectionMode="None"
+				/>
+			<TextBlock
+				Grid.Column="1" Grid.Row="3"
+				Theme="{StaticResource Large}"
+				Text="{DynamicResource Workflow.Process.After}"
+				HorizontalAlignment="Left" VerticalAlignment="Bottom"
+				Margin="24"
+				Opacity="0.8"
 				/>
 		</Grid>
 	</Grid>

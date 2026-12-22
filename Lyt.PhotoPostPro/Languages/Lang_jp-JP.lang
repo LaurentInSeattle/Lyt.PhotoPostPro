@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">次</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">新着情報</system:String>
+
+    <system:String x:Key="Workflow.Process.After">アフター</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">オリエント</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">ストレート</system:String>

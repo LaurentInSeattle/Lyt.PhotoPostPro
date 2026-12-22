@@ -7,4 +7,8 @@
 
     <system:String x:Key="Shell.ShortAppName">Photo Rebel</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">Prima</system:String>
+
+    <system:String x:Key="Workflow.Process.After">Dopo</system:String>
+
 </ResourceDictionary>

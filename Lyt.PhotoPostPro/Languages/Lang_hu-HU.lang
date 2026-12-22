@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">Következő</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">Korábban</system:String>
+
+    <system:String x:Key="Workflow.Process.After">Után</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">Kelet</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">Egyenes</system:String>

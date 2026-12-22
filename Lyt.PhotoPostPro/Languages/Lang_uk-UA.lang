@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">Далі</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">До</system:String>
+
+    <system:String x:Key="Workflow.Process.After">Після</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">Орієнтовна</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">Плеймейт</system:String>

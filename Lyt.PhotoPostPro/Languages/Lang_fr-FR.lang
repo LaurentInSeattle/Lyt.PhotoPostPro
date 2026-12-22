@@ -5,5 +5,8 @@
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     >
 
+    <system:String x:Key="Workflow.Process.Before">Avant</system:String>
+
+    <system:String x:Key="Workflow.Process.After">Après</system:String>
 
 </ResourceDictionary>

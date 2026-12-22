@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">다음</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">이전 다음</system:String>
+
+    <system:String x:Key="Workflow.Process.After">이름 *</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">회사 소개</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">스트레이트</system:String>

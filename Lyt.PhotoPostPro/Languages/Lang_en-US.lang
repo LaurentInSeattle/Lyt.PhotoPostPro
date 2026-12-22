@@ -338,6 +338,9 @@
 	<system:String x:Key="Workflow.Reset">Reset</system:String>
 	<system:String x:Key="Workflow.Next">Next</system:String>
 
+	<system:String x:Key="Workflow.Process.Before">Before</system:String>
+	<system:String x:Key="Workflow.Process.After">After</system:String>
+
 	<system:String x:Key="Workflow.Orient.Short">Orient</system:String>
 	<system:String x:Key="Workflow.Straighten.Short">Straighten</system:String>
 	<system:String x:Key="Workflow.Compose.Short">Crop</system:String>

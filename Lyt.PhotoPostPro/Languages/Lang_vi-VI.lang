@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">Kế</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">Trước</system:String>
+
+    <system:String x:Key="Workflow.Process.After">Chứa</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">Tìm hướng</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">Thẳng</system:String>

@@ -487,6 +487,10 @@
 
     <system:String x:Key="Workflow.Next">下一個</system:String>
 
+    <system:String x:Key="Workflow.Process.Before">之前</system:String>
+
+    <system:String x:Key="Workflow.Process.After">在后</system:String>
+
     <system:String x:Key="Workflow.Orient.Short">东方</system:String>
 
     <system:String x:Key="Workflow.Straighten.Short">直取</system:String>
