@@ -70,6 +70,7 @@
     <EmbeddedResource Include="Languages\Lang_el-GR.lang" />
     <EmbeddedResource Include="Languages\Lang_en-US.lang" />
     <EmbeddedResource Include="Languages\Lang_es-ES.lang" />
+    <EmbeddedResource Include="Languages\Lang_fr-FR_Verified.lang" />
     <EmbeddedResource Include="Languages\Lang_fr-FR.lang" />
     <EmbeddedResource Include="Languages\Lang_hi-IN.lang" />
     <EmbeddedResource Include="Languages\Lang_hu-HU.lang" />
