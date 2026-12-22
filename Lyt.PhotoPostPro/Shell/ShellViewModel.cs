@@ -133,7 +133,10 @@ public sealed partial class ShellViewModel
 
         this.Logger.Debug("OnViewLoaded complete");
 
-        this.notifier.Notify("Ready!", "Ready!"); 
+        Schedule.OnUiThread(
+            2500,
+                () => { this.notifier.Notify("Shell.Ready", "Shell.Greetings", 10_000); },
+                DispatcherPriority.ApplicationIdle);
 
         // #if LYT_DEBUG
         //Schedule.OnUiThread(

@@ -65,7 +65,6 @@
 					Fill="{StaticResource OrangePeel_1_100}"
 					Height="1"
 					Opacity="0.4"
-					Margin="0 0 0 0"
 					/>
 				<Rectangle
 					Grid.Column="0" Grid.ColumnSpan="999"
@@ -161,7 +160,7 @@
 					<glyphs:GlyphButton
 						x:Name="ToolsButton"
 						Style="{StaticResource NavigationIconButton}"
-						GlyphSource="design_ideas"
+						GlyphSource="settings"
 						GlyphStrokeThickness="0"
 						Text="{DynamicResource Shell.Tools}"
 						Command="{Binding OnTools}"
@@ -236,7 +235,7 @@
 					>
 					<Grid.RowDefinitions> 
 						<RowDefinition Height="Auto" />
-						<RowDefinition Height="Auto" />
+						<RowDefinition Height="*" />
 					</Grid.RowDefinitions>
 
 					<Grid.ColumnDefinitions>
