@@ -1,3 +1,76 @@
+use the brilliance tab to brighten less saturated, darken more saturated areas
+
+using System;
+using System.Numerics;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
+
+public static class ImageSharpBrillianceExtensions
+{
+    /// <summary>
+    /// Applies a Brilliance adjustment similar to Apple Photos.
+    /// </summary>
+    /// <param name="context">The image processing context.</param>
+    /// <param name="amount">Brilliance intensity from -1.0f to 1.0f (0.0f is unchanged).</param>
+    public static IImageProcessingContext Brilliance(this IImageProcessingContext context, float amount)
+    {
+        amount = Math.Clamp(amount, -1f, 1f);
+        if (Math.Abs(amount) < 0.001f) return context;
+
+        return context.ProcessPixelRowsAsVector4(row =>
+        {
+            for (int x = 0; x < row.Length; x++)
+            {
+                Vector4 pixel = row[x];
+                Vector3 rgb = new Vector3(pixel.X, pixel.Y, pixel.Z);
+
+                // 1. Calculate perceived luminance (Rec. 709)
+                float luma = Vector3.Dot(rgb, new Vector3(0.2126f, 0.7152f, 0.0722f));
+
+                // 2. Shadow & Highlight Recovery
+                // Boost shadows strongly (low luma), compress highlights gently (high luma)
+                float shadowWeight = MathF.Pow(1.0f - luma, 2.0f);
+                float highlightWeight = MathF.Pow(luma, 2.0f);
+
+                float exposureShift = amount * (0.35f * shadowWeight - 0.15f * highlightWeight);
+                float targetLuma = Math.Clamp(luma + exposureShift, 0.0001f, 1.0f);
+
+                // 3. Midtone Contrast (Subtle S-curve around 0.5)
+                float midtoneContrast = amount * 0.15f;
+                targetLuma = targetLuma + midtoneContrast * MathF.Sin(targetLuma * MathF.PI * 2.0f) * -0.25f;
+                targetLuma = Math.Clamp(targetLuma, 0.0f, 1.0f);
+
+                // Apply luminance change while preserving original color ratios
+                if (luma > 0.0001f)
+                {
+                    rgb *= (targetLuma / luma);
+                }
+                else if (amount > 0)
+                {
+                    // Lift pure black pixels slightly when increasing brilliance
+                    rgb = new Vector3(targetLuma);
+                }
+
+                // 4. Vibrance / Saturation Boost (protects already-saturated colors)
+                float maxChannel = MathF.Max(rgb.X, MathF.Max(rgb.Y, rgb.Z));
+                float minChannel = MathF.Min(rgb.X, MathF.Min(rgb.Y, rgb.Z));
+                float saturation = maxChannel - minChannel;
+
+                float vibranceBoost = amount * 0.25f * (1.0f - saturation);
+                Vector3 gray = new Vector3(targetLuma);
+                rgb = Vector3.Lerp(gray, rgb, 1.0f + vibranceBoost);
+
+                // Clamp back to valid [0, 1] range and preserve original Alpha
+                rgb = Vector3.Clamp(rgb, Vector3.Zero, Vector3.One);
+                row[x] = new Vector4(rgb, pixel.W);
+            }
+        });
+    }
+}
+
+
+
 -----------------
 
 You can migrate from DllImport to LibraryImport by changing your external method declarations to static partial methods and replacing the DllImport attribute with LibraryImport.
