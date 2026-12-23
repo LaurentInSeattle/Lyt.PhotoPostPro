@@ -5,6 +5,8 @@
 //using SixLabors.ImageSharp;
 //using SixLabors.ImageSharp.PixelFormats;
 
+using global::Avalonia.Controls.PanAndZoom; 
+
 public sealed partial class FileImportViewModel : ViewModel<FileImportView>
 {
     private const long ImageFileMaxLength = 140L * 1024L * 1024L;
@@ -25,6 +27,12 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
 
     [ObservableProperty]
     public partial WriteableBitmap? SourceImage { get; set; }
+
+    [ObservableProperty]
+    public partial double ImageWidth { get; set; } = 0.0;
+
+    [ObservableProperty]
+    public partial double ImageHeight { get; set; } = 0.0;
 
     [ObservableProperty]
     public partial SpinViewModel SpinViewModel { get; set; }
@@ -238,8 +246,21 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
     private void OnImageLoaded(Frame frame)
     {
         this.SourceImage = frame.ToWriteableBitmap();
+        this.ImageHeight = frame.Height;
+        this.ImageWidth = frame.Width;
         frame.Dispose();
-        Dispatch.OnUiThread(this.View.ZoomableImage.ZoomToFit);
+        // Dispatch.OnUiThread(this.View.ZoomableImage.ZoomToFit);
+        Dispatch.OnUiThread(()=> 
+        {
+            if (this.View.ZoomableImage is not ZoomBorder zoomBorder)
+            {
+                return; 
+            }
+
+            zoomBorder.Stretch = StretchMode.UniformToFill;
+            zoomBorder.ResetMatrix();
+            zoomBorder.Fill(skipTransitions: true);
+        }, DispatcherPriority.Background);
     }
 
     private void SpinWait(bool start = true)

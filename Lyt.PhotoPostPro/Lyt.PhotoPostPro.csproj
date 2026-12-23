@@ -100,6 +100,7 @@
     <ProjectReference Include="..\..\Lyt.Framework\Lyt.Utilities\Lyt.Utilities.csproj" />
     <ProjectReference Include="..\..\Lyt.Pdf\Lyt.PdfToImage\Lyt.PdfToImage.csproj" />
     <ProjectReference Include="..\Lyt.PhotoPostPro.Model\Lyt.PhotoPostPro.Model.csproj" />
+    <ProjectReference Include="..\PanAndZoom\PanAndZoom.csproj" />
   </ItemGroup>
 
   <ItemGroup>

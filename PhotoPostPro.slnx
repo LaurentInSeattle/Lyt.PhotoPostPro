@@ -106,4 +106,5 @@
   <Project Path="Lyt.PhotoPostPro/Lyt.PhotoPostPro.csproj">
     <Platform Project="x64" />
   </Project>
+  <Project Path="PanAndZoom/PanAndZoom.csproj" />
 </Solution>

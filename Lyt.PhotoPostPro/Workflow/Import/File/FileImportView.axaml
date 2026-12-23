@@ -14,6 +14,8 @@
 	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
 	xmlns:meta="clr-namespace:Lyt.PhotoPostPro.Panes.MetadataPane"
 
+	xmlns:paz="using:Avalonia.Controls.PanAndZoom"
+
 	Background="Transparent"
 	IsVisible="{Binding IsFileMode}"
 	>
@@ -32,6 +34,7 @@
 			<ColumnDefinition Width="480"/>
 			<ColumnDefinition Width="8" />
 		</Grid.ColumnDefinitions>
+		<!-- 
 		<images:ZoomableImage
 			x:Name="ZoomableImage"
 			Grid.Column="1" Grid.Row="1"
@@ -41,6 +44,34 @@
 			ConstrainZoomOutToFitLevel="True"
 			SelectionMode="None"
 			/>
+		-->
+		<paz:ZoomBorder 
+			x:Name="ZoomableImage"
+			Grid.Column="1" Grid.Row="1"
+			Background="Transparent"
+			Stretch="Uniform"
+			MinZoomX="0.25"
+			MinZoomY="0.25"
+			MaxZoomX="32"
+			MaxZoomY="32"
+			ZoomSpeed="1.5"
+			ClipToBounds="True"
+			Focusable="True"
+			PanButton="Left"
+			EnablePan="True"
+			EnableViewHistory="False"
+			EnableAnimations="True"
+			DoubleClickZoomMode="ZoomToFit"
+			>
+			<Image
+				Source="{Binding SourceImage}"
+				Height="{Binding ImageHeight}"
+				Width="{Binding ImageWidth}"
+				>				
+			</Image>
+		</paz:ZoomBorder>
+
+
 		<StackPanel
 			Grid.Row="1" Grid.Column="3"
 			>
@@ -69,7 +100,7 @@
 				Text="{DynamicResource Single.AddImage}"
 				IsDisabled="{Binding ProcessIsDisabled}"
 				Command="{Binding OnAdd}"
-	    		/>
+				/>
 			<meta:MetadataView
 				DataContext="{Binding MetadataViewModel}"
 				IsVisible="{Binding !IsDisabled, ElementName=ProcessButton}"
@@ -89,7 +120,7 @@
 				Text="{DynamicResource Single.ProcessImage}"
 				IsDisabled="{Binding ProcessIsDisabled}"
 				Command="{Binding OnProcess}"
-	    		/>
+				/>
 
 			<glyphs:GlyphButton
 				x:Name="BackButton"
@@ -103,7 +134,7 @@
 				GlyphStrokeThickness="0"
 				Text="{DynamicResource Workflow.Back}"
 				Command="{Binding OnBack}"
-	    		/>
+				/>
 		</StackPanel>
 	</Grid>
 </UserControl>
