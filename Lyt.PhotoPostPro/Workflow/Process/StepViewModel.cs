@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Process;
 
+using global::Avalonia.Controls.PanAndZoom;
+
 using global::Avalonia.LogicalTree;
 
 public partial class StepViewModel<TView> : StepViewModel where TView : View, new()
@@ -34,6 +36,12 @@ public partial class StepViewModel :
 
     [ObservableProperty]
     public partial bool ResultImageIsVisible { get; set; }
+
+    [ObservableProperty]
+    public partial double ImageWidth { get; set; } = 100.0;
+
+    [ObservableProperty]
+    public partial double ImageHeight { get; set; } = 100.0;
 
     public virtual bool ShouldShowHistograms => true;
 
@@ -91,6 +99,12 @@ public partial class StepViewModel :
                 this.IsPortrait = size.Height >= size.Width;
                 this.SourceImageIsVisible = true;
                 this.SourceImage = bitmap;
+
+                this.ImageHeight = size.Height;
+                this.ImageWidth = size.Width;
+
+                // Dispatch.OnUiThread(this.View.ZoomableImage.ZoomToFit);
+                
                 this.ZoomToFit();
                 this.OnSourceImageReceived(bitmap);
             }
@@ -137,6 +151,21 @@ public partial class StepViewModel :
     protected virtual void OnSourceImageReceived(WriteableBitmap bitmap) { }
 
     protected virtual void OnResultImageReceived(WriteableBitmap bitmap) { }
+
+    //private void ZoomToFit()
+    //{
+    //    Schedule.OnUiThread(66, () =>
+    //    {
+    //        if (this.IsActivated)
+    //        {
+    //            if (this.ViewBase is View view)
+    //            {
+    //                var baBiew = view.GetLogicalDescendants().OfType<BeforeAfterView>().FirstOrDefault();
+    //                baBiew?.ZoomToFit();
+    //            }
+    //        }
+    //    }, DispatcherPriority.Background);
+    //}
 
     private void ZoomToFit()
     {

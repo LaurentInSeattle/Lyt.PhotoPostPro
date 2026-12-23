@@ -1,4 +1,7 @@
 namespace Lyt.PhotoPostPro.Workflow.Process.Shared;
+
+using global::Avalonia.Controls.PanAndZoom;
+
 /*
 <Window xmlns="https://github.com"
         xmlns:x="http://microsoft.com"
@@ -35,37 +38,49 @@ public partial class BeforeAfterView : UserControl
     public BeforeAfterView()
     {
         this.InitializeComponent();
-        this.SourceImagePortrait.PointerPressed += this.OnImagePointerPressed;
-        this.SourceImageLandscape.PointerPressed += this.OnImagePointerPressed;
-        this.ResultImagePortrait.PointerPressed += this.OnImagePointerPressed;
-        this.ResultImageLandscape.PointerPressed += this.OnImagePointerPressed;
-        this.VerticalSplitter.DragCompleted += this.OnDrag;
-        this.VerticalSplitter.DragDelta += this.OnDrag;
-        this.HorizontalSplitter.DragCompleted += this.OnDrag;
-        this.HorizontalSplitter.DragDelta += this.OnDrag;
+        //this.SourceImagePortrait.PointerPressed += this.OnImagePointerPressed;
+        //this.SourceImageLandscape.PointerPressed += this.OnImagePointerPressed;
+        //this.ResultImagePortrait.PointerPressed += this.OnImagePointerPressed;
+        //this.ResultImageLandscape.PointerPressed += this.OnImagePointerPressed;
+        //this.VerticalSplitter.DragCompleted += this.OnDrag;
+        //this.VerticalSplitter.DragDelta += this.OnDrag;
+        //this.HorizontalSplitter.DragCompleted += this.OnDrag;
+        //this.HorizontalSplitter.DragDelta += this.OnDrag;
     }
 
     public void ZoomToFit()
     {
-        if (this.SourceImagePortrait.IsVisible)
-        {
-            this.SourceImagePortrait.ZoomToFit();
-        }
+        //if (this.SourceImagePortrait.IsVisible)
+        //{
+        //    this.SourceImagePortrait.ZoomToFit();
+        //}
 
-        if (this.ResultImagePortrait.IsVisible)
-        {
-            this.ResultImagePortrait.ZoomToFit();
-        }
+        //if (this.ResultImagePortrait.IsVisible)
+        //{
+        //    this.ResultImagePortrait.ZoomToFit();
+        //}
 
-        if (this.SourceImageLandscape.IsVisible)
-        {
-            this.SourceImageLandscape.ZoomToFit();
-        }
+        //if (this.SourceImageLandscape.IsVisible)
+        //{
+        //    this.SourceImageLandscape.ZoomToFit();
+        //}
 
-        if (this.ResultImageLandscape.IsVisible)
+        //if (this.ResultImageLandscape.IsVisible)
+        //{
+        //    this.ResultImageLandscape.ZoomToFit();
+        //}
+
+        Dispatch.OnUiThread(() =>
         {
-            this.ResultImageLandscape.ZoomToFit();
-        }
+            if (this.ZoomableImage is not ZoomBorder zoomBorder)
+            {
+                return;
+            }
+
+            zoomBorder.Stretch = StretchMode.UniformToFill;
+            zoomBorder.ResetMatrix();
+            zoomBorder.UniformToFill(skipTransitions: true);
+        }, DispatcherPriority.Background);
     }
 
     private void OnDrag(object? _, VectorEventArgs e) => this.ZoomToFit();
