@@ -17,8 +17,19 @@ public sealed partial class WhiteBalanceToolboxViewModel :
         this.whitePatch = Colors.LightGray;
         this.PatchColor = new SolidColorBrush(Colors.Black);
         this.PatchColorState = new SolidColorBrush(Colors.Firebrick);
-        this.RunWhitePatchIsDisabled = true;
+    }
+
+    public override void Activate(object? activationParameters)
+    {
+        base.Activate(activationParameters);
         this.Subscribe<ImageClickedMessage>();
+        this.RunWhitePatchIsDisabled = true;
+    }
+
+    public override void Deactivate()
+    {
+        this.Unregister<ImageClickedMessage>();
+        base.Deactivate();
     }
 
     [ObservableProperty]

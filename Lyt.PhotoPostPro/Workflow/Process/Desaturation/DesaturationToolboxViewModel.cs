@@ -20,7 +20,19 @@ public sealed partial class DesaturationToolboxViewModel :
         this.PatchColor = new SolidColorBrush(Colors.LightGray);
         this.PatchColorState = new SolidColorBrush(Colors.Firebrick);
         this.RunDesaturationIsDisabled = true;
+    }
+
+    public override void Activate(object? activationParameters)
+    {
+        base.Activate(activationParameters);
         this.Subscribe<ImageClickedMessage>();
+        this.RunDesaturationIsDisabled = true;
+    }
+
+    public override void Deactivate()
+    {
+        this.Unregister<ImageClickedMessage>();
+        base.Deactivate();
     }
 
     [ObservableProperty]
