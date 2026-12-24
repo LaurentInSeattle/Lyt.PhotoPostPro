@@ -88,6 +88,9 @@ public sealed partial class CameraViewModel :
     public partial ThumbnailsPanelViewModel ThumbnailsPanelViewModel { get; set; }
 
     [ObservableProperty]
+    public partial string NoDevice { get; set; } = string.Empty;
+
+    [ObservableProperty]
     public partial string DeviceStatus { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -128,8 +131,9 @@ public sealed partial class CameraViewModel :
         this.Devices.Clear();
         this.model.CameraManager.ClearDownloadFolder();
 
-        this.SelectedThumbnail = null; 
+        this.SelectedThumbnail = null;
 
+        this.NoDevice = string.Empty;
         this.DeviceStatus = string.Empty;
         this.FileDownloaded = string.Empty;
 
@@ -237,16 +241,17 @@ public sealed partial class CameraViewModel :
         var list = message.Devices;
         if (list.Count == 0)
         {
-            this.DeviceStatus = this.Localize(NoDeviceLocKey); // "No camera or device found...";
+            this.NoDevice = this.Localize(NoDeviceLocKey); // "No camera or device found...";
             this.NullifyDevice();
             Schedule.OnUiThread(
                 CameraManager.FastCameraMonitoringTime_ms / 2,
-                () => { this.DeviceStatus = string.Empty; },
+                () => { this.NoDevice = string.Empty; },
                 DispatcherPriority.ApplicationIdle);
         }
         else
         {
             // Friendly name not available yet
+            this.NoDevice = string.Empty;
             this.DeviceStatus = this.Localize(DetectedLocKey); // "Device or Camera detected.";
             if (list.Count > 1)
             {

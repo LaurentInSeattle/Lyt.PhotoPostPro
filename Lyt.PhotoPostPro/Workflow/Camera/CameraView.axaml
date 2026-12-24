@@ -32,6 +32,13 @@
 			<ColumnDefinition Width="480"/>
 			<ColumnDefinition Width="4" />
 		</Grid.ColumnDefinitions>
+
+		<TextBlock
+			Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3"
+			Theme="{StaticResource H1}"
+			Text="{Binding NoDevice}"
+			TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Top"
+			/>
 		<StackPanel
 			Orientation="Horizontal"
 			Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"
