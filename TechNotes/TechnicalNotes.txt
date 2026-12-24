@@ -1664,32 +1664,3 @@ image.Mutate(ctx => ctx.DrawImage(
     opacity: 0.75f));
 
 image.Save("output_bloom.png");
-
--------
-
-<Grid Width="600" Height="400">
-    <!-- Bottom ("After") Image -->
-    <Image Source="/Assets/after.png" Stretch="UniformToFill" />
-
-    <!-- Top ("Before") Image clipped by a Border -->
-    <Border HorizontalAlignment="Left" 
-            Width="{Binding #CompareSlider.Value}" 
-            ClipToBounds="True">
-        <Image Source="/Assets/before.png" 
-               Width="600" Height="400" 
-               Stretch="UniformToFill" />
-    </Border>
-
-    <!-- Vertical Divider Line -->
-    <Rectangle Fill="White" Width="2" HorizontalAlignment="Left">
-        <Rectangle.RenderTransform>
-            <TranslateTransform X="{Binding #CompareSlider.Value}" />
-        </Rectangle.RenderTransform>
-    </Rectangle>
-
-    <!-- Transparent Slider Overlay to Handle Dragging -->
-    <Slider x:Name="CompareSlider" 
-            Minimum="0" Maximum="600" Value="300"
-            VerticalAlignment="Stretch"
-            Opacity="0.01" />
-</Grid>

@@ -102,8 +102,6 @@ public partial class StepViewModel :
 
                 this.ImageHeight = size.Height;
                 this.ImageWidth = size.Width;
-
-                // Dispatch.OnUiThread(this.View.ZoomableImage.ZoomToFit);
                 
                 this.ZoomToFit();
                 this.OnSourceImageReceived(bitmap);

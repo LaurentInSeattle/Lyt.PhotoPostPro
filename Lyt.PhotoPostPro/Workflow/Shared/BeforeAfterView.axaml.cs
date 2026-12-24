@@ -7,29 +7,34 @@ public partial class BeforeAfterView : UserControl
     public BeforeAfterView()
     {
         this.InitializeComponent();
-        // this.SourceImagePortrait.PointerPressed += this.OnImagePointerPressed;
+        this.SourceImagePortrait.PointerPressed += this.OnImagePointerPressed;
         this.SourceImageLandscape.PointerPressed += this.OnImagePointerPressed;
-        // this.ResultImagePortrait.PointerPressed += this.OnImagePointerPressed;
+        this.ResultImagePortrait.PointerPressed += this.OnImagePointerPressed;
         this.ResultImageLandscape.PointerPressed += this.OnImagePointerPressed;
     }
 
     public void ZoomToFit()
-    {
-        Dispatch.OnUiThread(() =>
-        {
-            if (this.ZoomableImage is not ZoomBorder zoomBorder)
-            {
-                return;
-            }
+        => Dispatch.OnUiThread(this.ZoomToFitOnUiThread, DispatcherPriority.Background);
 
-            zoomBorder.Stretch = StretchMode.UniformToFill;
-            zoomBorder.ResetMatrix();
-            zoomBorder.UniformToFill(skipTransitions: true);
-        }, DispatcherPriority.Background);
+    public void ZoomToFitOnUiThread()
+    {
+        Debug.WriteLine(" Zoom to fit"); 
+
+        ZoomBorder zoomBorder =
+            this.ZoomableImageLandscape.IsVisible ? this.ZoomableImageLandscape : this.ZoomableImagePortrait;
+        zoomBorder.Stretch = StretchMode.Uniform;
+        zoomBorder.ResetMatrix();
+        zoomBorder.Uniform(skipTransitions: true);
     }
 
     private void OnImagePointerPressed(object? sender, PointerPressedEventArgs e)
     {
+        if (e.Properties.IsRightButtonPressed)
+        {
+            this.ZoomToFitOnUiThread();
+            return; 
+        }
+
         if (sender is not Image image)
         {
             return;
