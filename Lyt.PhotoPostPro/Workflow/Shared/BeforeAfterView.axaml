@@ -37,12 +37,12 @@
 				>
 				<Grid
 					x:Name="RootGridPortrait"
-					Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).ImageHeight}"
-					Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).ImageWidth}"
+					Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).StepImageHeight}"
+					Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).StepImageWidth}"
 					> 
 					<Grid.RowDefinitions>
 						<RowDefinition Height="*"/>
-						<RowDefinition Height="3"/>
+						<RowDefinition Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SplitterGridLength}"/>
 						<RowDefinition Height="*"/>
 					</Grid.RowDefinitions>
 					<Image
@@ -63,7 +63,7 @@
 						Classes="thick"
 						Grid.Row="1" 
 						VerticalAlignment="Center"
-						Height="1"
+						Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SplitterSize}"
 						ResizeDirection="Rows"
 						ResizeBehavior="PreviousAndNext"
 						DragIncrement="1"
@@ -143,12 +143,12 @@
 				>
 				<Grid
 					x:Name="RootGridLandscape"
-					Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).ImageHeight}"
-					Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).ImageWidth}"
+					Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).StepImageHeight}"
+					Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).StepImageWidth}"
 					> 
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="*" />
-						<ColumnDefinition Width="3" />
+						<ColumnDefinition Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SplitterGridLength}" />
 						<ColumnDefinition Width="*" />
 					</Grid.ColumnDefinitions>
 					<Image
@@ -169,7 +169,7 @@
 						Classes="wide"
 						Grid.Column="1" 
 						HorizontalAlignment="Center"
-						Width="1"
+						Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SplitterSize}"
 						ResizeDirection="Columns"
 						ResizeBehavior="PreviousAndNext"
 						DragIncrement="1"

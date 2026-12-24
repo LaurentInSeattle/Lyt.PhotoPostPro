@@ -1,7 +1,5 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Process;
 
-using global::Avalonia.Controls.PanAndZoom;
-
 using global::Avalonia.LogicalTree;
 
 public partial class StepViewModel<TView> : StepViewModel where TView : View, new()
@@ -16,6 +14,8 @@ public partial class StepViewModel :
     IRecipient<SourceImageGeneratedMessage>,
     IRecipient<ResultImageGeneratedMessage>
 {
+    private const double SplitterSizeAdjust = 2800.0; 
+
     protected readonly PhotoPostProModel model;
 
     private Frame? sourceImageFrame;
@@ -38,10 +38,16 @@ public partial class StepViewModel :
     public partial bool ResultImageIsVisible { get; set; }
 
     [ObservableProperty]
-    public partial double ImageWidth { get; set; } = 100.0;
+    public partial double StepImageWidth { get; set; } = 100.0;
 
     [ObservableProperty]
-    public partial double ImageHeight { get; set; } = 100.0;
+    public partial double StepImageHeight { get; set; } = 100.0;
+
+    [ObservableProperty]
+    public partial GridLength SplitterGridLength { get; set; } = new GridLength(3, GridUnitType.Pixel);
+
+    [ObservableProperty]
+    public partial double SplitterSize { get; set; } = 1.0;
 
     public virtual bool ShouldShowHistograms => true;
 
@@ -100,9 +106,14 @@ public partial class StepViewModel :
                 this.SourceImageIsVisible = true;
                 this.SourceImage = bitmap;
 
-                this.ImageHeight = size.Height;
-                this.ImageWidth = size.Width;
-                
+                // Adjust splitter dimensions according to image size
+                this.StepImageHeight = size.Height;
+                this.StepImageWidth = size.Width;
+                double extra = this.IsPortrait ? this.StepImageHeight : this.StepImageWidth ;
+                extra /= SplitterSizeAdjust; 
+                this.SplitterSize = 1.0 + extra;
+                this.SplitterGridLength = new GridLength(this.SplitterSize +  1.0 + 2.0f * extra);
+
                 this.ZoomToFit();
                 this.OnSourceImageReceived(bitmap);
             }
