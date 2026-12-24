@@ -2,74 +2,19 @@ namespace Lyt.PhotoPostPro.Workflow.Process.Shared;
 
 using global::Avalonia.Controls.PanAndZoom;
 
-/*
-<Window xmlns="https://github.com"
-        xmlns:x="http://microsoft.com"
-        x:Class="AvaloniaBeforeAfter.MainWindow"
-        Title="Before / After View" Width="800" Height="500">
-
-    <Grid RowDefinitions="*, Auto">
-        <!-- Comparison Area -->
-        <Panel Grid.Row="0" Background="DarkGray">
-            <!-- Before Image (Bottom Layer) -->
-            <Image Source="/Assets/before.jpg" Stretch="UniformToFill" />
-
-            <!-- After Image (Top Layer, clipped by a Border or Grid width) -->
-            <Border HorizontalAlignment="Left" 
-                    Width="{Binding #SplitSlider.Value}" 
-                    ClipToBounds="True">
-                <Image Source="/Assets/after.jpg" 
-                       Stretch="UniformToFill" 
-                       Width="{Binding #ParentPanel.Bounds.Width}"
-                       HorizontalAlignment="Left"/>
-            </Border>
-        </Panel>
-
-        <!-- Slider Control to Adjust the Split -->
-        <Slider x:Name="SplitSlider" Grid.Row="1" 
-                Minimum="0" Maximum="800" Value="400" 
-                Margin="20" />
-    </Grid>
-</Window>
-
-*/
 public partial class BeforeAfterView : UserControl
 {
     public BeforeAfterView()
     {
         this.InitializeComponent();
-        //this.SourceImagePortrait.PointerPressed += this.OnImagePointerPressed;
-        //this.SourceImageLandscape.PointerPressed += this.OnImagePointerPressed;
-        //this.ResultImagePortrait.PointerPressed += this.OnImagePointerPressed;
-        //this.ResultImageLandscape.PointerPressed += this.OnImagePointerPressed;
-        //this.VerticalSplitter.DragCompleted += this.OnDrag;
-        //this.VerticalSplitter.DragDelta += this.OnDrag;
-        //this.HorizontalSplitter.DragCompleted += this.OnDrag;
-        //this.HorizontalSplitter.DragDelta += this.OnDrag;
+        // this.SourceImagePortrait.PointerPressed += this.OnImagePointerPressed;
+        this.SourceImageLandscape.PointerPressed += this.OnImagePointerPressed;
+        // this.ResultImagePortrait.PointerPressed += this.OnImagePointerPressed;
+        this.ResultImageLandscape.PointerPressed += this.OnImagePointerPressed;
     }
 
     public void ZoomToFit()
     {
-        //if (this.SourceImagePortrait.IsVisible)
-        //{
-        //    this.SourceImagePortrait.ZoomToFit();
-        //}
-
-        //if (this.ResultImagePortrait.IsVisible)
-        //{
-        //    this.ResultImagePortrait.ZoomToFit();
-        //}
-
-        //if (this.SourceImageLandscape.IsVisible)
-        //{
-        //    this.SourceImageLandscape.ZoomToFit();
-        //}
-
-        //if (this.ResultImageLandscape.IsVisible)
-        //{
-        //    this.ResultImageLandscape.ZoomToFit();
-        //}
-
         Dispatch.OnUiThread(() =>
         {
             if (this.ZoomableImage is not ZoomBorder zoomBorder)
@@ -83,31 +28,31 @@ public partial class BeforeAfterView : UserControl
         }, DispatcherPriority.Background);
     }
 
-    private void OnDrag(object? _, VectorEventArgs e) => this.ZoomToFit();
-
     private void OnImagePointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (sender is not ZoomableImage imgControl || !imgControl.IsVisible || imgControl.Image is not WriteableBitmap wbm)
+        if (sender is not Image image)
         {
             return;
         }
 
-        string? name = imgControl.Name;
+        string? name = image.Name;
         if (string.IsNullOrWhiteSpace(name))
         {
             return;
         }
 
-        // Obtain click position relative to the control
-        Point relativeClick = e.GetPosition(imgControl);
+        if (image.Source is not WriteableBitmap wbm)
+        {
+            return;
+        }
 
-        // Translate to image coordinates 
-        Point pixel = imgControl.PointToImage(relativeClick);
-        int pixelX = (int)pixel.X;
-        int pixelY = (int)pixel.Y;
+        // Get coordinates relative to the Image's local space (ignores pan/zoom distortion)
+        var localPoint = e.GetPosition(image);
+        int pixelX = (int)localPoint.X;
+        int pixelY = (int)localPoint.Y;
         if (pixelX == 0 && pixelY == 0)
         {
-            // Out of bounds, by design of PointToImage above 
+            // Out of bounds, by design of GetPosition above 
             return;
         }
 

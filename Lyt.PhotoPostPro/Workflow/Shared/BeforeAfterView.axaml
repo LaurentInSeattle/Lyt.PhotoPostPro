@@ -156,8 +156,9 @@
 				x:Name="ZoomableImage"
 				Background="#C0000020"
 				Stretch="Uniform"
-				MinZoomX="0.25"
-				MinZoomY="0.25"
+				EnableConstrains="True"
+				AutoCalculateMinZoom="True"
+				BoundsMode="KeepContentVisible"
 				MaxZoomX="32"
 				MaxZoomY="32"
 				ZoomSpeed="1.5"
@@ -180,6 +181,7 @@
 						<ColumnDefinition Width="*" />
 					</Grid.ColumnDefinitions>
 					<Image
+						x:Name="SourceImageLandscape"
 						Grid.Column="0" Grid.ColumnSpan="3"
 						Stretch="UniformToFill"
 						Source="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SourceImage}"
@@ -205,6 +207,7 @@
 						ClipToBounds="True"
 						>
 						<Image
+							x:Name="ResultImageLandscape"
 							Stretch="UniformToFill"
 							Source="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).ResultImage}"
 							IsVisible="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).ResultImageIsVisible}"
@@ -216,19 +219,30 @@
 			</paz:ZoomBorder>
 
 			<TextBlock
-				Theme="{StaticResource Large}"
+				Theme="{StaticResource VeryLarge}"
 				Text="{DynamicResource Workflow.Process.Before}"
 				HorizontalAlignment="Left" VerticalAlignment="Top"
-				Opacity="0.9"
 				Margin="24"
 				/>
 			<TextBlock
 				Grid.Column="1" Grid.Row="3"
-				Theme="{StaticResource Large}"
+				Theme="{StaticResource VeryLarge}"
 				Text="{DynamicResource Workflow.Process.After}"
 				HorizontalAlignment="Right" VerticalAlignment="Top"
 				Margin="24"
-				Opacity="0.9"
+				/>
+			<TextBlock
+				Theme="{StaticResource VeryLarge}"
+				Text="{DynamicResource Workflow.Process.Before}"
+				HorizontalAlignment="Left" VerticalAlignment="Bottom"
+				Margin="24"
+				/>
+			<TextBlock
+				Grid.Column="1" Grid.Row="3"
+				Theme="{StaticResource VeryLarge}"
+				Text="{DynamicResource Workflow.Process.After}"
+				HorizontalAlignment="Right" VerticalAlignment="Bottom"
+				Margin="24"
 				/>
 		</Grid>
 	</Grid>
