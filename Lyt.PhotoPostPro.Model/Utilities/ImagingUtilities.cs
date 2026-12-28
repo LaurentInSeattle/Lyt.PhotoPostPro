@@ -44,6 +44,14 @@ public static class ImagingUtilities
                 value;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static double ClipD100(double value)
+        => value < 0.0 ?
+            0.0 :
+            value > 100.0 ?
+                100.0 :
+                value;
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static byte Clip8(int value)
         => value < 0 ?
             (byte)0 :

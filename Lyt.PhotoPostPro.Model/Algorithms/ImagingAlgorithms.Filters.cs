@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro.Model.Algorithms;
 
+using Lyt.PhotoPostPro.Model.Colors;
+
 using static ImagingUtilities;
 
 internal static partial class ImagingAlgorithms

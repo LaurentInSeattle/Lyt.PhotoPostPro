@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro.Model.Algorithms;
 
+using Lyt.PhotoPostPro.Model.Colors;
+
 using SixLabors.ImageSharp.PixelFormats;
 
 using static ImagingUtilities;
@@ -600,19 +602,6 @@ internal static partial class ImagingAlgorithms
         static float Ease(float x)
             => 1.0f + (MathF.Cos(MathF.PI * x) - 1.0f) / 2.0f;
 
-        //static float Ease(float x)
-        //    => 1.0f - 
-        //       (x < 0.5f ?
-        //            2.0f * x * x : 
-        //            1.0f - MathF.Pow(-2.0f * x + 2.0f, 2.0f) / 2.0f);
-
-        // Fourth order a bit too abrupt
-        // static float Ease(float x)
-        //    =>  1.0f -
-        //        (x < 0.5f ? 
-        //            8.0f * x * x * x * x : 
-        //            1.0f - MathF.Pow(-2.0f * x + 2.0f, 4.0f) / 2.0f);
-
         const float fudgeDarkFactor = 0.8f;
 
         int height = image.Height;
@@ -734,14 +723,13 @@ internal static partial class ImagingAlgorithms
         int bottomRow = (int)(image.Height * (1.0f - bottom));
         int leftCol = (int)(image.Width * left);
         int rightCol = (int)(image.Width * (1.0f - right));
-        bool darkVignette = lightness < 0.0f;
-        float lightnessFactor = MathF.Abs(lightness);
 
         // Parallelize the loop over the rows
         int height = image.Height;
         Parallel.For(0, height, row =>
+        //for (int row = 0; row < height; ++row) // Classic loop (debug) 
         {
-            // Inside the vignette area 
+            // Check if inside the vignette area 
             float topFactor = 0.0f;
             float deltaTop = topRow - row;
             if (deltaTop > 0)
@@ -790,34 +778,23 @@ internal static partial class ImagingAlgorithms
                 float b = (float)pixel.B;
 
                 float vignetteFactor = MathF.Max(MathF.Max(topFactor, bottomFactor), MathF.Max(leftFactor, rightFactor));
-                if (darkVignette)
-                {
-                    // Convert to HSL
-                    ColorUtilities.RgbToHsl(r, g, b, out float hue, out float saturation, out float pixelLightness);
+                // Convert to CIE LAB 
+                var lab = new LabColor(r, g, b);
+                double pixelLightness = lab.L;
 
-                    // Darken the pixel based on the lightness factor and the vignette factor
-                    pixelLightness -= vignetteFactor * lightnessFactor;
-                    pixelLightness = ClipF(pixelLightness);
+                // Darken or brighten the pixel based on the lightness and the vignette factor
+                // Note: because lightness can be negative
+                pixelLightness += vignetteFactor * lightness * 100.0;
+                pixelLightness = ClipD100(pixelLightness);
+                lab.L = pixelLightness;
 
-                    // Convert back to float RGB 
-                    ColorUtilities.HslToRgb(hue, saturation, pixelLightness, out float tr, out float tg, out float tb);
-                    rowSpan[col].R = ClipH((Half)tr);
-                    rowSpan[col].G = ClipH((Half)tg);
-                    rowSpan[col].B = ClipH((Half)tb);
-                }
-                else
-                {
-                    // Lighten the pixel based on the lightness factor and the vignette factor
-                    // Do NOT convert to HSL, just scale the RGB values directly to avoid color shifts
-                    float scale = 1.0f + vignetteFactor * lightnessFactor;
-                    r *= scale;
-                    g *= scale;
-                    b *= scale;
-                    rowSpan[col].R = ClipH((Half)r);
-                    rowSpan[col].G = ClipH((Half)g);
-                    rowSpan[col].B = ClipH((Half)b);
-                }
+                // Convert back to half float RGB 
+                var rgb = lab.ToRgb();
+                rowSpan[col].R = ClipH((Half)rgb.R);
+                rowSpan[col].G = ClipH((Half)rgb.G);
+                rowSpan[col].B = ClipH((Half)rgb.B);
             }
+        // } // Classic for
         }); // Parallel For 
     }
 

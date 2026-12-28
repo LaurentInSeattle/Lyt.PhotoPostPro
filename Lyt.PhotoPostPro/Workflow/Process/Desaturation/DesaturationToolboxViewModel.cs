@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Process.Desaturation;
 
+using Lyt.PhotoPostPro.Model.Colors;
+
 public sealed partial class DesaturationToolboxViewModel :
     ToolboxViewModel<DesaturationToolboxView, DesaturationStep>,
     IRecipient<ImageClickedMessage>

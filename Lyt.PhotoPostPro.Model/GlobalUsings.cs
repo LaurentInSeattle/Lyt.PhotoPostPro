@@ -96,6 +96,7 @@ global using Lyt.Utilities.Randomizing;
 global using Lyt.PhotoPostPro.Model;
 global using Lyt.PhotoPostPro.Model.Algorithms;
 global using Lyt.PhotoPostPro.Model.Camera;
+global using Lyt.PhotoPostPro.Model.Colors;
 global using Lyt.PhotoPostPro.Model.Export;
 global using Lyt.PhotoPostPro.Model.Frames;
 global using Lyt.PhotoPostPro.Model.Library;

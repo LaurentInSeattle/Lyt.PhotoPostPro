@@ -1,7 +1,6 @@
-﻿namespace Lyt.PhotoPostPro.Model.Utilities;
+﻿namespace Lyt.PhotoPostPro.Model.Colors;
 
 using static ImagingUtilities;
-using static Math;
 
 public static class ColorUtilities
 {
