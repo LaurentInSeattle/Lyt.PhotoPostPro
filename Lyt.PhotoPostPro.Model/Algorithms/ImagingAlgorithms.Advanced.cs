@@ -352,17 +352,30 @@ internal static partial class ImagingAlgorithms
         });
     }
 
-    internal static void HighlightsShadows(this Image<RgbaHalf> image, float highlight, float shadow)
+    /// <summary> Adjusts the shadows and highlights of an image independently. </summary>
+    /// <param name="image">The target ImageSharp image.</param>
+    /// <param name="highlight">Highlight adjustment (-1.0f to 1.0f). Negative values recover/darken highlights.</param>
+    /// <param name="shadow">Shadow adjustment (-1.0f to 1.0f). Positive values brighten shadows.</param>
+    public static void HighlightsShadows(this Image<RgbaHalf> image, float highlight, float shadow)
     {
-        const float compress = 0.5f;
-        const float low_approximation = 0.01f;
-        const float shadowColor = 1.0f;
-        const float highlightColor = 1.0f;
+        // Adapting existing edits to this new algorithm 
+        highlight /= 2.0f;
+        shadow /= 2.0f;
 
-        float highlights_sign_negated = MathF.CopySign(1.0f, -highlight);
-        float shadows_sign = MathF.CopySign(1.0f, shadow);
+        shadow = Math.Clamp(shadow, -1f, 1f);
+        highlight = Math.Clamp(highlight, -1f, 1f);
 
-        // Parallelize the loop over the rows
+        if (MathF.Abs(shadow) <= 0.001f && MathF.Abs(highlight) <= 0.001f)
+        {
+            return;
+        }
+
+        static float SmoothStep(float edge0, float edge1, float x)
+        {
+            float t = Math.Clamp((x - edge0) / (edge1 - edge0), 0f, 1f);
+            return t * t * (3f - 2f * t);
+        }
+
         int height = image.Height;
         Parallel.For(0, height, rowIndex =>
         {
@@ -370,109 +383,51 @@ internal static partial class ImagingAlgorithms
             Span<RgbaHalf> row = image.DangerousGetPixelRowMemory(rowIndex).Span;
             for (int x = 0; x < row.Length; x++)
             {
-                bool pixelChanged = false;
-
-                var pixel = row[x];
+                ref RgbaHalf pixel = ref row[x];
                 float r = (float)pixel.R;
                 float g = (float)pixel.G;
                 float b = (float)pixel.B;
-                ColorUtilities.RgbToYiq(r, g, b, out float y, out float i, out float q);
 
-                // No blur yet , use same for now 
-                //
-                // The highlight and shadow adjustments are applied to the luminance (Y) channel of the original image.
-                // The original algorithm uses a blurred image.
-                // 
-                float yBlur = y;
+                // Calculate perceptual luminance (Rec. 709)
+                float luminance = 0.2126f * r + 0.7152f * g + 0.0722f * b;
 
-                float tb0 = 1.0f - yBlur;
-                if (tb0 < 1.0f - compress)
+                // Create smooth tonal masks (0.0 to 1.0)
+                // Shadow mask peaks at lum = 0 and fades out by lum = 0.5
+                float shadowMask = 1f - SmoothStep(0.0f, 0.5f, luminance);
+
+                // Highlight mask starts at lum = 0.5 and peaks at lum = 1.0
+                float highlightMask = SmoothStep(0.5f, 1.0f, luminance);
+
+                // Calculate target luminance shift
+                // Raising to a power (or multiplying by lum/1-lum) prevents clipping at pure black/white
+                float shadowDelta = shadow * shadowMask * (1f - luminance) * 0.5f;
+                float highlightDelta = highlight * highlightMask * luminance * 0.5f;
+                float newLuminance = Math.Clamp(luminance + shadowDelta + highlightDelta, 0f, 1f);
+
+                // Scale RGB channels proportionally to preserve hue and saturation
+                float scale = luminance > 0.0001f ? (newLuminance / luminance) : 1f;
+
+                // Handle pure black edge case when lifting shadows
+                if (luminance <= 0.0001f && shadowDelta > 0f)
                 {
-                    float highlights2 = highlight * highlight;
-                    float highlights_xform = Math.Min(1.0f - tb0 / (1.0f - compress), 1.0f);
-
-                    while (highlights2 > 0.0f)
-                    {
-                        float la = y;
-                        float la_abs = Math.Abs(la);
-                        float la_inverted = 1.0f - la;
-                        float la_inverted_abs = Math.Abs(la_inverted);
-                        float lb = (tb0 - 0.5f) * highlights_sign_negated * Math.Sign(la_inverted) + 0.5f;
-
-                        float lref = MathF.CopySign(
-                            la_abs > low_approximation ?
-                                1.0f / la_abs :
-                                1.0f / low_approximation, la);
-                        float href = MathF.CopySign(
-                            la_inverted_abs > low_approximation ? 1.0f / la_inverted_abs : 1.0f / low_approximation,
-                            la_inverted);
-
-                        float chunk = highlights2 > 1.0f ? 1.0f : highlights2;
-                        float optrans = chunk * highlights_xform;
-                        highlights2 -= 1.0f;
-
-                        y = la * (1.0f - optrans) + (la > 0.5f ?
-                                1.0f - (1.0f - 2.0f * (la - 0.5f)) * (1.0f - lb) :
-                                2.0f * la * lb) * optrans;
-
-                        i = i * (1.0f - optrans) +
-                            i * (y * lref * (1.0f - highlightColor) + (1.0f - y) * href * highlightColor) * optrans;
-
-                        q = q * (1.0f - optrans) +
-                            q * (y * lref * (1.0f - highlightColor) + (1.0f - y) * href * highlightColor) * optrans;
-
-                        pixelChanged = true;
-                    }
+                    r = g = b = shadowDelta;
+                }
+                else
+                {
+                    // Consider using CIE Lab for darkening 
+                    r = Math.Clamp(r * scale, 0f, 1f);
+                    g = Math.Clamp(g * scale, 0f, 1f);
+                    b = Math.Clamp(b * scale, 0f, 1f);
                 }
 
-                if (tb0 > compress)
-                {
-                    float shadows2 = shadow * shadow;
-                    float shadows_xform = Math.Min(tb0 / (1.0f - compress) - compress / (1.0f - compress), 1.0f);
-
-                    while (shadows2 > 0.0f)
-                    {
-                        float la = y;
-                        float la_abs = Math.Abs(la);
-                        float la_inverted = 1.0f - la;
-                        float la_inverted_abs = Math.Abs(la_inverted);
-                        float lb = (tb0 - 0.5f) * shadows_sign * Math.Sign(la_inverted) + 0.5f;
-
-                        float lref = MathF.CopySign(
-                            la_abs > low_approximation ? 1.0f / la_abs : 1.0f / low_approximation, la);
-                        float href = MathF.CopySign(
-                            la_inverted_abs > low_approximation ? 1.0f / la_inverted_abs : 1.0f / low_approximation,
-                            la_inverted);
-
-                        float chunk = shadows2 > 1.0f ? 1.0f : shadows2;
-                        float optrans = chunk * shadows_xform;
-
-                        shadows2 -= 1.0f;
-
-                        y = la * (1.0f - optrans) + (la > 0.5f ?
-                                1.0f - (1.0f - 2.0f * (la - 0.5f)) * (1.0f - lb) :
-                                2.0f * la * lb) * optrans;
-
-                        i = i * (1.0f - optrans) +
-                            i * (y * lref * (1.0f - shadowColor) + (1.0f - y) * href * shadowColor) * optrans;
-
-                        q = q * (1.0f - optrans) +
-                            q * (y * lref * (1.0f - shadowColor) + (1.0f - y) * href * shadowColor) * optrans;
-
-                        pixelChanged = true;
-                    }
-                }
-
-                if (pixelChanged)
-                {
-                    ColorUtilities.YiqToRgb(y, i, q, out r, out g, out b);
-                    row[x].R = ClipH((Half)r);
-                    row[x].G = ClipH((Half)g);
-                    row[x].B = ClipH((Half)b);
-                }
+                // Write back pixel
+                row[x].R = ClipH((Half)r);
+                row[x].G = ClipH((Half)g);
+                row[x].B = ClipH((Half)b);
             }
         });
     }
+
 
     #endregion Highlights and Shadows
 
