@@ -25,7 +25,6 @@ public sealed partial class ExportViewModel : StepViewModel<ExportView>
 
         // Deliberately making a copy: see Remove below 
         var copy = this.model.ImageExports.AvailableImageExports.ToList();
-
         var list = new List<ImageExportViewModel>();
 
         // galleryExport on top 
@@ -43,6 +42,6 @@ public sealed partial class ExportViewModel : StepViewModel<ExportView>
             list.Add(new ImageExportViewModel(this, imageExport)); 
         }
 
-        this.ImageExports = new(list); 
+        this.ImageExports = [with(list)]; 
     }
 }

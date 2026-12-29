@@ -33,16 +33,16 @@ public class ExportStep(ProcessWorkflow processWorkflow) :
             return null;
         }
 
-        // Pick the possibly rotated or mirrored from the very first step as 
-        // the source image so that comparisons can be made 
-        // The result image from the previous step is our current source
+        // Pick the possibly rotated or mirrored or cropped from the second step as  the source image so
+        // that comparisons can be made. The result image from the previous step is our current source
         // so we re-use it and that becomes our result image... 
         int currentStepIndex = this.ProcessWorkflow.CurrentStepIndex;
         var previousResult = this.ProcessWorkflow.Steps[currentStepIndex - 1].ResultImage;
         if (previousResult is not null)
         {
+            // Crop is step number 2 
+            this.SourceImage = this.ProcessWorkflow.Steps[2].ResultImage;
             this.ResultImage = previousResult;
-            this.SourceImage = this.ProcessWorkflow.Steps[0].ResultImage;
             return this.ResultImage.ToFrame();
         }
         else
