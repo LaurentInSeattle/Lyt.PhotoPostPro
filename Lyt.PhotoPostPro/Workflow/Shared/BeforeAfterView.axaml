@@ -9,7 +9,7 @@
 	mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
 
 	xmlns:paz="using:Avalonia.Controls.PanAndZoom"
-
+	xmlns:glyphs="clr-namespace:Lyt.Avalonia.Controls.Glyphs;assembly=Lyt.Avalonia.Controls"
 	>
 	<Grid> 
 		<Grid		
@@ -41,9 +41,9 @@
 					Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).StepImageWidth}"
 					> 
 					<Grid.RowDefinitions>
-						<RowDefinition Height="*"/>
+						<RowDefinition Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).TopGridLength}"/>
 						<RowDefinition Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SplitterGridLength}"/>
-						<RowDefinition Height="*"/>
+						<RowDefinition Height="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).BottomGridLength}"/>
 					</Grid.RowDefinitions>
 					<Image
 						x:Name="SourceImagePortrait"
@@ -88,6 +88,33 @@
 					</Panel>
 				</Grid>
 			</paz:ZoomBorder>
+
+			<StackPanel
+				Margin="18"
+				Orientation="Vertical"
+				HorizontalAlignment="Right" VerticalAlignment="Center"
+				> 
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="next"
+					GlyphStrokeThickness="0.1"
+					GlyphAngle="-90"
+					Width="32" Height="80" 
+					Margin="0 20 0 20"
+					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnTop}"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="next"
+					GlyphStrokeThickness="0.1"
+					GlyphAngle="90"
+					Width="32" Height="80" 
+					Margin="0 20 0 20"
+					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnBottom}"
+					/>
+			</StackPanel>
 
 			<TextBlock
 				Theme="{StaticResource VeryLarge}"
@@ -147,9 +174,9 @@
 					Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).StepImageWidth}"
 					> 
 					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).LeftGridLength}" />
 						<ColumnDefinition Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).SplitterGridLength}" />
-						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).RightGridLength}" />
 					</Grid.ColumnDefinitions>
 					<Image
 						x:Name="SourceImageLandscape"
@@ -194,6 +221,32 @@
 					</Panel>
 				</Grid>
 			</paz:ZoomBorder>
+
+			<StackPanel
+				Margin="18"
+				Orientation="Horizontal"
+				HorizontalAlignment="Center" VerticalAlignment="Top"
+				> 
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="next"
+					GlyphStrokeThickness="0.1"
+					GlyphAngle="180"
+					Width="80" Height="36" 
+					Margin="20 0 20 0"
+					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnLeft}"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="next"
+					GlyphStrokeThickness="0.1"
+					Width="80" Height="36" 
+					Margin="20 0 20 0"
+					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnRight}"
+					/>
+			</StackPanel>
 
 			<TextBlock
 				Theme="{StaticResource VeryLarge}"

@@ -14,7 +14,8 @@ public partial class StepViewModel :
     IRecipient<SourceImageGeneratedMessage>,
     IRecipient<ResultImageGeneratedMessage>
 {
-    private const double SplitterSizeAdjust = 2800.0; 
+    private const double SplitterSizeAdjust = 2700.0;
+    private const double SplitterOffsetAdjust = 0.04;
 
     protected readonly PhotoPostProModel model;
 
@@ -49,6 +50,18 @@ public partial class StepViewModel :
     [ObservableProperty]
     public partial double SplitterSize { get; set; } = 1.0;
 
+    [ObservableProperty]
+    public partial GridLength LeftGridLength { get; set; } = new GridLength(1, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial GridLength RightGridLength { get; set; } = new GridLength(1, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial GridLength TopGridLength { get; set; } = new GridLength(1, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial GridLength BottomGridLength { get; set; } = new GridLength(1, GridUnitType.Star);
+
     public virtual bool ShouldShowHistograms => true;
 
     public override void Activate(object? activationParameters)
@@ -59,6 +72,8 @@ public partial class StepViewModel :
         this.Subscribe<ResultImageGeneratedMessage>();
         this.model.GetStepSourceImage();
         this.model.GetStepResultImage();
+        this.LeftGridLength = new GridLength(1, GridUnitType.Star);
+        this.RightGridLength = new GridLength(1, GridUnitType.Star);
     }
 
     public override void Deactivate()
@@ -189,5 +204,45 @@ public partial class StepViewModel :
                 }
             }
         }, DispatcherPriority.Background);
+    }
+
+    [RelayCommand]
+    public void OnLeft ()
+    {
+        // About 4 % of image width 
+        double length = this.StepImageWidth * SplitterOffsetAdjust; 
+        this.LeftGridLength = new GridLength(length, GridUnitType.Pixel);
+        this.RightGridLength = new GridLength(1, GridUnitType.Star);
+        this.ZoomToFit();
+    }
+
+    [RelayCommand]
+    public void OnRight()
+    {
+        // About 4 % of image width 
+        double length = this.StepImageWidth * SplitterOffsetAdjust;
+        this.LeftGridLength = new GridLength(1, GridUnitType.Star);
+        this.RightGridLength = new GridLength(length, GridUnitType.Pixel);
+        this.ZoomToFit();
+    }
+
+    [RelayCommand]
+    public void OnTop()
+    {
+        // About 4 % of image height
+        double length = this.StepImageHeight * SplitterOffsetAdjust;
+        this.TopGridLength = new GridLength(length, GridUnitType.Pixel);
+        this.BottomGridLength = new GridLength(1, GridUnitType.Star);
+        this.ZoomToFit();
+    }
+
+    [RelayCommand]
+    public void OnBottom()
+    {
+        // About 4 % of image height
+        double length = this.StepImageHeight* SplitterOffsetAdjust;
+        this.TopGridLength = new GridLength(1, GridUnitType.Star);
+        this.BottomGridLength = new GridLength(length, GridUnitType.Pixel);
+        this.ZoomToFit();
     }
 }
