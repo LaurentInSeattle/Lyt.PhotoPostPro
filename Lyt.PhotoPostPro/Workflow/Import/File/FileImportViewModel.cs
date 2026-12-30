@@ -1,5 +1,7 @@
 ﻿namespace Lyt.PhotoPostPro.Workflow.Import.File;
 
+using global::Avalonia.LogicalTree;
+
 // Do not add those ImageSharp namespaces to global using as some class definitions conflict
 // with the ones from Avalonia. (Point, Rectangle, etc.) 
 //using SixLabors.ImageSharp;
@@ -26,15 +28,6 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
     public partial string Message { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial WriteableBitmap? SourceImage { get; set; }
-
-    [ObservableProperty]
-    public partial double ImageWidth { get; set; } = 0.0;
-
-    [ObservableProperty]
-    public partial double ImageHeight { get; set; } = 0.0;
-
-    [ObservableProperty]
     public partial SpinViewModel SpinViewModel { get; set; }
 
     [ObservableProperty]
@@ -58,9 +51,8 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
 
     public void OnSingleFileDrop(string path)
     {
-        // Clear the previous image, if any, to avoid a blink 
-        this.SourceImage = null;
-
+        base.Activate(null);
+        
         // Always launch a spinner for big or small files 
         this.Message = string.Empty;
         this.SpinWait(start: true);
@@ -83,20 +75,27 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
     public void OnAdd()
     {
         this.AddImageToLibrary();
-        GoBack();
+        this.GoBack();
     }
 
 #pragma warning disable CA1822 // Mark members as static
     // Relay commands cannot be static 
 
     [RelayCommand]
-    public void OnBack() => GoBack();
+    public void OnBack() => this.GoBack();
 
 #pragma warning restore CA1822 // Mark members as static
 
-    private static void GoBack () 
+    private void GoBack () 
     {
+        // Clear the previous image, if any, to avoid a blink 
+        if (this.View.ZoomableImage is ZoomBorder zoomBorder)
+        {
+            zoomBorder.Child = null;
+        }
+
         // Go back to import drop screen 
+        base.Deactivate();
         var importVm = App.GetRequiredService<ImportViewModel>();
         importVm.SetInitialState();
     }
@@ -235,7 +234,6 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
 
     private void OnImageFailed(string _)
     {
-        this.SourceImage = null;
         this.loadedImage = null;
 
         // Show error message to user on the main view 
@@ -245,21 +243,30 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
 
     private void OnImageLoaded(Frame frame)
     {
-        this.SourceImage = frame.ToWriteableBitmap();
-        this.ImageHeight = frame.Height;
-        this.ImageWidth = frame.Width;
+        Debug.WriteLine(" OnImageLoaded with Frame");
+
+        var image = new Image()
+        {
+            Source = frame.ToWriteableBitmap(),
+            Height = frame.Height,
+            Width = frame.Width,
+        };
         frame.Dispose();
-        // Dispatch.OnUiThread(this.View.ZoomableImage.ZoomToFit);
+
+
         Dispatch.OnUiThread(()=> 
         {
             if (this.View.ZoomableImage is not ZoomBorder zoomBorder)
             {
+                Debug.WriteLine(" ZoomableImage is not ZoomBorder zoomBorder"); 
                 return; 
             }
 
+            zoomBorder.Child = image; 
             zoomBorder.Stretch = StretchMode.UniformToFill;
             zoomBorder.ResetMatrix();
             zoomBorder.Fill(skipTransitions: true);
+            this.ZoomToFit();
         }, DispatcherPriority.Background);
     }
 
@@ -308,5 +315,20 @@ public sealed partial class FileImportViewModel : ViewModel<FileImportView>
                 this.Logger.Warning("Failed to create post process from dropped file: " + this.loadedImage.LoadedFrom);
             }
         }
+    }
+
+    private void ZoomToFit()
+    {
+        Schedule.OnUiThread(66, () =>
+        {
+            if (this.IsActivated)
+            {
+                if (this.ViewBase is View view)
+                {
+                    var baBiew = view.GetLogicalDescendants().OfType<BeforeAfterView>().FirstOrDefault();
+                    baBiew?.ZoomToFit();
+                }
+            }
+        }, DispatcherPriority.Background);
     }
 }

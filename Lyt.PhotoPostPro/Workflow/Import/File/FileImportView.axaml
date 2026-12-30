@@ -64,14 +64,7 @@
 			EnableAnimations="True"
 			DoubleClickZoomMode="ZoomToFit"
 			>
-			<Image
-				Source="{Binding SourceImage}"
-				Height="{Binding ImageHeight}"
-				Width="{Binding ImageWidth}"
-				>				
-			</Image>
 		</paz:ZoomBorder>
-
 
 		<StackPanel
 			Grid.Row="1" Grid.Column="3"
