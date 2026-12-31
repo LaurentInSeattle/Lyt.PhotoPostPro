@@ -209,6 +209,12 @@ public partial class StepViewModel :
     [RelayCommand]
     public void OnCenterTop()
     {
+        // After moving the splitter manually with the mouse, both grid lengths are still 1*
+        // so there is no property changed if we dont enforce a change.
+        this.LeftGridLength = new GridLength(0.98, GridUnitType.Star);
+        this.RightGridLength = new GridLength(1.02, GridUnitType.Star);
+        
+        // Final position
         this.LeftGridLength = new GridLength(1, GridUnitType.Star);
         this.RightGridLength = new GridLength(1, GridUnitType.Star);
         this.ZoomToFit();
@@ -237,6 +243,11 @@ public partial class StepViewModel :
     [RelayCommand]
     public void OnCenterRight()
     {
+        // After moving the splitter manually with the mouse, both grid lengths are still 1*
+        // so there is no property changed if we dont enforce a change.
+        this.TopGridLength = new GridLength(0.98, GridUnitType.Star);
+        this.BottomGridLength = new GridLength(1.02, GridUnitType.Star);
+
         this.TopGridLength = new GridLength(1, GridUnitType.Star);
         this.BottomGridLength = new GridLength(1, GridUnitType.Star);
         this.ZoomToFit();
