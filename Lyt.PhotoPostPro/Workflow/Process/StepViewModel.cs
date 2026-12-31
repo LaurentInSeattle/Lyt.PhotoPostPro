@@ -207,6 +207,14 @@ public partial class StepViewModel :
     }
 
     [RelayCommand]
+    public void OnCenterTop()
+    {
+        this.LeftGridLength = new GridLength(1, GridUnitType.Star);
+        this.RightGridLength = new GridLength(1, GridUnitType.Star);
+        this.ZoomToFit();
+    }
+
+    [RelayCommand]
     public void OnLeft ()
     {
         // About 4 % of image width 
@@ -223,6 +231,14 @@ public partial class StepViewModel :
         double length = this.StepImageWidth * SplitterOffsetAdjust;
         this.LeftGridLength = new GridLength(1, GridUnitType.Star);
         this.RightGridLength = new GridLength(length, GridUnitType.Pixel);
+        this.ZoomToFit();
+    }
+
+    [RelayCommand]
+    public void OnCenterRight()
+    {
+        this.TopGridLength = new GridLength(1, GridUnitType.Star);
+        this.BottomGridLength = new GridLength(1, GridUnitType.Star);
         this.ZoomToFit();
     }
 

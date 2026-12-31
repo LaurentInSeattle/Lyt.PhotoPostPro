@@ -107,6 +107,15 @@
 				<glyphs:GlyphButton
 					Style="{StaticResource PanelIconButton}"
 					Layout="IconOnly"
+					GlyphSource="zoom_fit"
+					GlyphStrokeThickness="0.1"
+					Width="32" Height="80" 
+					Margin="0 20 0 20"
+					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnCenterRight}"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
 					GlyphSource="next"
 					GlyphStrokeThickness="0.1"
 					GlyphAngle="90"
@@ -236,6 +245,15 @@
 					Width="80" Height="36" 
 					Margin="20 0 20 0"
 					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnLeft}"
+					/>
+				<glyphs:GlyphButton
+					Style="{StaticResource PanelIconButton}"
+					Layout="IconOnly"
+					GlyphSource="zoom_fit"
+					GlyphStrokeThickness="0.1"
+					Width="80" Height="36" 
+					Margin="0 20 0 20"
+					Command="{Binding $parent[UserControl].((vm:StepViewModel)DataContext).OnCenterTop}"
 					/>
 				<glyphs:GlyphButton
 					Style="{StaticResource PanelIconButton}"
