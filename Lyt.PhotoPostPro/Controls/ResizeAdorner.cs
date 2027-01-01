@@ -9,8 +9,9 @@ using global::Avalonia.Media;
 public class ResizeAdorner : Grid
 {
     private const double HandleSize = 24;
-    private const double MinSize = 50;
+    private const double MinSize = 140;
 
+    private readonly UserControl containerControl;
     private readonly Control target;
     private readonly Thumb topLeft;
     private readonly Thumb bottomRight;
@@ -23,6 +24,7 @@ public class ResizeAdorner : Grid
     private double left;
     private double width;
     private double height;
+    private bool isInsideContainer;
 
     private Vector vector;
     private double x;
@@ -31,11 +33,13 @@ public class ResizeAdorner : Grid
     private double dy;
 
     public ResizeAdorner(
+        UserControl containerControl,
         Control target, 
         double pageWidth, double pageHeight, 
         SolidColorBrush borderBrush,
         int snaps = 5)
     {
+        this.containerControl = containerControl;
         this.target = target;
         this.pageWidth = pageWidth;
         this.pageHeight = pageHeight;
@@ -44,6 +48,8 @@ public class ResizeAdorner : Grid
 
         // Prevent the AdornerLayer from clipping handles that extend past the target's bounds
         AdornerLayer.SetIsClipEnabled(this, false);
+
+        this.PointerMoved += this.OnPointerMoved;
 
         // Add two corner handles
         this.topLeft =
@@ -54,11 +60,16 @@ public class ResizeAdorner : Grid
                 HorizontalAlignment.Right, VerticalAlignment.Bottom, StandardCursorType.Cross, this.ResizeBottomRight);
     }
 
+    ~ResizeAdorner()
+    {
+        this.PointerMoved -= this.OnPointerMoved;
+    }
+
     private Thumb AddHandle(
         HorizontalAlignment hAlign,
         VerticalAlignment vAlign,
         StandardCursorType cursor,
-        Action<Vector> onDrag)
+        Action<VectorEventArgs> onDrag)
     {
         var thumb = new Thumb
         {
@@ -100,10 +111,11 @@ public class ResizeAdorner : Grid
             this.UpdatePositionable();
         };
 
-        thumb.DragDelta += (_, e) => onDrag(e.Vector);
+        thumb.DragDelta += (_, e) => onDrag(e);
 
         thumb.DragCompleted += (_, _) =>
         {
+            this.Constrain();
             this.UpdatePositionable(isFinal: true);
         };
 
@@ -111,18 +123,38 @@ public class ResizeAdorner : Grid
         return thumb;
     }
 
-    private void ResizeTopLeft(Vector delta)
+    private void OnPointerMoved(object? sender, PointerEventArgs e)
     {
-        this.vector += delta;
+        // Coordinates relative to the container control 
+        Point relativePos = e.GetPosition(this.containerControl);
+        var localBounds = new Rect(this.containerControl.Bounds.Size);
+        this.isInsideContainer = localBounds.Contains(relativePos); 
+    }
+
+    private void ResizeTopLeft(VectorEventArgs e)
+    {
+        if ( !this.isInsideContainer)
+        {
+            // Ignore the drag if the mouse pointer is outside the container control
+            return;
+        }
+
+        this.vector += e.Vector;
         this.x = this.left + vector.X;
         this.y = this.top + vector.Y;
         this.Constrain();
         this.UpdatePositionable();
     }
 
-    private void ResizeBottomRight(Vector delta)
+    private void ResizeBottomRight(VectorEventArgs e)
     {
-        this.vector += delta;
+        if ( !this.isInsideContainer)
+        {
+            // Ignore the drag if the mouse pointer is outside the container control
+            return;
+        }
+
+        this.vector += e.Vector;
         this.dx = Math.Max(MinSize, this.width + vector.X);
         this.dy = Math.Max(MinSize, this.height + vector.Y);
         this.Constrain();
@@ -143,7 +175,6 @@ public class ResizeAdorner : Grid
                 int idx = RoundToSnaps(this.dx);
                 int idy = RoundToSnaps(this.dy);
                 var position = new SlotPosition(ix, iy, idx, idy);
-                // Debug.WriteLine(position.ToString());
                 positionable.SetFinalPosition(position);
             }
             else
@@ -171,13 +202,38 @@ public class ResizeAdorner : Grid
         if (this.x + this.dx > this.pageWidth)
         {
             double excess = Math.Ceiling(this.x + this.dx - this.pageWidth); 
-            this.dx = this.dx - excess; 
+            this.dx -= excess; 
         }
 
         if (this.y + this.dy > this.pageHeight)
         {
             double excess = Math.Ceiling(this.y + this.dy - this.pageHeight);
-            this.dy = this.dy - excess;
+            this.dy -= excess;
+        }
+
+        // Adjusting top left may have reduced the width or height below the minimum size, so we need to check again
+        if ( this.dx < MinSize)
+        {
+            this.dx = MinSize; 
+        }
+
+        if (this.dy < MinSize)
+        {
+            this.dy = MinSize;
+        }
+
+        // if adjusting top left has effectively reduced the width or height below the minimum size,
+        // we need to move the top left corner to ensure the bottom right corner remains inside the page bounds
+        if (this.x + this.dx > this.pageWidth)
+        {
+            double excess = Math.Ceiling(this.x + this.dx - this.pageWidth);
+            this.x -= excess;
+        }
+
+        if (this.y + this.dy > this.pageHeight)
+        {
+            double excess = Math.Ceiling(this.y + this.dy - this.pageHeight);
+            this.y -= excess;
         }
     }
 }

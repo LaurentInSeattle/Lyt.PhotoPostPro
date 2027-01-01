@@ -15,7 +15,7 @@ public partial class SlotViewModel :
 {
     public readonly static FontFamily DefaultFontFamily = new("Arial");
 
-    private readonly static SolidColorBrush selectedBrushDark = new (Colors.DarkBlue);
+    private readonly static SolidColorBrush selectedBrushDark = new(Colors.DarkBlue);
     private readonly static SolidColorBrush selectedBrushLight = new(Colors.DodgerBlue);
     private readonly static SolidColorBrush highlightedBrush = new(Colors.DarkOrange);
 
@@ -29,7 +29,7 @@ public partial class SlotViewModel :
         Utilities.TryFindResource<SolidColorBrush>("DeepBlue_3_100", out selectedBrushLight!);
     }
 
-    public static void ClearSelection() => SlotViewModel.SelectedSlot?.Select(false); 
+    public static void ClearSelection() => SlotViewModel.SelectedSlot?.Select(false);
 
     public static SlotViewModel? SelectedSlot
     {
@@ -50,12 +50,16 @@ public partial class SlotViewModel :
         }
     }
 
-    private readonly SolidColorBrush selectedBrush;
     public readonly Pages.Page Page;
     public readonly Slot Slot;
+
     private readonly PhotoPostProModel model;
+    private readonly SolidColorBrush selectedBrush;
+    private readonly BookPageViewModel slotContainerViewModel; 
     private readonly ImageSlot? imageSlot;
     private readonly TextSlot? textSlot;
+
+    private UserControl? slotContainer;
 
     private bool isSelected;
     private bool isHighlighted;
@@ -74,7 +78,7 @@ public partial class SlotViewModel :
 
     [ObservableProperty]
     public partial IImmutableSolidColorBrush WarningBrush { get; set; } = Brushes.DarkOrange;
-    
+
     [ObservableProperty]
     public partial double Dx { get; set; }
 
@@ -100,14 +104,14 @@ public partial class SlotViewModel :
     public partial FontFamily SlotFontFamily { get; set; } = DefaultFontFamily;
 
     [ObservableProperty]
-    public partial double SlotFontSize { get; set; } = 16.0; 
+    public partial double SlotFontSize { get; set; } = 16.0;
 
     [ObservableProperty]
-    public partial FontStyle SlotFontStyle { get; set; } = FontStyle.Normal; 
+    public partial FontStyle SlotFontStyle { get; set; } = FontStyle.Normal;
 
     [ObservableProperty]
     // Initialization needed of else Ava will crash 
-    public partial FontWeight SlotFontWeight { get; set; } = FontWeight.Regular; 
+    public partial FontWeight SlotFontWeight { get; set; } = FontWeight.Regular;
 
     [ObservableProperty]
     public partial SolidColorBrush SlotForegroundColor { get; set; } = new(Colors.White);
@@ -121,13 +125,14 @@ public partial class SlotViewModel :
     [ObservableProperty]
     public partial Stretch ImageStretch { get; set; }
 
-    public SlotViewModel(PhotoPostProModel model, Pages.Page page, Slot slot)
+    public SlotViewModel(PhotoPostProModel model, Pages.Page page, Slot slot, BookPageViewModel slotContainerViewModel)
     {
         this.model = model;
         this.Page = page;
         this.Slot = slot;
+        this.slotContainerViewModel = slotContainerViewModel;
 
-        if ( this.Page.PageBackground == PageBackground.White)
+        if (this.Page.PageBackground == PageBackground.White)
         {
             this.selectedBrush = selectedBrushLight;
         }
@@ -203,7 +208,7 @@ public partial class SlotViewModel :
         }
 
         this.SlotText = this.textSlot.Text;
-        this.IsNotSuitableForPrint = false; 
+        this.IsNotSuitableForPrint = false;
 
         // Styling the text slot 
         var style = this.textSlot.Style;
@@ -228,19 +233,19 @@ public partial class SlotViewModel :
             this.SlotImage.Dispose();
         }
 
-        BookImage.SuitableForPrint suitableForPrint = 
-            this.imageSlot.PrintSuitability(this.Book, (float) this.Dx, (float)this.Dy);
+        BookImage.SuitableForPrint suitableForPrint =
+            this.imageSlot.PrintSuitability(this.Book, (float)this.Dx, (float)this.Dy);
         switch (suitableForPrint)
         {
             default:
             case BookImage.SuitableForPrint.Unknown:
             case BookImage.SuitableForPrint.Optimal:
-                this.IsNotSuitableForPrint = false; 
+                this.IsNotSuitableForPrint = false;
                 break;
 
             case BookImage.SuitableForPrint.Minimal:
                 this.IsNotSuitableForPrint = true;
-                this.WarningBrush = Brushes.DarkOrange; 
+                this.WarningBrush = Brushes.DarkOrange;
                 break;
 
             case BookImage.SuitableForPrint.Unsuitable:
@@ -293,7 +298,14 @@ public partial class SlotViewModel :
 
             // ! we have a book  
             var pageSize = this.model.BookManager.CurrentBook!.PageSize;
-            var adorner = new ResizeAdorner(this.View, pageSize.Width, pageSize.Height, this.selectedBrush,snaps: 10);
+            if (this.slotContainer is null)
+            {
+                this.slotContainer = this.slotContainerViewModel.View;
+            }
+
+            var adorner =
+                new ResizeAdorner(
+                    this.slotContainer, this.View, pageSize.Width, pageSize.Height, this.selectedBrush, snaps: 10);
             AdornerLayer.SetAdorner(this.View, adorner);
         }
         else

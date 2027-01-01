@@ -204,7 +204,7 @@ public partial class BookPageViewModel :
 
         void CreateSlot (Slot slot)
         {
-            var slotViewModel = new SlotViewModel(this.model, this.Page, slot);
+            var slotViewModel = new SlotViewModel(this.model, this.Page, slot, this);
             slotViewModel.CreateViewAndBind();
             slotViewModels.Add(slotViewModel);
         }
