@@ -329,8 +329,8 @@
 								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
-								<!-- Slots  -->
-								<ColumnDefinition Width="140" />
+								<!-- Edit Slots  -->
+								<ColumnDefinition Width="210" />
 								<!-- Spacer -->
 								<ColumnDefinition Width="20" />
 								<!-- Preview-->
@@ -526,6 +526,16 @@
 								Grid.Row="0" Grid.Column="12"
 								Orientation="Horizontal"
 								>
+								<glyphs:GlyphButton
+									Style="{StaticResource PanelIconButton}"
+									Layout="IconOnly"
+									GlyphSource="full_screen_maximize"
+									GlyphStrokeThickness="0.1"
+									Command="{Binding OnToggleFullPage}"
+									Width="60" Height="44" 
+									Margin="4 0 4 0"
+									ToolTip.Tip="{DynamicResource Workflow.Book.ToggleImageFullPage}"
+									/>
 								<glyphs:GlyphButton
 									Style="{StaticResource PanelIconButton}"
 									Layout="IconOnly"

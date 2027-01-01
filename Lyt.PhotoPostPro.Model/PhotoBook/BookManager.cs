@@ -403,7 +403,7 @@ public sealed partial class BookManager
         }
     }
 
-#endregion Entire Book Management
+    #endregion Entire Book Management
 
     #region Image Management
 
@@ -441,7 +441,7 @@ public sealed partial class BookManager
             return false;
         }
 
-        var bookImage = 
+        var bookImage =
             this.CurrentBook.ImportImage(PhotobooksFolderPath, exportedImagePath, out string message);
         if (bookImage is null)
         {
@@ -547,7 +547,7 @@ public sealed partial class BookManager
             return false;
         }
 
-        this.model.Profiler.StartTiming(); 
+        this.model.Profiler.StartTiming();
 
         this.CurrentBookThumbnails.Clear();
 
@@ -577,7 +577,7 @@ public sealed partial class BookManager
             }
         });
 
-        this.model.Profiler.EndTiming( " " + this.CurrentBookThumbnails.Count.ToString() + " Image thumbnails loaded.");
+        this.model.Profiler.EndTiming(" " + this.CurrentBookThumbnails.Count.ToString() + " Image thumbnails loaded.");
         return true;
     }
 
@@ -627,7 +627,7 @@ public sealed partial class BookManager
         return true;
     }
 
-#endregion Image Management
+    #endregion Image Management
 
     #region Page Management
 
@@ -766,7 +766,50 @@ public sealed partial class BookManager
 
     public void ReplaceImage(Page page, ImageSlot slot, Guid imageId)
     {
+        if (this.CurrentBook == null)
+        {
+            throw new InvalidOperationException("No current book to Replace Image.");
+        }
+
         slot.BookImageId = imageId;
+
+        // Save and Post message 
+        new BookPageEditedMessage(page).Publish();
+        this.SaveCurrentBook();
+    }
+
+    public void OnToggleFullPage(int pageIndex, ImageSlot imageSlot)
+    {
+        if (this.CurrentBook == null)
+        {
+            throw new InvalidOperationException("No current book to Replace Image.");
+        }
+
+        var page = this.CurrentBook.FromPageIndex(pageIndex);
+        if (page is null)
+        {
+            return;
+        }
+
+        if (imageSlot.ImageStretch == BookImageStretch.Stretch)
+        {
+            // Change slot to cover the entire page, BUT with margins, and make the image to fit.
+            float margin = this.CurrentBook.PageSize.Width * 0.05f;
+            imageSlot.Position =
+                new SlotPosition(
+                    margin,
+                    margin,
+                    this.CurrentBook.PageSize.Width - 2 * margin,
+                    this.CurrentBook.PageSize.Height - 2 * margin);
+            imageSlot.ImageStretch = BookImageStretch.Fit;
+        }
+        else
+        {
+            // Change slot to cover the entire page, and stretch the image to fill the slot.
+            imageSlot.Position =
+                new SlotPosition(0, 0, this.CurrentBook.PageSize.Width, this.CurrentBook.PageSize.Height);
+            imageSlot.ImageStretch = BookImageStretch.Stretch;
+        }
 
         // Save and Post message 
         new BookPageEditedMessage(page).Publish();
@@ -902,11 +945,11 @@ public sealed partial class BookManager
             throw new InvalidOperationException("No current book to move a slot from.");
         }
 
-        var pageSize = this.CurrentBook.PageSize; 
-        if ( ! newPosition.Validate(pageSize.Width, pageSize.Height))
+        var pageSize = this.CurrentBook.PageSize;
+        if (!newPosition.Validate(pageSize.Width, pageSize.Height))
         {
-            if ( Debugger.IsAttached) { Debugger.Break();  }
-            return false ; 
+            if (Debugger.IsAttached) { Debugger.Break(); }
+            return false;
         }
 
         slotToMove.Position = newPosition;

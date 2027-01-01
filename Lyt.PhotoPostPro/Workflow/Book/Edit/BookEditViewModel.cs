@@ -647,6 +647,24 @@ public partial class BookEditViewModel :
     }
 
     [RelayCommand]
+    public void OnToggleFullPage()
+    {
+        var slotViewModel = SlotViewModel.SelectedSlot;
+        if (slotViewModel is null)
+        {
+            return;
+        }
+
+        if (slotViewModel.Slot is not Slots.ImageSlot imageSlot)
+        {
+            return;
+        }
+
+        var bookMgr = this.model.BookManager;
+        bookMgr.OnToggleFullPage(this.SelectedPdfThumbnailIndex, imageSlot);
+    }
+
+    [RelayCommand]
     public void OnEditSlot()
     {
         var slotViewModel = SlotViewModel.SelectedSlot;
