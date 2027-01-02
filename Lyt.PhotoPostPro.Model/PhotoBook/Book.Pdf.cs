@@ -4,8 +4,80 @@ using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
+using System.Security.Cryptography;
+
 public sealed partial class Book : IEditable
 {
+    private static readonly string[] MonthStringKeys =
+    [
+        "Library.Month.January",
+        "Library.Month.February",
+        "Library.Month.March",
+        "Library.Month.April",
+        "Library.Month.May",
+        "Library.Month.June",
+        "Library.Month.July",
+        "Library.Month.August",
+        "Library.Month.September",
+        "Library.Month.October",
+        "Library.Month.November",
+        "Library.Month.December",
+    ];
+
+    private static readonly string[] DayStringKeys =
+    [
+        "Library.Day.Sunday",
+        "Library.Day.Monday",
+        "Library.Day.Tuesday",
+        "Library.Day.Wednesday",
+        "Library.Day.Thursday",
+        "Library.Day.Friday",
+        "Library.Day.Saturday",
+    ];
+
+    private string[] MonthStrings = new string[12];
+    private string[] DayStrings = new string[7];
+
+    private void LocalizeMonthStrings()
+    {
+        for (int i = 0; i < 12; ++i)
+        {
+            string key = MonthStringKeys[i];
+            string localizedMonthString = this.Localizer.Lookup(key);
+            this.MonthStrings[i] = localizedMonthString.Capitalize();
+        }
+    }
+
+    private string LocalizedMonthString(int month) => this.MonthStrings[month - 1];
+
+    private void LocalizeDayStrings()
+    {
+        int start = this.FirstWeekDayIsMonday ? 1 : 0;
+        for (int i = start; i < 7; ++i)
+        {
+            string key = DayStringKeys[i];
+            string localizedDayString = this.Localizer.Lookup(key);
+            this.DayStrings[i - start] = localizedDayString.Capitalize();
+        }
+
+        if (this.FirstWeekDayIsMonday)
+        {
+            string localizedDayString = this.Localizer.Lookup(DayStringKeys[0]);
+            this.DayStrings[6] = localizedDayString.Capitalize();
+        }
+    }
+
+    private string LocalizedDayString(int day) => this.DayStrings[day];
+
+    public void LocalizeStrings()
+    {
+        if (this.IsCalendar)
+        {
+            this.LocalizeMonthStrings();
+            this.LocalizeDayStrings();
+        }
+    }
+
     public void GeneratePdfThumbnails(Stream? outputStream)
         => this.GeneratePdf(BookResolution.Thumbnails, outputStream);
 
@@ -161,7 +233,110 @@ public sealed partial class Book : IEditable
                 });
             }
 
-            Document document = Document.Create(container =>
+            void CreateCalendarPage(PageDescriptor pageDescriptor, int year, int month)
+            {
+                SetupPageDefaults(pageDescriptor);
+                pageDescriptor.Margin(20, Unit.Point);
+
+                // Month and Year Header
+                string yearString = year.ToString("D4");
+                string monthString = this.LocalizedMonthString(month);
+                pageDescriptor.Header()
+                    .PaddingTop(20)
+                    .PaddingBottom(40)
+                    .Text($"{monthString}   {yearString}")
+                    .FontSize(36)
+                    .Bold()
+                    .AlignCenter()
+                    .FontColor(Colors.Blue.Darken2);
+
+                // Calendar Grid
+                pageDescriptor.Content().Table(table =>
+                {
+                    // 1. Define 7 equal columns for the days of the week
+                    table.ColumnsDefinition(columns =>
+                    {
+                        for (int i = 0; i < 7; i++)
+                        {
+                            columns.RelativeColumn();
+                        }
+                    });
+
+                    // Add Weekday Headers
+                    table.Header(header =>
+                    {
+                        foreach (string dayName in this.DayStrings)
+                        {
+                            header.Cell()
+                                .Border(1)
+                                .BorderColor(Colors.Grey.Lighten1)
+                                .Background(Colors.Grey.Lighten3)
+                                .Padding(5)
+                                .AlignCenter()
+                                .Text(dayName)
+                                .FontSize(18)
+                                .Bold();
+                        }
+                    });
+
+                    // Calculate calendar offsets
+                    var firstDayOfMonth = new DateTime(year, month, 1);
+                    int daysInMonth = DateTime.DaysInMonth(year, month);
+                    int startOffset = (int)firstDayOfMonth.DayOfWeek; // Sunday = 0, Saturday = 6
+                    if (this.FirstWeekDayIsMonday)
+                    {
+                        --startOffset;
+                        if (startOffset < 0)
+                        {
+                            startOffset = 6;
+                        }
+                    }
+
+                    // Populate Grid Cells
+                    int totalCells = (int)Math.Ceiling((startOffset + daysInMonth) / 7.0) * 7;
+                    for (int cellIndex = 0; cellIndex < totalCells; cellIndex++)
+                    {
+                        int dayNumber = cellIndex - startOffset + 1;
+                        bool isValidDay = dayNumber >= 1 && dayNumber <= daysInMonth;
+
+                        int weekDay = cellIndex % 7; 
+                        bool isSaturday = this.FirstWeekDayIsMonday ? (5 == weekDay) : (6 == weekDay);
+                        bool isSunday = this.FirstWeekDayIsMonday ? (6 == weekDay) : (0 == weekDay);
+                        Color cellBackground = Colors.Transparent;
+                        if (!isValidDay)
+                        {
+                            // Gray out leading/trailing empty days
+                            cellBackground = Colors.Grey.Lighten4;
+                        }
+                        else if (isSaturday)
+                        {
+                            cellBackground = Colors.LightBlue.Lighten4;
+                        }
+                        else if (isSunday)
+                        {
+                            cellBackground = Colors.LightGreen.Lighten4;
+                        }
+
+                        var cell = table.Cell()
+                            .Border(1)
+                            .BorderColor(Colors.Grey.Lighten1)
+                            .Background(cellBackground)
+                            .MinHeight(75) // Ensures consistent row heights
+                            .Padding(5);
+
+                        // Render day number on top if valid 
+                        if (isValidDay)
+                        {
+                            cell.Column(col =>
+                            {
+                                col.Item().Text(dayNumber.ToString()).Bold();
+                            });
+                        }
+                    }
+                });
+            }
+
+            var document = Document.Create(container =>
             {
                 if (this.WithFrontCover && this.FrontCover is not null)
                 {
@@ -176,8 +351,31 @@ public sealed partial class Book : IEditable
                     });
                 }
 
+                int month = 1;
                 foreach (var page in this.Pages)
                 {
+                    // Dont create the calendar pages in the Thumbnails preview 
+                    if (bookResolution != BookResolution.Thumbnails)
+                    {
+                        if (this.IsCalendar && month < 14)
+                        {
+                            // Display an extra month 
+                            int year = this.CalendarYear;
+                            if (month == 13)
+                            {
+                                ++year;
+                                month = 1;
+                            }
+
+                            container.Page(calendarPage =>
+                            {
+                                CreateCalendarPage(calendarPage, year, month);
+                            });
+
+                            ++month;
+                        }
+                    }
+
                     container.Page(pageContainer =>
                     {
                         CreatePage(page, pageContainer);

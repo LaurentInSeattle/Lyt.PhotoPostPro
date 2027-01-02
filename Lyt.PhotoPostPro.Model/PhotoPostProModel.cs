@@ -70,7 +70,7 @@ public sealed partial class PhotoPostProModel : ModelBase
         this.IsInitializing = true;
         await this.Load();
 
-        this.BookManager = new BookManager(this, this.FileManager, base.Logger);
+        this.BookManager = new BookManager(this, this.FileManager, base.Logger, this.localizer);
         if (this.BookManager.SelectBookIfAny(this.PhotoBook))
         {
             Debug.WriteLine(" Photobook : " + this.PhotoBook);

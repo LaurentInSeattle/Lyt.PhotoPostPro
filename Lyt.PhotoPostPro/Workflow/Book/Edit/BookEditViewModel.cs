@@ -205,8 +205,9 @@ public partial class BookEditViewModel :
             return; 
         }
 
-        // ! we have a book we are loading it !
-        this.HasNoBinding = book!.BookBinding == BookBinding.None;
+        // if we have changed language, need to reload the strings 
+        book.LocalizeStrings();
+        this.HasNoBinding = book.BookBinding == BookBinding.None;
         this.IsSingleImageMode = false;
 
         this.LoadPages();

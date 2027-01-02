@@ -15,9 +15,6 @@ public sealed partial class Book : IEditable
 
     public string FriendlyName { get; set; } = string.Empty;
 
-    [JsonIgnore]
-    public bool CanDelete => true;
-
     public DateTime Created = DateTime.UtcNow;
 
     public DateTime Updated = DateTime.UtcNow;
@@ -56,11 +53,30 @@ public sealed partial class Book : IEditable
 
     public List<SlotTextStyle> TextStyles { get; set; } = [];
 
+    public bool IsCalendar { get; set; } = false;
+
+    public int CalendarYear { get; set; } = DateTime.UtcNow.Year;
+
+    public bool FirstWeekDayIsMonday { get; set; } = false;
+
+    public string LanguageCode { get; set; } = string.Empty;
+
+
+    [JsonIgnore]
+    public bool CanDelete => true;
+
     [JsonIgnore]
     public HashSet<Guid> IncludedImages { get; set; } = [];
 
     [JsonIgnore]
     public BookManager? BookManager { get; set; }
+
+    [JsonIgnore]
+    public ILocalizer? MaybeLocalizer { get; set; }
+
+    [JsonIgnore]
+    // ! Ok
+    public ILocalizer Localizer => this.MaybeLocalizer!;
 
     [JsonIgnore]
     public ILogger? MaybeLogger { get; set; }

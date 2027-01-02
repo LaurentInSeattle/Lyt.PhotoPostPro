@@ -51,12 +51,18 @@ public sealed partial class BookManager
     private readonly PhotoPostProModel model;
     private readonly FileManagerModel fileManager;
     private readonly ILogger logger;
+    private readonly ILocalizer localizer; 
 
-    public BookManager(PhotoPostProModel model, FileManagerModel fileManager, ILogger logger)
+    public BookManager(
+        PhotoPostProModel model, 
+        FileManagerModel fileManager, 
+        ILogger logger,
+        ILocalizer localizer)
     {
         this.model = model;
         this.fileManager = fileManager;
         this.logger = logger;
+        this.localizer = localizer; 
 
         // Setup the photobook folder path based on the Pictures folder and the application name.
         string pictures = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
@@ -148,6 +154,7 @@ public sealed partial class BookManager
         book = new Book
         {
             MaybeLogger = this.logger,
+            MaybeLocalizer = this.localizer,
             BookManager = this,
 
             FriendlyName = friendlyName,
@@ -255,6 +262,7 @@ public sealed partial class BookManager
 #endif
 
         book.UpdateIncludedImages();
+        book.LocalizeStrings();
         new BookListChangedMessage().Publish();
     }
 
@@ -373,7 +381,9 @@ public sealed partial class BookManager
                     if (maybeBook is Book book)
                     {
                         book.MaybeLogger = this.logger;
+                        book.MaybeLocalizer = this.localizer;
                         book.BookManager = this;
+                        book.LocalizeStrings();
                         book.UpdateAllPageSides();
                         if (book.Validate())
                         {
@@ -917,26 +927,6 @@ public sealed partial class BookManager
         this.SaveCurrentBook();
         return true;
     }
-
-    // Most likely not needed 
-    //
-    //public void MoveSlot(int fromPageNumber, int toPageNumber, Slot slotToRemove)
-    //{
-    //    if (this.CurrentBook == null)
-    //    {
-    //        throw new InvalidOperationException("No current book to remove a slot from.");
-    //    }
-    //
-    //    var fromPage = this.CurrentBook.FromPageNumber(fromPageNumber);
-    //    var toPage = this.CurrentBook.FromPageNumber(toPageNumber);
-    //    if (fromPage is null || toPage is null)
-    //    {
-    //        return;
-    //    }
-    //
-    //    fromPage.Slots.Remove(slotToRemove);
-    //
-    //}
 
     public bool RepositionSlot(Slot slotToMove, Page page, SlotPosition newPosition)
     {

@@ -23,3 +23,22 @@ HD (720p): 1280 × 720 pixels = 16 / 9
 Full HD (1080p): 1920 × 1080 pixels = 16 / 9
 4K UHD: 3840 × 2160 pixels
 8K: 7680 × 4320 pixels
+
+--- Paper ---
+
+US Letter paper is 8.5 × 11 inches (215.9 × 279.4 mm) in portrait orientation. 
+It's the standard everyday paper size in the U.S. (and Canada) for letters, forms, schoolwork, and office printing.
+
+Dimensions by unit (Width × Height)
+
+• Inches: 8.5 × 11 in
+• Millimeters / Centimeters: 215.9 × 279.4 mm / 21.59 × 27.94 cm
+• Points / Picas: 612 × 792 pt / 51 × 66 pc
+• Pixels (300 DPI / 72 PPI): 2550 × 3300 px / 612 × 792 px
+• Aspect ratio: ~1.294 (22:17)
+
+Quick comparisons
+
+• vs. A4: A4 is 210 × 297 mm (8.27 × 11.69 in)—so US Letter is slightly wider (by 5.9 mm) and shorter (by 17.6 mm).
+• vs. US Legal: Legal is 8.5 × 14 in (same width, 3 inches taller).
+• Half Letter: 5.5 × 8.5 in (139.7 × 215.9 mm)
